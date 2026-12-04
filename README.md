@@ -1,6 +1,6 @@
-# Car Home 2.1 – home screen for Android car head units
+# Car Home 2.2 – home screen for Android car head units
 
-- Installs on **Android 4.0 (API 14)** head units and newer
+- Installs on **Android 11 (API 30)** head units and newer
 - Targets **Android 16 (API 36)**, as Google Play requires for new apps and updates
 - Plain Android code, with no extra libraries
 
@@ -31,7 +31,7 @@ Car Home shows the song name on screen only. Nothing is stored or sent anywhere.
 ### Option A – GitHub (no software needed)
 1. Create a GitHub repository and upload everything in this folder, including the hidden `.github` folder.
 2. Open the **Actions** tab. **Build APK** runs by itself; you can also press *Run workflow*.
-3. When it finishes (about 3–5 minutes), download **CarHome-apk** from the run page and unzip it to get `CarHome-2.1.apk`.
+3. When it finishes (about 3–5 minutes), download **CarHome-apk** from the run page and unzip it to get `CarHome-2.2.apk`.
 
 ### Option B – Android Studio
 *File → Open* this folder → wait for Gradle sync → *Build → Build APK(s)*.
@@ -57,7 +57,6 @@ The release APK is signed with the debug key so it installs directly from a USB 
 
 ## Limits
 - Android does not let a home-screen app show Google Maps *inside* its own screen. Driving mode instead floats the media panel over the map app.
-- Showing song names from other apps needs Android 5.0 or newer. On older units the play/pause/skip buttons still work by sending media-button presses.
 
 ## Code map
 ```
