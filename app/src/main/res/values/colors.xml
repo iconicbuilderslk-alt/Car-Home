@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_top">#FF0B1020</color>
+    <color name="bg_bottom">#FF1B2642</color>
+    <color name="tile">#26FFFFFF</color>
+    <color name="tile_pressed">#FF2E4A7A</color>
+    <color name="tile_stroke">#33FFFFFF</color>
+    <color name="accent">#FF4FC3F7</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="dock_bg">#40000000</color>
+</resources>
