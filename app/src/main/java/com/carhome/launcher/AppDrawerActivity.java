@@ -2,11 +2,8 @@ package com.carhome.launcher;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.BroadcastReceiver;
-import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -16,90 +13,77 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.EditText;
 import android.widget.GridView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.List;
 
-/**
- * Shows every installed app. Normal mode: tap to open, long-press for
- * "Add to dock / App info / Uninstall". Pick mode: returns the chosen app to the caller.
- */
+/** Every installed app. Tap to open; hold for "Add to home screen", "App info" or "Uninstall". */
 public class AppDrawerActivity extends Activity {
 
-    public static final String EXTRA_PICK = "pick";
-    public static final String EXTRA_RESULT = "component";
-
-    private boolean pickMode;
-    private AppAdapter adapter;
-    private EditText search;
+    private Palette p;
+    private AppListAdapter adapter;
     private TextView count;
-    private View progress;
-    private boolean receiverRegistered;
-
-    private final BroadcastReceiver appsChanged = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            loadApps();
-        }
-    };
+    private int loadedVersion = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_drawer);
+        Ui.init(this);
+        p = Palette.get(this);
+        Ui.applyWindow(this, p);
 
-        pickMode = getIntent().getBooleanExtra(EXTRA_PICK, false);
+        LinearLayout root = Ui.col(this);
+        root.setPadding(Ui.dp(16), Ui.dp(12), Ui.dp(16), Ui.dp(12));
+        LinearLayout head = Ui.row(this);
+        head.addView(Ui.iconButton(this, p, R.drawable.ic_back, p.panel, p.text, 48, false, "Back",
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        finish();
+                    }
+                }));
+        head.addView(Ui.text(this, "All apps", 26, p.text, true), Ui.margins(Ui.lp(-2, -2), 14, 0, 18, 0));
+        final EditText search = EditShortcutsActivity.searchBox(this, p);
+        head.addView(search, new LinearLayout.LayoutParams(0, Ui.dp(48), 1f));
+        count = Ui.text(this, "", 14, p.sub, false);
+        head.addView(count, Ui.margins(Ui.lp(-2, -2), 14, 0, 4, 0));
+        root.addView(head, Ui.lp(-1, Ui.dp(52)));
 
-        TextView title = (TextView) findViewById(R.id.drawerTitle);
-        title.setText(pickMode ? R.string.drawer_pick_title : R.string.drawer_title);
-        search = (EditText) findViewById(R.id.search);
-        count = (TextView) findViewById(R.id.count);
-        progress = findViewById(R.id.progress);
-
-        findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                finish();
-            }
-        });
-
-        GridView grid = (GridView) findViewById(R.id.grid);
-        adapter = new AppAdapter(this);
+        GridView grid = new GridView(this);
+        grid.setNumColumns(GridView.AUTO_FIT);
+        grid.setColumnWidth(Ui.dp(124));
+        grid.setStretchMode(GridView.STRETCH_COLUMN_WIDTH);
+        grid.setVerticalSpacing(Ui.dp(10));
+        grid.setHorizontalSpacing(Ui.dp(8));
+        grid.setSelector(new android.graphics.drawable.ColorDrawable(0));
+        adapter = new AppListAdapter(this, p, AppListAdapter.TILES, false);
         grid.setAdapter(adapter);
-
         grid.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                AppInfo app = adapter.getItem(position);
-                if (pickMode) {
-                    Intent result = new Intent();
-                    result.putExtra(EXTRA_RESULT, app.key());
-                    setResult(RESULT_OK, result);
-                    finish();
-                } else {
-                    AppRepository.launch(AppDrawerActivity.this, app.component);
+                AppInfo a = adapter.getItem(position);
+                if (AppRepository.launch(AppDrawerActivity.this, a.component)
+                        && AppRepository.isNav(a.component.getPackageName())) {
+                    DrivingOverlay.afterMapLaunch();
                 }
             }
         });
-
         grid.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
             @Override
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-                if (!pickMode) {
-                    showOptions(adapter.getItem(position));
-                }
+                options(adapter.getItem(position));
                 return true;
             }
         });
-
         search.addTextChangedListener(new TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int c, int a) {
+            public void beforeTextChanged(CharSequence s, int a, int b, int d) {
             }
 
             @Override
-            public void onTextChanged(CharSequence s, int start, int b, int c) {
+            public void onTextChanged(CharSequence s, int a, int b, int d) {
             }
 
             @Override
@@ -108,86 +92,57 @@ public class AppDrawerActivity extends Activity {
                 updateCount();
             }
         });
-
-        // Show instantly if the background service already loaded the list
-        List<AppInfo> cached = AppRepository.getCached();
-        if (cached != null) {
-            showApps(cached);
-        } else {
-            loadApps();
-        }
+        root.addView(grid, Ui.margins(new LinearLayout.LayoutParams(-1, 0, 1f), 0, 12, 0, 0));
+        setContentView(Ui.frame(this, root, p.bg));
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        registerReceiver(appsChanged, new IntentFilter(LauncherService.ACTION_APPS_CHANGED));
-        receiverRegistered = true;
+        DrivingOverlay.enterApp(this);
+        if (loadedVersion != AppRepository.version) load();
     }
 
     @Override
     protected void onPause() {
-        if (receiverRegistered) {
-            try {
-                unregisterReceiver(appsChanged);
-            } catch (Exception ignored) {
-            }
-            receiverRegistered = false;
-        }
+        DrivingOverlay.leaveApp(this);
         super.onPause();
     }
 
-    private void loadApps() {
-        progress.setVisibility(View.VISIBLE);
-        final Context app = getApplicationContext();
+    private void load() {
+        loadedVersion = AppRepository.version;
         new Thread(new Runnable() {
             @Override
             public void run() {
-                final List<AppInfo> apps = AppRepository.getApps(app);
+                final List<AppInfo> apps = AppRepository.getApps(getApplicationContext());
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        if (!isFinishing()) {
-                            showApps(apps);
-                        }
+                        if (isFinishing()) return;
+                        adapter.setApps(apps);
+                        updateCount();
                     }
                 });
             }
         }, "carhome-drawer").start();
     }
 
-    private void showApps(List<AppInfo> apps) {
-        adapter.setApps(apps);
-        adapter.filter(search.getText().toString());
-        progress.setVisibility(View.GONE);
-        updateCount();
-    }
-
     private void updateCount() {
-        count.setText(getString(R.string.count_fmt, adapter.getCount(), adapter.totalCount()));
+        count.setText(adapter.getCount() + " apps");
     }
 
-    private void showOptions(final AppInfo app) {
-        String[] items = {
-                getString(R.string.opt_add_dock),
-                getString(R.string.opt_app_info),
-                getString(R.string.opt_uninstall)
-        };
+    private void options(final AppInfo a) {
+        String[] items = {"Add to home screen", "App info", "Uninstall"};
         new AlertDialog.Builder(this)
-                .setTitle(app.label)
-                .setIcon(app.icon)
+                .setTitle(a.label)
                 .setItems(items, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        String pkg = app.component.getPackageName();
+                        String pkg = a.component.getPackageName();
                         if (which == 0) {
-                            boolean added = Prefs.addToDock(AppDrawerActivity.this, app.key());
-                            Toast.makeText(AppDrawerActivity.this,
-                                    added ? R.string.added_dock : R.string.already_dock,
-                                    Toast.LENGTH_SHORT).show();
+                            addToHome(a);
                         } else if (which == 1) {
-                            start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                    Uri.parse("package:" + pkg)));
+                            start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + pkg)));
                         } else {
                             start(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + pkg)));
                         }
@@ -196,9 +151,22 @@ public class AppDrawerActivity extends Activity {
                 .show();
     }
 
-    private void start(Intent intent) {
+    private void addToHome(AppInfo a) {
+        int n = Prefs.slotCount(this);
+        for (int i = 0; i < n; i++) {
+            String key = Prefs.slot(this, i);
+            if (!Prefs.ALL_APPS.equals(key) && AppRepository.labelOf(this, key) == null) {
+                Prefs.setSlot(this, i, a.key());
+                Toast.makeText(this, "Added to shortcut " + (i + 1), Toast.LENGTH_SHORT).show();
+                return;
+            }
+        }
+        Toast.makeText(this, "All shortcuts are full. Use Edit shortcuts to replace one.", Toast.LENGTH_LONG).show();
+    }
+
+    private void start(Intent i) {
         try {
-            startActivity(intent);
+            startActivity(i);
         } catch (Exception e) {
             Toast.makeText(this, R.string.cannot_open, Toast.LENGTH_SHORT).show();
         }

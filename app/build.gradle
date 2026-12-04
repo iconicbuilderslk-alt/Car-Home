@@ -4,25 +4,25 @@ plugins {
 
 android {
     namespace 'com.carhome.launcher'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.carhome.launcher"
-        // Runs on Android 4.0 (API 14) head units and newer
+        // Installs on Android 4.0 (API 14) head units and newer
         minSdk 14
-        // 28 keeps background-service behaviour simple on old and new head units
-        targetSdk 28
-        versionCode 1
-        versionName "1.0"
-        // Vector icons are converted to PNG automatically for Android 4.x
+        // Google Play requires new apps and updates to target Android 16 (API 36)
+        targetSdk 36
+        versionCode 2
+        versionName "2.0"
+        // Vector icons are turned into PNG pictures automatically for Android 4.x
         vectorDrawables.generatedDensities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi']
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            // Signed with the debug key so the APK installs straight away (sideload).
-            // Replace with your own keystore before publishing anywhere.
+            // Signed with the debug key so the APK installs straight away when side-loaded.
+            // For Google Play, sign with your own upload key (see README).
             signingConfig signingConfigs.debug
         }
     }
@@ -38,4 +38,4 @@ android {
     }
 }
 
-// No AndroidX / support libraries: plain framework APIs only, so minSdk 14 works.
+// No AndroidX or support libraries: plain Android code only, so minSdk 14 keeps working.

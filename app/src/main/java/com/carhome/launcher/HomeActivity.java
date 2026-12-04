@@ -1,398 +1,416 @@
 package com.carhome.launcher;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
-import android.net.Uri;
-import android.os.BatteryManager;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
-import android.provider.Settings;
-import android.view.LayoutInflater;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-/** The car home screen: clock, six big tiles and a dock of favourite apps. */
+/** The car home screen. Draws Theme 1 (Tiles) or Theme 2 (Centre), coloured from the wallpaper. */
 public class HomeActivity extends Activity {
 
-    private static final int REQ_PICK_TILE = 100;
-    private static final String STATE_PENDING = "pendingTile";
+    public static final String EXTRA_SLOT = "slot";
 
-    // Tile ids (also used as preference keys)
-    private static final String T_NAV = "nav";
-    private static final String T_MUSIC = "music";
-    private static final String T_PHONE = "phone";
-    private static final String T_RADIO = "radio";
-    private static final String T_SETTINGS = "settings";
-    private static final String T_APPS = "apps";
+    private Palette p;
+    private int builtStamp = -1;
+    private int builtApps = -1;
+    private boolean builtNight;
+    private boolean resumed;
+    private boolean lastPlaying;
+    private TextView time;
+    private TextView ampm;
+    private TextView date;
 
-    // Apps tried in order when a tile has not been set by the user yet
-    private static final String[] NAV_APPS = {
-            "com.google.android.apps.maps", "com.waze", "com.google.android.apps.mapslite",
-            "com.here.app.maps", "com.sygic.aura", "app.organicmaps", "net.osmand",
-            "com.mapswithme.maps.pro", "cz.aponia.bor3"
-    };
-    private static final String[] MUSIC_APPS = {
-            "com.spotify.music", "com.google.android.apps.youtube.music", "com.google.android.music",
-            "com.microntek.music", "com.syu.music", "com.android.music", "com.maxmpz.audioplayer",
-            "com.sec.android.app.music", "com.miui.player"
-    };
-    private static final String[] PHONE_APPS = {
-            "com.microntek.bluetooth", "com.syu.bt", "com.android.bluetooth.hfp"
-    };
-    private static final String[] RADIO_APPS = {
-            "com.microntek.radio", "com.syu.radio", "com.android.fmradio", "com.android.radio",
-            "com.caf.fmradio", "com.fihtdc.fmradio", "com.sec.android.app.fm"
-    };
-
-    private TextView tvTime;
-    private TextView tvAmPm;
-    private TextView tvDate;
-    private TextView tvBattery;
-    private LinearLayout dock;
-    private String pendingTile;
-    private boolean receiversRegistered;
-
-    private final BroadcastReceiver systemReceiver = new BroadcastReceiver() {
+    private final BroadcastReceiver clock = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            String action = intent.getAction();
-            if (Intent.ACTION_BATTERY_CHANGED.equals(action)) {
-                updateBattery(intent);
-            } else if (LauncherService.ACTION_APPS_CHANGED.equals(action)) {
-                refreshDock();
-                refreshTiles();
+            if (Palette.isNight() != builtNight) {
+                build();
             } else {
                 updateClock();
             }
         }
     };
 
+    /** Opens full screen by itself when music starts, if the user chose that. */
+    private final MediaState.Listener autoFull = new MediaState.Listener() {
+        @Override
+        public void onMediaChanged() {
+            boolean now = MediaState.playing;
+            if (resumed && now && !lastPlaying && "full".equals(Prefs.get(HomeActivity.this, Prefs.MEDIA))) {
+                openFull();
+            }
+            lastPlaying = now;
+        }
+    };
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_home);
-
-        if (savedInstanceState != null) {
-            pendingTile = savedInstanceState.getString(STATE_PENDING);
+        Ui.init(this);
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, new OnBackInvokedCallback() {
+                        @Override
+                        public void onBackInvoked() {
+                            // Home screen: Back does nothing.
+                        }
+                    });
         }
-
-        tvTime = (TextView) findViewById(R.id.tvTime);
-        tvAmPm = (TextView) findViewById(R.id.tvAmPm);
-        tvDate = (TextView) findViewById(R.id.tvDate);
-        tvBattery = (TextView) findViewById(R.id.tvBattery);
-        dock = (LinearLayout) findViewById(R.id.dock);
-
-        bindTile(R.id.tileNav, T_NAV, R.drawable.ic_nav, R.string.tile_nav);
-        bindTile(R.id.tileMusic, T_MUSIC, R.drawable.ic_music, R.string.tile_music);
-        bindTile(R.id.tilePhone, T_PHONE, R.drawable.ic_phone, R.string.tile_phone);
-        bindTile(R.id.tileRadio, T_RADIO, R.drawable.ic_radio, R.string.tile_radio);
-        bindTile(R.id.tileSettings, T_SETTINGS, R.drawable.ic_settings, R.string.tile_settings);
-        bindTile(R.id.tileApps, T_APPS, R.drawable.ic_apps, R.string.tile_apps);
-
-        View clockPanel = findViewById(R.id.clockPanel);
-        clockPanel.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                tryStart(new Intent(Settings.ACTION_DATE_SETTINGS));
-            }
-        });
-
-        LauncherService.start(this);
-    }
-
-    @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putString(STATE_PENDING, pendingTile);
+        if (!Prefs.defaultsDone(this)) {
+            final Context app = getApplicationContext();
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    List<AppInfo> apps = AppRepository.getApps(app);
+                    Prefs.assignDefaults(app, apps);
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (!isFinishing()) build();
+                        }
+                    });
+                }
+            }, "carhome-defaults").start();
+        }
+        build();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        resumed = true;
+        DrivingOverlay.enterApp(this);
+        if (Prefs.stamp(this) != builtStamp || AppRepository.version != builtApps || Palette.isNight() != builtNight) {
+            build();
+        }
         IntentFilter f = new IntentFilter();
         f.addAction(Intent.ACTION_TIME_TICK);
         f.addAction(Intent.ACTION_TIME_CHANGED);
         f.addAction(Intent.ACTION_TIMEZONE_CHANGED);
-        f.addAction(Intent.ACTION_BATTERY_CHANGED);
-        f.addAction(LauncherService.ACTION_APPS_CHANGED);
-        Intent sticky = registerReceiver(systemReceiver, f);
-        receiversRegistered = true;
-        if (sticky != null && Intent.ACTION_BATTERY_CHANGED.equals(sticky.getAction())) {
-            updateBattery(sticky);
-        }
+        registerReceiver(clock, f);
         updateClock();
-        refreshTiles();
-        refreshDock();
-        LauncherService.start(this);
+        lastPlaying = MediaState.playing;
+        MediaState.add(autoFull);
     }
 
     @Override
     protected void onPause() {
-        if (receiversRegistered) {
-            try {
-                unregisterReceiver(systemReceiver);
-            } catch (Exception ignored) {
-            }
-            receiversRegistered = false;
+        resumed = false;
+        try {
+            unregisterReceiver(clock);
+        } catch (Exception ignored) {
         }
+        MediaState.remove(autoFull);
+        DrivingOverlay.leaveApp(this);
         super.onPause();
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        // This is the home screen: Back does nothing.
+        // Home screen: Back does nothing (older Android versions).
     }
 
-    // ---------------------------------------------------------------- clock & battery
+    // ------------------------------------------------------------------ building the screen
+
+    private void build() {
+        Ui.init(this);
+        p = Palette.get(this);
+        Ui.applyWindow(this, p);
+        builtStamp = Prefs.stamp(this);
+        builtApps = AppRepository.version;
+        builtNight = Palette.isNight();
+        View content = "centre".equals(Prefs.get(this, Prefs.THEME)) ? buildCentre() : buildTiles();
+        setContentView(Ui.frame(this, content, p.bg));
+        updateClock();
+    }
+
+    /** Theme 1: big tiles, media panel on the driver side. */
+    private View buildTiles() {
+        LinearLayout root = Ui.col(this);
+        root.setPadding(Ui.dp(14), Ui.dp(10), Ui.dp(14), Ui.dp(14));
+        root.addView(header(false), Ui.lp(-1, Ui.dp(52)));
+
+        final boolean right = !"left".equals(Prefs.get(this, Prefs.SIDE));
+        int n = Prefs.slotCount(this);
+        View grid = slotGrid(0, n, n / 2, 2, false);
+        MediaPanel panel = new MediaPanel(this, p, MediaPanel.PANEL, right, new MediaPanel.SimpleHost() {
+            @Override
+            public void onExpand() {
+                openFull();
+            }
+
+            @Override
+            public void onSwap() {
+                Prefs.set(HomeActivity.this, Prefs.SIDE, right ? "left" : "right");
+                build();
+            }
+        });
+        LinearLayout mid = Ui.row(this);
+        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(0, -1, 1f);
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(Ui.dp(286), -1);
+        if (right) {
+            plp.leftMargin = Ui.dp(12);
+            mid.addView(grid, glp);
+            mid.addView(panel.view, plp);
+        } else {
+            plp.rightMargin = Ui.dp(12);
+            mid.addView(panel.view, plp);
+            mid.addView(grid, glp);
+        }
+        root.addView(mid, Ui.margins(new LinearLayout.LayoutParams(-1, 0, 1f), 0, 8, 0, 12));
+
+        LinearLayout bar = Ui.row(this);
+        bar.setPadding(Ui.dp(18), 0, Ui.dp(7), 0);
+        Ui.bg(bar, Ui.round(p.panel, 18, p.line, 1));
+        TextView hint = Ui.oneLine(Ui.text(this, "Tap a shortcut to open it · Hold it to change · Media sits on the driver side", 14, p.sub, false));
+        bar.addView(hint, new LinearLayout.LayoutParams(0, -2, 1f));
+        bar.addView(Ui.pill(this, p, R.drawable.ic_apps, "All apps", p.panel2, p.text, 44, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openDrawer();
+            }
+        }), Ui.margins(Ui.lpDp(-2, 44), 8, 0, 0, 0));
+        bar.addView(Ui.pill(this, p, R.drawable.ic_edit, "Edit shortcuts", p.panel2, p.text, 44, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                editSlot(-1);
+            }
+        }), Ui.margins(Ui.lpDp(-2, 44), 8, 0, 0, 0));
+        root.addView(bar, Ui.lp(-1, Ui.dp(58)));
+        return root;
+    }
+
+    /** Theme 2: music in the middle, shortcut apps in the corners. */
+    private View buildCentre() {
+        LinearLayout root = Ui.col(this);
+        root.setPadding(Ui.dp(16), Ui.dp(10), Ui.dp(16), Ui.dp(14));
+        root.addView(header(true), Ui.lp(-1, Ui.dp(52)));
+
+        int n = Prefs.slotCount(this);
+        int per = n / 2;
+        int cols = per >= 4 ? 2 : 1;
+        int rows = per / cols;
+        float sideW = cols == 2 ? 236 : 132;
+        MediaPanel panel = new MediaPanel(this, p, MediaPanel.CENTRE, false, new MediaPanel.SimpleHost() {
+            @Override
+            public void onExpand() {
+                openFull();
+            }
+        });
+        LinearLayout mid = Ui.row(this);
+        mid.addView(slotGrid(0, per, cols, rows, true), Ui.lpDp(sideW, -1));
+        mid.addView(panel.view, Ui.margins(new LinearLayout.LayoutParams(0, -1, 1f), 14, 0, 14, 0));
+        mid.addView(slotGrid(per, per, cols, rows, true), Ui.lpDp(sideW, -1));
+        root.addView(mid, Ui.margins(new LinearLayout.LayoutParams(-1, 0, 1f), 0, 8, 0, 12));
+
+        LinearLayout bar = Ui.row(this);
+        bar.setPadding(Ui.dp(7), 0, Ui.dp(7), 0);
+        Ui.bg(bar, Ui.round(p.panel, 29));
+        bar.addView(Ui.pill(this, p, R.drawable.ic_apps, "All apps", p.panel2, p.text, 44, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openDrawer();
+            }
+        }));
+        bar.addView(Ui.pill(this, p, R.drawable.ic_edit, "Edit apps", p.panel2, p.text, 44, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                editSlot(-1);
+            }
+        }), Ui.margins(Ui.lpDp(-2, 44), 8, 0, 0, 0));
+        TextView hint = Ui.oneLine(Ui.text(this, "Every corner app is yours to choose · hold one to change it", 14, p.sub, false));
+        hint.setGravity(Gravity.CENTER);
+        bar.addView(hint, new LinearLayout.LayoutParams(0, -2, 1f));
+        bar.addView(Ui.iconButton(this, p, R.drawable.ic_vol_down, p.panel2, p.text, 44, true, "Volume down",
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        MediaControl.volume(HomeActivity.this, false);
+                    }
+                }));
+        bar.addView(Ui.iconButton(this, p, R.drawable.ic_vol_up, p.panel2, p.text, 44, true, "Volume up",
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        MediaControl.volume(HomeActivity.this, true);
+                    }
+                }), Ui.margins(Ui.lpDp(44, 44), 8, 0, 0, 0));
+        root.addView(bar, Ui.lp(-1, Ui.dp(58)));
+        return root;
+    }
+
+    private View header(boolean centred) {
+        LinearLayout h = Ui.row(this);
+        time = Ui.text(this, "", 32, p.text, true);
+        ampm = Ui.text(this, "", 15, p.accent, true);
+        date = Ui.oneLine(Ui.text(this, "", 16, p.sub, false));
+        ImageView settings = Ui.iconButton(this, p, R.drawable.ic_settings, p.panel, p.text, 48, centred, "Settings",
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        startActivity(new Intent(HomeActivity.this, SettingsActivity.class));
+                    }
+                });
+        if (centred) {
+            h.addView(date, new LinearLayout.LayoutParams(0, -2, 1f));
+            LinearLayout mid = Ui.row(this);
+            mid.addView(time);
+            mid.addView(ampm, Ui.margins(Ui.lp(-2, -2), 6, 0, 0, 0));
+            h.addView(mid);
+            LinearLayout right = Ui.row(this);
+            right.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+            right.addView(settings);
+            h.addView(right, new LinearLayout.LayoutParams(0, -2, 1f));
+        } else {
+            h.addView(time);
+            h.addView(ampm, Ui.margins(Ui.lp(-2, -2), 6, 0, 0, 0));
+            h.addView(date, Ui.margins(new LinearLayout.LayoutParams(0, -2, 1f), 16, 0, 12, 0));
+            h.addView(settings);
+        }
+        return h;
+    }
 
     private void updateClock() {
+        if (time == null) return;
         Date now = new Date();
         Locale loc = Locale.getDefault();
         boolean h24 = android.text.format.DateFormat.is24HourFormat(this);
-        tvTime.setText(new SimpleDateFormat(h24 ? "HH:mm" : "h:mm", loc).format(now));
-        if (h24) {
-            tvAmPm.setVisibility(View.GONE);
-        } else {
-            tvAmPm.setVisibility(View.VISIBLE);
-            tvAmPm.setText(new SimpleDateFormat("a", loc).format(now));
-        }
-        tvDate.setText(new SimpleDateFormat("EEEE, d MMMM yyyy", loc).format(now));
+        time.setText(new SimpleDateFormat(h24 ? "HH:mm" : "h:mm", loc).format(now));
+        ampm.setText(h24 ? "" : new SimpleDateFormat("a", loc).format(now));
+        date.setText(new SimpleDateFormat("EEEE, d MMMM", loc).format(now));
     }
 
-    private void updateBattery(Intent intent) {
-        boolean present = intent.getBooleanExtra(BatteryManager.EXTRA_PRESENT, true);
-        int level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
-        int scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
-        int plugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0);
-        if (!present || level < 0 || scale <= 0) {
-            tvBattery.setVisibility(View.GONE); // most head units have no battery
-            return;
-        }
-        int pct = Math.round(level * 100f / scale);
-        String text = getString(R.string.battery_fmt, pct);
-        if (plugged != 0) {
-            text += " · " + getString(R.string.charging);
-        }
-        tvBattery.setText(text);
-        tvBattery.setVisibility(View.VISIBLE);
-    }
+    // ------------------------------------------------------------------ shortcut slots
 
-    // ---------------------------------------------------------------- tiles
-
-    private void bindTile(int viewId, final String tileId, int iconRes, int titleRes) {
-        View tile = findViewById(viewId);
-        ((ImageView) tile.findViewById(R.id.tileIcon)).setImageResource(iconRes);
-        ((TextView) tile.findViewById(R.id.tileTitle)).setText(titleRes);
-        tile.setTag(tileId);
-        tile.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                onTileClick(tileId);
+    private View slotGrid(int from, int count, int cols, int rows, boolean round) {
+        LinearLayout g = Ui.col(this);
+        int i = from;
+        for (int r = 0; r < rows; r++) {
+            LinearLayout row = Ui.row(this);
+            for (int k = 0; k < cols; k++) {
+                View t = i < from + count ? tile(i, round) : new View(this);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, 1f);
+                if (k > 0) lp.leftMargin = Ui.dp(12);
+                row.addView(t, lp);
+                i++;
             }
-        });
-        tile.setOnLongClickListener(new View.OnLongClickListener() {
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, 0, 1f);
+            if (r > 0) rlp.topMargin = Ui.dp(12);
+            g.addView(row, rlp);
+        }
+        return g;
+    }
+
+    private View tile(final int slot, boolean round) {
+        final String key = Prefs.slot(this, slot);
+        boolean all = Prefs.ALL_APPS.equals(key);
+        String label = all ? "All Apps" : AppRepository.labelOf(this, key);
+        float radius = round ? 26 : 22;
+        LinearLayout t = Ui.col(this);
+        t.setPadding(Ui.dp(14), Ui.dp(14), Ui.dp(14), Ui.dp(14));
+        t.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
-                onTileLongClick(tileId);
+                editSlot(slot);
                 return true;
             }
         });
+
+        if (label == null) {
+            // Empty slot (or the app was uninstalled)
+            t.setGravity(Gravity.CENTER);
+            Ui.bg(t, Ui.pressable(Ui.dashed(p.line, radius), Ui.round(p.pressed, radius),
+                    Ui.round(p.panel, radius, p.accent, 3)));
+            ImageView plus = Ui.icon(this, R.drawable.ic_add, p.accent);
+            plus.setPadding(Ui.dp(14), Ui.dp(14), Ui.dp(14), Ui.dp(14));
+            Ui.bg(plus, Ui.oval(p.panel));
+            t.addView(plus, Ui.lpDp(54, 54));
+            t.addView(Ui.text(this, "Add shortcut", 16, p.sub, true), Ui.margins(Ui.lp(-2, -2), 0, 10, 0, 0));
+            t.setContentDescription("Add shortcut");
+            Ui.clickable(t, new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    editSlot(slot);
+                }
+            });
+            return t;
+        }
+
+        ImageView icon;
+        if (all) {
+            icon = Ui.icon(this, R.drawable.ic_apps, p.accent);
+            icon.setPadding(Ui.dp(13), Ui.dp(13), Ui.dp(13), Ui.dp(13));
+            Ui.bg(icon, round ? Ui.oval(p.panel2) : Ui.round(p.panel2, 16));
+        } else {
+            icon = new ImageView(this);
+            Drawable d = AppRepository.iconOf(this, key);
+            if (d != null) icon.setImageDrawable(d);
+            icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        }
+        Ui.bg(t, Ui.pressableRound(p, p.panel, radius));
+        TextView name = Ui.text(this, label, round ? 15 : 20, p.text, true);
+        name.setMaxLines(2);
+        name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        if (round) {
+            t.setGravity(Gravity.CENTER);
+            name.setGravity(Gravity.CENTER);
+            t.addView(icon, Ui.lpDp(64, 64));
+            t.addView(name, Ui.margins(Ui.lp(-1, -2), 0, 10, 0, 0));
+        } else {
+            t.addView(icon, Ui.lpDp(58, 58));
+            t.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
+            t.addView(name, Ui.lp(-1, -2));
+        }
+        t.setContentDescription("Open " + label);
+        Ui.clickable(t, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openSlot(key);
+            }
+        });
+        return t;
     }
 
-    private void refreshTiles() {
-        setTileSub(R.id.tileNav, T_NAV);
-        setTileSub(R.id.tileMusic, T_MUSIC);
-        setTileSub(R.id.tilePhone, T_PHONE);
-        setTileSub(R.id.tileRadio, T_RADIO);
-        setTileSub(R.id.tileSettings, T_SETTINGS);
-        ((TextView) findViewById(R.id.tileApps).findViewById(R.id.tileSub)).setText(R.string.tile_apps_sub);
-    }
-
-    private void setTileSub(int viewId, String tileId) {
-        TextView sub = (TextView) findViewById(viewId).findViewById(R.id.tileSub);
-        String label = AppRepository.labelOf(this, Prefs.getTile(this, tileId));
-        sub.setText(label != null ? label : getString(R.string.tile_default_sub));
-    }
-
-    private void onTileClick(String tileId) {
-        if (T_APPS.equals(tileId)) {
+    private void openSlot(String key) {
+        if (Prefs.ALL_APPS.equals(key)) {
             openDrawer();
             return;
         }
-        String key = Prefs.getTile(this, tileId);
-        if (key != null && AppRepository.labelOf(this, key) != null) {
-            if (AppRepository.launch(this, ComponentName.unflattenFromString(key))) {
-                return;
-            }
-        }
-        boolean ok = false;
-        if (T_NAV.equals(tileId)) {
-            ok = AppRepository.launchFirstInstalled(this, NAV_APPS)
-                    || tryStart(new Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=")));
-        } else if (T_MUSIC.equals(tileId)) {
-            ok = AppRepository.launchFirstInstalled(this, MUSIC_APPS);
-            if (!ok && Build.VERSION.SDK_INT >= 15) {
-                ok = tryStart(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MUSIC));
-            }
-        } else if (T_PHONE.equals(tileId)) {
-            ok = AppRepository.launchFirstInstalled(this, PHONE_APPS)
-                    || tryStart(new Intent(Intent.ACTION_DIAL));
-        } else if (T_RADIO.equals(tileId)) {
-            ok = AppRepository.launchFirstInstalled(this, RADIO_APPS);
-        } else if (T_SETTINGS.equals(tileId)) {
-            ok = tryStart(new Intent(Settings.ACTION_SETTINGS));
-        }
-        if (!ok) {
-            Toast.makeText(this, R.string.choose_app_hint, Toast.LENGTH_LONG).show();
-            pickAppForTile(tileId);
+        ComponentName cn = AppRepository.component(key);
+        if (cn != null && AppRepository.launch(this, cn) && AppRepository.isNav(cn.getPackageName())) {
+            DrivingOverlay.afterMapLaunch();
         }
     }
 
-    private void onTileLongClick(final String tileId) {
-        if (T_APPS.equals(tileId)) {
-            openDrawer();
-            return;
-        }
-        String[] items = {getString(R.string.choose_app), getString(R.string.reset_default)};
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.tile_options)
-                .setItems(items, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        if (which == 0) {
-                            pickAppForTile(tileId);
-                        } else {
-                            Prefs.setTile(HomeActivity.this, tileId, null);
-                            refreshTiles();
-                        }
-                    }
-                })
-                .show();
-    }
-
-    private void pickAppForTile(String tileId) {
-        pendingTile = tileId;
-        Intent i = new Intent(this, AppDrawerActivity.class);
-        i.putExtra(AppDrawerActivity.EXTRA_PICK, true);
-        startActivityForResult(i, REQ_PICK_TILE);
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQ_PICK_TILE && resultCode == RESULT_OK && data != null && pendingTile != null) {
-            String key = data.getStringExtra(AppDrawerActivity.EXTRA_RESULT);
-            if (key != null) {
-                Prefs.setTile(this, pendingTile, key);
-            }
-            pendingTile = null;
-            refreshTiles();
-        }
-    }
-
-    private boolean tryStart(Intent intent) {
-        if (intent == null) {
-            return false;
-        }
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        try {
-            startActivity(intent);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
+    private void editSlot(int slot) {
+        Intent i = new Intent(this, EditShortcutsActivity.class);
+        i.putExtra(EXTRA_SLOT, slot);
+        startActivity(i);
     }
 
     private void openDrawer() {
         startActivity(new Intent(this, AppDrawerActivity.class));
     }
 
-    // ---------------------------------------------------------------- dock
-
-    private void refreshDock() {
-        dock.removeAllViews();
-        PackageManager pm = getPackageManager();
-        LayoutInflater inflater = getLayoutInflater();
-        List<String> keys = Prefs.getDock(this);
-        List<String> stillInstalled = new ArrayList<String>();
-
-        for (final String key : keys) {
-            final ComponentName cn = ComponentName.unflattenFromString(key);
-            if (cn == null) {
-                continue;
-            }
-            ActivityInfo ai;
-            try {
-                ai = pm.getActivityInfo(cn, 0);
-            } catch (Exception e) {
-                continue; // uninstalled
-            }
-            stillInstalled.add(key);
-            final String label = String.valueOf(ai.loadLabel(pm));
-            View item = inflater.inflate(R.layout.item_dock, dock, false);
-            ((ImageView) item.findViewById(R.id.dockIcon)).setImageDrawable(ai.loadIcon(pm));
-            ((TextView) item.findViewById(R.id.dockLabel)).setText(label);
-            item.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    AppRepository.launch(HomeActivity.this, cn);
-                }
-            });
-            item.setOnLongClickListener(new View.OnLongClickListener() {
-                @Override
-                public boolean onLongClick(View v) {
-                    confirmRemoveFromDock(key, label);
-                    return true;
-                }
-            });
-            dock.addView(item);
-        }
-        if (stillInstalled.size() != keys.size()) {
-            Prefs.setDock(this, stillInstalled);
-        }
-
-        View add = inflater.inflate(R.layout.item_dock, dock, false);
-        ((ImageView) add.findViewById(R.id.dockIcon)).setImageResource(R.drawable.ic_add);
-        ((TextView) add.findViewById(R.id.dockLabel)).setText(R.string.dock_add);
-        add.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(HomeActivity.this, R.string.dock_add_hint, Toast.LENGTH_LONG).show();
-                openDrawer();
-            }
-        });
-        dock.addView(add);
-    }
-
-    private void confirmRemoveFromDock(final String key, String label) {
-        new AlertDialog.Builder(this)
-                .setTitle(label)
-                .setMessage(R.string.dock_remove_q)
-                .setPositiveButton(R.string.remove, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        Prefs.removeFromDock(HomeActivity.this, key);
-                        refreshDock();
-                    }
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+    private void openFull() {
+        startActivity(new Intent(this, MediaActivity.class));
     }
 }

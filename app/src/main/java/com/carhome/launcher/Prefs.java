@@ -2,72 +2,147 @@ package com.carhome.launcher;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.text.TextUtils;
 
-import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
-/** Saves the dock favourites and the app chosen for each home tile. */
+/** Every setting the user can change, stored on the device. */
 public final class Prefs {
 
+    public static final String ALL_APPS = "@all_apps";
+    public static final int MAX_SLOTS = 8;
+
+    // Keys and default values
+    public static final String THEME = "theme";       // tiles | centre
+    public static final String WALL = "wall";         // see Palette.WALL_IDS
+    public static final String ACCENT = "accent";     // see Palette.ACCENT_IDS
+    public static final String SIDE = "side";         // left | right (driver side)
+    public static final String MEDIA = "media";       // panel | full
+    public static final String SIZE = "size";         // normal | large | xl
+    public static final String SLOTS = "slots";       // 4 | 6 | 8
+    public static final String DRIVE = "drive";       // driving mode overlay on maps
+    public static final String DIM = "dim";           // darker colours at night
+    public static final String LAND = "land";         // always landscape
+
     private static final String FILE = "carhome";
-    private static final String KEY_DOCK = "dock";
-    private static final String SEP = "|";
+    private static final String STAMP = "stamp";
+    private static final String READY = "defaults_done";
 
     private Prefs() {
     }
 
     private static SharedPreferences sp(Context c) {
-        return c.getSharedPreferences(FILE, Context.MODE_PRIVATE);
+        return c.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
     }
 
-    public static List<String> getDock(Context c) {
-        List<String> out = new ArrayList<String>();
-        String raw = sp(c).getString(KEY_DOCK, "");
-        if (raw == null || raw.length() == 0) {
-            return out;
+    public static String get(Context c, String key) {
+        return sp(c).getString(key, defaultOf(key));
+    }
+
+    public static boolean on(Context c, String key) {
+        return sp(c).getBoolean(key, true); // every switch starts on
+    }
+
+    public static void set(Context c, String key, String value) {
+        sp(c).edit().putString(key, value).putInt(STAMP, stamp(c) + 1).apply();
+    }
+
+    public static void set(Context c, String key, boolean value) {
+        sp(c).edit().putBoolean(key, value).putInt(STAMP, stamp(c) + 1).apply();
+    }
+
+    /** Changes every time a setting changes, so screens know when to redraw. */
+    public static int stamp(Context c) {
+        return sp(c).getInt(STAMP, 0);
+    }
+
+    private static String defaultOf(String key) {
+        if (THEME.equals(key)) return "tiles";
+        if (WALL.equals(key)) return "navy";
+        if (ACCENT.equals(key)) return "blue";
+        if (SIDE.equals(key)) return "right";   // right-hand-drive cars (Sri Lanka, UK, India, Japan...)
+        if (MEDIA.equals(key)) return "panel";
+        if (SIZE.equals(key)) return "large";
+        if (SLOTS.equals(key)) return "8";
+        return "";
+    }
+
+    public static int slotCount(Context c) {
+        try {
+            int n = Integer.parseInt(get(c, SLOTS));
+            return n == 4 || n == 6 ? n : 8;
+        } catch (NumberFormatException e) {
+            return 8;
         }
-        for (String s : raw.split("\\|")) {
-            if (s.length() > 0 && !out.contains(s)) {
-                out.add(s);
+    }
+
+    public static float textScale(Context c) {
+        String s = get(c, SIZE);
+        if ("normal".equals(s)) return 0.9f;
+        if ("xl".equals(s)) return 1.15f;
+        return 1f;
+    }
+
+    // ------------------------------------------------------------------ shortcut slots
+
+    public static String slot(Context c, int i) {
+        String v = sp(c).getString("slot_" + i, "");
+        return v == null ? "" : v;
+    }
+
+    public static void setSlot(Context c, int i, String key) {
+        sp(c).edit().putString("slot_" + i, key == null ? "" : key).putInt(STAMP, stamp(c) + 1).apply();
+    }
+
+    public static boolean defaultsDone(Context c) {
+        return sp(c).getBoolean(READY, false);
+    }
+
+    /** First start: put the usual car apps into the 8 slots, matched by package or name. */
+    public static void assignDefaults(Context c, List<AppInfo> apps) {
+        Set<String> used = new HashSet<String>();
+        String[] slots = new String[MAX_SLOTS];
+        slots[0] = find(apps, used, AppRepository.NAV_PACKAGES, "maps", "navi", "waze", "sygic", "igo");
+        slots[1] = find(apps, used, AppRepository.MUSIC_PACKAGES, "music", "spotify", "audio");
+        slots[2] = find(apps, used, null, "radio", "fm ", " fm", "tuner");
+        slots[3] = find(apps, used, null, "video", "movie", "mx player", "vlc");
+        slots[4] = find(apps, used, null, "g connect", "gconnect", "zlink", "carplay", "android auto", "autolink");
+        slots[5] = find(apps, used, AppRepository.PHONE_PACKAGES, "bluetooth", "phone", "dialer");
+        slots[6] = "";
+        slots[7] = ALL_APPS;
+        SharedPreferences.Editor e = sp(c).edit();
+        for (int i = 0; i < MAX_SLOTS; i++) {
+            e.putString("slot_" + i, slots[i] == null ? "" : slots[i]);
+        }
+        e.putBoolean(READY, true).putInt(STAMP, stamp(c) + 1).apply();
+    }
+
+    public static void resetSlots(Context c, List<AppInfo> apps) {
+        assignDefaults(c, apps);
+    }
+
+    private static String find(List<AppInfo> apps, Set<String> used, String[] packages, String... words) {
+        if (packages != null) {
+            for (String pkg : packages) {
+                for (AppInfo a : apps) {
+                    if (a.component.getPackageName().equals(pkg) && !used.contains(a.key())) {
+                        used.add(a.key());
+                        return a.key();
+                    }
+                }
             }
         }
-        return out;
-    }
-
-    public static void setDock(Context c, List<String> keys) {
-        sp(c).edit().putString(KEY_DOCK, TextUtils.join(SEP, keys)).apply();
-    }
-
-    /** @return false if the app was already in the dock */
-    public static boolean addToDock(Context c, String key) {
-        List<String> list = getDock(c);
-        if (list.contains(key)) {
-            return false;
+        for (String w : words) {
+            for (AppInfo a : apps) {
+                String label = " " + a.label.toLowerCase(Locale.US) + " ";
+                if (label.contains(w) && !used.contains(a.key())) {
+                    used.add(a.key());
+                    return a.key();
+                }
+            }
         }
-        list.add(key);
-        setDock(c, list);
-        return true;
-    }
-
-    public static void removeFromDock(Context c, String key) {
-        List<String> list = getDock(c);
-        if (list.remove(key)) {
-            setDock(c, list);
-        }
-    }
-
-    public static String getTile(Context c, String tileId) {
-        return sp(c).getString("tile_" + tileId, null);
-    }
-
-    public static void setTile(Context c, String tileId, String key) {
-        SharedPreferences.Editor e = sp(c).edit();
-        if (key == null) {
-            e.remove("tile_" + tileId);
-        } else {
-            e.putString("tile_" + tileId, key);
-        }
-        e.apply();
+        return "";
     }
 }

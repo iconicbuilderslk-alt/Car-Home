@@ -2,13 +2,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
-    <!-- See and launch every installed app -->
+    <!-- A launcher must see and open every installed app (allowed by Google Play for launchers) -->
     <uses-permission
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
+    <!-- "Uninstall" in the All apps screen -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- Driving mode: media panel floating over the map -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <queries>
         <intent>
@@ -18,23 +19,25 @@
     </queries>
 
     <application
+        android:name=".CarHomeApp"
         android:allowBackup="true"
+        android:enableOnBackInvokedCallback="true"
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
+        android:supportsRtl="false"
         android:theme="@style/AppTheme"
-        tools:ignore="GoogleAppIndexingWarning">
+        tools:targetApi="33">
 
-        <!-- The car home screen: replaces the stock launcher when chosen as Home -->
+        <!-- The home screen. Choose "Car Home" when the head unit asks for a Home app. -->
         <activity
             android:name=".HomeActivity"
             android:clearTaskOnLaunch="true"
-            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|screenLayout|navigation"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation|uiMode"
             android:exported="true"
             android:launchMode="singleTask"
             android:resumeWhilePausing="true"
             android:stateNotNeeded="true"
-            android:windowSoftInputMode="adjustNothing"
-            tools:targetApi="n">
+            android:windowSoftInputMode="adjustNothing">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.HOME" />
@@ -43,29 +46,38 @@
             </intent-filter>
         </activity>
 
-        <!-- Full app drawer: every installed app -->
         <activity
-            android:name=".AppDrawerActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|screenLayout|navigation"
+            android:name=".MediaActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <activity
+            android:name=".EditShortcutsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|adjustResize" />
 
-        <!-- Keeps the launcher alive in the background and watches app installs/removals -->
-        <service
-            android:name=".LauncherService"
+        <activity
+            android:name=".AppDrawerActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation"
             android:exported="false"
-            android:stopWithTask="false" />
+            android:windowSoftInputMode="stateHidden|adjustResize" />
 
-        <receiver
-            android:name=".BootReceiver"
-            android:enabled="true"
-            android:exported="true">
+        <activity
+            android:name=".SettingsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation"
+            android:exported="false" />
+
+        <!-- Background: reads what any app is playing, and notices when a map starts navigating -->
+        <service
+            android:name=".MediaListenerService"
+            android:exported="true"
+            android:label="@string/listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
-                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
-        </receiver>
+        </service>
     </application>
 </manifest>
