@@ -136,7 +136,7 @@ public final class MediaPanel implements MediaState.Listener {
 
     private View buildPanel() {
         LinearLayout col = Ui.col(c);
-        if (style != FULL) Ui.bg(view, Ui.round(p.panel, 22, p.line, 1));
+        if (style != FULL) Ui.bg(view, Ui.round(p.panel, 26, p.line, 1));
         col.setPadding(Ui.dp(14), Ui.dp(10), Ui.dp(14), Ui.dp(14));
 
         LinearLayout head = Ui.row(c);
@@ -174,7 +174,7 @@ public final class MediaPanel implements MediaState.Listener {
         col.addView(head, Ui.lp(-1, Ui.dp(46)));
 
         art = new ImageView(c);
-        Ui.bg(art, Ui.round(p.panel2, 16));
+        Ui.bg(art, Ui.round(p.panel2, 20));
         clip(art);
         col.addView(art, Ui.margins(new LinearLayout.LayoutParams(-1, 0, 1f), 0, 8, 0, 10));
 

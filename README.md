@@ -1,4 +1,4 @@
-# Car Home 2.0 – home screen for Android car head units
+# Car Home 2.1 – home screen for Android car head units
 
 - Installs on **Android 4.0 (API 14)** head units and newer
 - Targets **Android 16 (API 36)**, as Google Play requires for new apps and updates
@@ -8,9 +8,9 @@
 
 | Feature | How it works |
 |---|---|
-| **Theme 1 · Tiles** | Big shortcut tiles, with a media panel on the driver side (right by default; the ⇄ button moves it) |
+| **Theme 1 · Tiles** | 8 big shortcut tiles (68dp app icons, 22sp names), with the media panel on the driver side (right by default; the ⇄ button moves it). All apps, Edit and Settings sit in the top bar |
 | **Theme 2 · Centre** | Music or video in the middle, shortcut apps in the corners |
-| **Shortcuts** | 4, 6 or 8 slots. Tap to open the app directly; hold to change it. On first start, Maps, Music, Radio, Video, G Connect / ZLink, Phone and All apps are filled in automatically when found |
+| **Shortcuts** | 4, 6 or 8 slots. Tap to open the app directly; hold to change it. On first start: Google Maps, G Connect / ZLink, Music, Tamil Radio, YouTube, **two free spaces** for your own apps, and All apps |
 | **Edit shortcuts** | Pick a slot, then pick any installed app. Suggestions include YouTube, Spotify and Waze when installed |
 | **Media panel** | Shows what any app is playing (ZLink, G Connect, local players), with play/pause/next/previous |
 | **Full screen** | ⤢ button, pinch out, or drag the corner. Pinch in, drag the corner, or press Back to return |
@@ -31,7 +31,7 @@ Car Home shows the song name on screen only. Nothing is stored or sent anywhere.
 ### Option A – GitHub (no software needed)
 1. Create a GitHub repository and upload everything in this folder, including the hidden `.github` folder.
 2. Open the **Actions** tab. **Build APK** runs by itself; you can also press *Run workflow*.
-3. When it finishes (about 3–5 minutes), download **CarHome-apk** from the run page and unzip it to get `CarHome-2.0.apk`.
+3. When it finishes (about 3–5 minutes), download **CarHome-apk** from the run page and unzip it to get `CarHome-2.1.apk`.
 
 ### Option B – Android Studio
 *File → Open* this folder → wait for Gradle sync → *Build → Build APK(s)*.

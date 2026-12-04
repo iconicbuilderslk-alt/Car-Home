@@ -22,9 +22,9 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
           mkdir -p out
-          cp app/build/outputs/apk/release/*.apk out/CarHome-2.0.apk
+          cp app/build/outputs/apk/release/*.apk out/CarHome-2.1.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: CarHome-apk
-          path: out/CarHome-2.0.apk
+          path: out/CarHome-2.1.apk

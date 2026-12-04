@@ -100,17 +100,17 @@ public final class Prefs {
         return sp(c).getBoolean(READY, false);
     }
 
-    /** First start: put the usual car apps into the 8 slots, matched by package or name. */
+    /** First start: Maps, G Connect, Music, Tamil Radio, YouTube, two free spaces, All apps. */
     public static void assignDefaults(Context c, List<AppInfo> apps) {
         Set<String> used = new HashSet<String>();
         String[] slots = new String[MAX_SLOTS];
         slots[0] = find(apps, used, AppRepository.NAV_PACKAGES, "maps", "navi", "waze", "sygic", "igo");
-        slots[1] = find(apps, used, AppRepository.MUSIC_PACKAGES, "music", "spotify", "audio");
-        slots[2] = find(apps, used, null, "radio", "fm ", " fm", "tuner");
-        slots[3] = find(apps, used, null, "video", "movie", "mx player", "vlc");
-        slots[4] = find(apps, used, null, "g connect", "gconnect", "zlink", "carplay", "android auto", "autolink");
-        slots[5] = find(apps, used, AppRepository.PHONE_PACKAGES, "bluetooth", "phone", "dialer");
-        slots[6] = "";
+        slots[1] = find(apps, used, null, "g connect", "gconnect", "zlink", "carplay", "android auto", "autolink");
+        slots[2] = find(apps, used, AppRepository.MUSIC_PACKAGES, "music", "spotify", "audio");
+        slots[3] = find(apps, used, null, "tamil radio", "tamil fm", "tamil", "radio", "fm ", " fm");
+        slots[4] = find(apps, used, new String[]{"com.google.android.youtube"}, "youtube");
+        slots[5] = "";   // free space for the user's own app
+        slots[6] = "";   // free space for the user's own app
         slots[7] = ALL_APPS;
         SharedPreferences.Editor e = sp(c).edit();
         for (int i = 0; i < MAX_SLOTS; i++) {

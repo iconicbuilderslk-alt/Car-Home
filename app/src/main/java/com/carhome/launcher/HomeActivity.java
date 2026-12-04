@@ -145,7 +145,7 @@ public class HomeActivity extends Activity {
     /** Theme 1: big tiles, media panel on the driver side. */
     private View buildTiles() {
         LinearLayout root = Ui.col(this);
-        root.setPadding(Ui.dp(14), Ui.dp(10), Ui.dp(14), Ui.dp(14));
+        root.setPadding(Ui.dp(16), Ui.dp(12), Ui.dp(16), Ui.dp(16));
         root.addView(header(false), Ui.lp(-1, Ui.dp(52)));
 
         final boolean right = !"left".equals(Prefs.get(this, Prefs.SIDE));
@@ -165,7 +165,7 @@ public class HomeActivity extends Activity {
         });
         LinearLayout mid = Ui.row(this);
         LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(0, -1, 1f);
-        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(Ui.dp(286), -1);
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(Ui.dp(280), -1);
         if (right) {
             plp.leftMargin = Ui.dp(12);
             mid.addView(grid, glp);
@@ -175,26 +175,7 @@ public class HomeActivity extends Activity {
             mid.addView(panel.view, plp);
             mid.addView(grid, glp);
         }
-        root.addView(mid, Ui.margins(new LinearLayout.LayoutParams(-1, 0, 1f), 0, 8, 0, 12));
-
-        LinearLayout bar = Ui.row(this);
-        bar.setPadding(Ui.dp(18), 0, Ui.dp(7), 0);
-        Ui.bg(bar, Ui.round(p.panel, 18, p.line, 1));
-        TextView hint = Ui.oneLine(Ui.text(this, "Tap a shortcut to open it · Hold it to change · Media sits on the driver side", 14, p.sub, false));
-        bar.addView(hint, new LinearLayout.LayoutParams(0, -2, 1f));
-        bar.addView(Ui.pill(this, p, R.drawable.ic_apps, "All apps", p.panel2, p.text, 44, new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                openDrawer();
-            }
-        }), Ui.margins(Ui.lpDp(-2, 44), 8, 0, 0, 0));
-        bar.addView(Ui.pill(this, p, R.drawable.ic_edit, "Edit shortcuts", p.panel2, p.text, 44, new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                editSlot(-1);
-            }
-        }), Ui.margins(Ui.lpDp(-2, 44), 8, 0, 0, 0));
-        root.addView(bar, Ui.lp(-1, Ui.dp(58)));
+        root.addView(mid, Ui.margins(new LinearLayout.LayoutParams(-1, 0, 1f), 0, 10, 0, 0));
         return root;
     }
 
@@ -280,10 +261,24 @@ public class HomeActivity extends Activity {
             right.addView(settings);
             h.addView(right, new LinearLayout.LayoutParams(0, -2, 1f));
         } else {
+            time.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 34 * Prefs.textScale(this));
             h.addView(time);
             h.addView(ampm, Ui.margins(Ui.lp(-2, -2), 6, 0, 0, 0));
             h.addView(date, Ui.margins(new LinearLayout.LayoutParams(0, -2, 1f), 16, 0, 12, 0));
-            h.addView(settings);
+            h.addView(Ui.pill(this, p, R.drawable.ic_apps, "All apps", p.panel, p.text, 48, new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    openDrawer();
+                }
+            }));
+            h.addView(Ui.iconButton(this, p, R.drawable.ic_edit, p.panel, p.text, 48, false, "Edit shortcuts",
+                    new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            editSlot(-1);
+                        }
+                    }), Ui.margins(Ui.lpDp(48, 48), 10, 0, 0, 0));
+            h.addView(settings, Ui.margins(Ui.lpDp(48, 48), 10, 0, 0, 0));
         }
         return h;
     }
@@ -323,7 +318,7 @@ public class HomeActivity extends Activity {
         final String key = Prefs.slot(this, slot);
         boolean all = Prefs.ALL_APPS.equals(key);
         String label = all ? "All Apps" : AppRepository.labelOf(this, key);
-        float radius = round ? 26 : 22;
+        float radius = 26;
         LinearLayout t = Ui.col(this);
         t.setPadding(Ui.dp(14), Ui.dp(14), Ui.dp(14), Ui.dp(14));
         t.setOnLongClickListener(new View.OnLongClickListener() {
@@ -340,11 +335,14 @@ public class HomeActivity extends Activity {
             Ui.bg(t, Ui.pressable(Ui.dashed(p.line, radius), Ui.round(p.pressed, radius),
                     Ui.round(p.panel, radius, p.accent, 3)));
             ImageView plus = Ui.icon(this, R.drawable.ic_add, p.accent);
-            plus.setPadding(Ui.dp(14), Ui.dp(14), Ui.dp(14), Ui.dp(14));
+            plus.setPadding(Ui.dp(17), Ui.dp(17), Ui.dp(17), Ui.dp(17));
             Ui.bg(plus, Ui.oval(p.panel));
-            t.addView(plus, Ui.lpDp(54, 54));
-            t.addView(Ui.text(this, "Add shortcut", 16, p.sub, true), Ui.margins(Ui.lp(-2, -2), 0, 10, 0, 0));
-            t.setContentDescription("Add shortcut");
+            t.addView(plus, Ui.lpDp(64, 64));
+            TextView add = Ui.text(this, "Add your app", 17, p.text, true);
+            add.setGravity(Gravity.CENTER);
+            t.addView(add, Ui.margins(Ui.lp(-2, -2), 0, 12, 0, 0));
+            t.addView(Ui.text(this, "Tap to choose", 13, p.sub, false), Ui.margins(Ui.lp(-2, -2), 0, 4, 0, 0));
+            t.setContentDescription("Add your app");
             Ui.clickable(t, new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -357,16 +355,17 @@ public class HomeActivity extends Activity {
         ImageView icon;
         if (all) {
             icon = Ui.icon(this, R.drawable.ic_apps, p.accent);
-            icon.setPadding(Ui.dp(13), Ui.dp(13), Ui.dp(13), Ui.dp(13));
-            Ui.bg(icon, round ? Ui.oval(p.panel2) : Ui.round(p.panel2, 16));
+            icon.setPadding(Ui.dp(17), Ui.dp(17), Ui.dp(17), Ui.dp(17));
+            Ui.bg(icon, round ? Ui.oval(p.panel2) : Ui.round(p.panel2, 22));
         } else {
             icon = new ImageView(this);
             Drawable d = AppRepository.iconOf(this, key);
             if (d != null) icon.setImageDrawable(d);
             icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
         }
-        Ui.bg(t, Ui.pressableRound(p, p.panel, radius));
-        TextView name = Ui.text(this, label, round ? 15 : 20, p.text, true);
+        Ui.bg(t, Ui.pressable(Ui.round(p.panel, radius, p.line, 1), Ui.round(p.pressed, radius),
+                Ui.round(p.panel, radius, p.accent, 3)));
+        TextView name = Ui.text(this, label, round ? 16 : 22, p.text, true);
         name.setMaxLines(2);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         if (round) {
@@ -375,9 +374,14 @@ public class HomeActivity extends Activity {
             t.addView(icon, Ui.lpDp(64, 64));
             t.addView(name, Ui.margins(Ui.lp(-1, -2), 0, 10, 0, 0));
         } else {
-            t.addView(icon, Ui.lpDp(58, 58));
+            t.setPadding(Ui.dp(16), Ui.dp(18), Ui.dp(16), Ui.dp(16));
+            t.addView(icon, Ui.lpDp(68, 68));
             t.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
             t.addView(name, Ui.lp(-1, -2));
+            String sub = subtitle(key, label);
+            if (sub.length() > 0) {
+                t.addView(Ui.oneLine(Ui.text(this, sub, 14, p.sub, false)), Ui.margins(Ui.lp(-1, -2), 0, 4, 0, 0));
+            }
         }
         t.setContentDescription("Open " + label);
         Ui.clickable(t, new View.OnClickListener() {
@@ -387,6 +391,21 @@ public class HomeActivity extends Activity {
             }
         });
         return t;
+    }
+
+    /** A short grey line under the app name, e.g. "Navigation". */
+    private String subtitle(String key, String label) {
+        if (Prefs.ALL_APPS.equals(key)) return "Every app";
+        ComponentName cn = AppRepository.component(key);
+        String pkg = cn == null ? "" : cn.getPackageName();
+        String l = label.toLowerCase(Locale.US);
+        if (AppRepository.isNav(pkg)) return "Navigation";
+        if (l.contains("connect") || l.contains("zlink") || l.contains("android auto") || l.contains("carplay")) return "Android Auto";
+        if (pkg.equals("com.google.android.youtube")) return "Videos & songs";
+        if (l.contains("radio") || l.contains(" fm")) return "Live radio";
+        if (l.contains("music") || l.contains("spotify")) return "Music";
+        if (l.contains("video") || l.contains("player")) return "Videos";
+        return "";
     }
 
     private void openSlot(String key) {
