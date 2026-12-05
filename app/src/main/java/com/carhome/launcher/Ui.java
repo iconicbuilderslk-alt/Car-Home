@@ -278,5 +278,16 @@ public final class Ui {
             }
             w.getDecorView().setSystemUiVisibility(flags);
         }
+        // Car head units have their own Back / Home keys, and Car Home has floating ones:
+        // the small Android navigation bar is hidden (a swipe from the edge brings it back for a moment)
+        android.view.WindowInsetsController ic = w.getInsetsController();
+        if (ic != null) {
+            if (Prefs.on(a, Prefs.HIDE_NAV)) {
+                ic.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                ic.hide(android.view.WindowInsets.Type.navigationBars());
+            } else {
+                ic.show(android.view.WindowInsets.Type.navigationBars());
+            }
+        }
     }
 }

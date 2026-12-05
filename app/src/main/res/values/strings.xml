@@ -3,6 +3,9 @@
     <string name="app_name">Car Home</string>
     <string name="listener_label">Car Home – show what is playing</string>
     <string name="cannot_open">Cannot open this app</string>
+    <string name="nav_buttons_label">Car Home Back and Home buttons</string>
+    <string name="nav_buttons_summary">Big Back and Home buttons over every app, on the driver side</string>
+    <string name="nav_buttons_about">Shows big Back and Home buttons on the side of the screen, over every app, so you don\'t need the small Android navigation bar while driving. Hold a button and drag to move the bar up or down. It only notices which app is open, to hide itself on the Car Home screen. It does not read or store anything on your screen.</string>
     <string name="access_hint">Turn on Car Home in this list, then come back</string>
     <string name="access_missing">This head unit has no Notification access screen</string>
     <string name="overlay_hint">Turn on “Display over other apps” for Car Home, then come back</string>

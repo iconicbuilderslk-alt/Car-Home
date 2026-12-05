@@ -85,6 +85,8 @@ public class SetupActivity extends Activity {
                     Ui.margins(Ui.lp(-2, -2), 0, 4, 0, 0));
             row.addView(info, Ui.margins(new LinearLayout.LayoutParams(0, Ui.dp(84), 1f), 10, 0, 0, 0));
         }
+        grid.addView(Ui.text(this, "Not needed: storage, phone, contacts, camera. Internet is used only for the weather.",
+                13, p.sub, false), Ui.margins(Ui.lp(-2, -2), 4, 12, 0, 0));
         ScrollView scroll = new ScrollView(this);
         scroll.addView(grid, new FrameLayout.LayoutParams(-1, -2));
         root.addView(scroll, Ui.margins(new LinearLayout.LayoutParams(-1, 0, 1f), 0, 16, 0, 12));

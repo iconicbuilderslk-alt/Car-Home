@@ -21,8 +21,9 @@ public final class Perms {
     public static final String MEDIA = "media";
     public static final String OVERLAY = "overlay";
     public static final String SYSTEM = "system";
+    public static final String BUTTONS = "buttons";
 
-    public static final String[] ALL = {HOME, LOCATION, NEARBY, NOTIFY, MEDIA, OVERLAY, SYSTEM};
+    public static final String[] ALL = {HOME, BUTTONS, LOCATION, MEDIA, OVERLAY, NOTIFY, NEARBY, SYSTEM};
 
     public static final int REQUEST_LOCATION = 31;
     public static final int REQUEST_NEARBY = 32;
@@ -46,6 +47,8 @@ public final class Perms {
                 return "Notification access";
             case OVERLAY:
                 return "Display over other apps";
+            case BUTTONS:
+                return "Back and Home buttons";
             default:
                 return "Modify system settings";
         }
@@ -65,6 +68,8 @@ public final class Perms {
                 return "Shows the song and controls from every music app";
             case OVERLAY:
                 return "Driving mode: media panel floating over the map";
+            case BUTTONS:
+                return "Big Back and Home buttons over every app (in Accessibility)";
             default:
                 return "Brightness slider in Quick controls";
         }
@@ -84,6 +89,8 @@ public final class Perms {
                 return R.drawable.ic_music;
             case OVERLAY:
                 return R.drawable.ic_nav;
+            case BUTTONS:
+                return R.drawable.ic_back;
             default:
                 return R.drawable.ic_brightness;
         }
@@ -106,6 +113,8 @@ public final class Perms {
                 return MediaControl.hasAccess(c);
             case OVERLAY:
                 return DrivingOverlay.canShow(c);
+            case BUTTONS:
+                return NavButtons.enabled(c);
             default:
                 return Settings.System.canWrite(c);
         }
@@ -149,6 +158,10 @@ public final class Perms {
                     break;
                 case OVERLAY:
                     DrivingOverlay.askPermission(a);
+                    break;
+                case BUTTONS:
+                    Toast.makeText(a, L.t("Find “Car Home Back and Home buttons” and turn it on"), Toast.LENGTH_LONG).show();
+                    a.startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
                     break;
                 default:
                     a.startActivity(new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS,

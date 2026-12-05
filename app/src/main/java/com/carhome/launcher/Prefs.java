@@ -39,6 +39,7 @@ public final class Prefs {
     public static final String VLOCK = "vlock";       // video lock while driving (off until turned on)
     public static final String LANG = "lang";         // auto | en | si | hi | ms | id
     public static final String SETUP_DONE = "setup_done";
+    public static final String HIDE_NAV = "hide_nav";   // hide Android's navigation bar on Car Home screens
 
     private static final String FILE = "carhome";
     private static final String STAMP = "stamp";

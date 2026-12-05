@@ -207,6 +207,16 @@ That is less than the reading at the last oil change	Itu kurang daripada bacaan 
 Cancel	Batal
 Counting km for the oil change	Mengira km untuk tukar minyak
 Car Home adds up the distance while you drive	Car Home menjumlahkan jarak semasa anda memandu
+Back and Home buttons	Butang Kembali dan Utama
+Big Back and Home buttons over every app (in Accessibility)	Butang Kembali dan Utama yang besar di atas setiap apl (dalam Kebolehcapaian)
+Find “Car Home Back and Home buttons” and turn it on	Cari “Car Home Back and Home buttons” dan hidupkan
+Hide the Android navigation bar	Sembunyikan bar navigasi Android
+Use your car's Back and Home keys, or Car Home's buttons. Swipe from the edge to see the bar for a moment	Gunakan kekunci Kembali dan Utama kereta anda, atau butang Car Home. Leret dari tepi untuk melihat bar seketika
+Back and Home buttons over apps	Butang Kembali dan Utama di atas apl
+On · hold a button and drag to move it up or down	Hidup · tekan lama dan seret butang untuk alih ke atas atau bawah
+Big buttons on the driver side of every app. Turned on in Android's Accessibility settings	Butang besar di sebelah pemandu dalam setiap apl. Dihidupkan dalam tetapan Kebolehcapaian Android
+Turn on	Hidupkan
+Not needed: storage, phone, contacts, camera. Internet is used only for the weather.	Tidak diperlukan: storan, telefon, kenalan, kamera. Internet hanya untuk cuaca.
 Welcome to Car Home	Selamat datang ke Car Home
 Allow these so every feature works. You can change them later in Settings.	Benarkan ini supaya setiap ciri berfungsi. Anda boleh menukarnya kemudian dalam Tetapan.
 Not needed: storage, phone, contacts, camera	Tidak diperlukan: storan, telefon, kenalan, kamera

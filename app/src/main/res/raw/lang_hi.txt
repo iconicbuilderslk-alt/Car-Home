@@ -207,6 +207,16 @@ That is less than the reading at the last oil change	यह पिछली ब�
 Cancel	रद्द करें
 Counting km for the oil change	तेल बदलने के लिए km गिन रहा है
 Car Home adds up the distance while you drive	आपके चलाते समय Car Home दूरी जोड़ता है
+Back and Home buttons	बैक और होम बटन
+Big Back and Home buttons over every app (in Accessibility)	हर ऐप के ऊपर बड़े बैक और होम बटन (सुलभता में)
+Find “Car Home Back and Home buttons” and turn it on	“Car Home Back and Home buttons” खोजकर चालू करें
+Hide the Android navigation bar	Android नेविगेशन बार छिपाएँ
+Use your car's Back and Home keys, or Car Home's buttons. Swipe from the edge to see the bar for a moment	अपनी कार के बैक और होम बटन, या Car Home के बटन इस्तेमाल करें। बार कुछ पल देखने के लिए किनारे से स्वाइप करें
+Back and Home buttons over apps	ऐप्स के ऊपर बैक और होम बटन
+On · hold a button and drag to move it up or down	चालू · ऊपर-नीचे करने के लिए बटन दबाकर खींचें
+Big buttons on the driver side of every app. Turned on in Android's Accessibility settings	हर ऐप में ड्राइवर की तरफ़ बड़े बटन। Android की सुलभता सेटिंग में चालू होते हैं
+Turn on	चालू करें
+Not needed: storage, phone, contacts, camera. Internet is used only for the weather.	ज़रूरी नहीं: स्टोरेज, फ़ोन, संपर्क, कैमरा। इंटरनेट सिर्फ़ मौसम के लिए है।
 Welcome to Car Home	Car Home में आपका स्वागत है
 Allow these so every feature works. You can change them later in Settings.	हर सुविधा चले, इसके लिए इनकी अनुमति दें। बाद में सेटिंग्स में बदल सकते हैं।
 Not needed: storage, phone, contacts, camera	ज़रूरी नहीं: स्टोरेज, फ़ोन, संपर्क, कैमरा

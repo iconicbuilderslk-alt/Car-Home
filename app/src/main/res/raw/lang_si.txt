@@ -207,6 +207,16 @@ That is less than the reading at the last oil change	එය අවසන් ත�
 Cancel	අවලංගු කරන්න
 Counting km for the oil change	තෙල් මාරුව සඳහා කි.මී. ගණන් කරයි
 Car Home adds up the distance while you drive	ඔබ ධාවනය කරන විට Car Home දුර එකතු කරයි
+Back and Home buttons	ආපසු සහ මුල් බොත්තම්
+Big Back and Home buttons over every app (in Accessibility)	සෑම යෙදුමක් මතම විශාල ආපසු සහ මුල් බොත්තම් (ප්‍රවේශ්‍යතාවයේ)
+Find “Car Home Back and Home buttons” and turn it on	“Car Home Back and Home buttons” සොයා සක්‍රිය කරන්න
+Hide the Android navigation bar	Android සංචාලන තීරුව සඟවන්න
+Use your car's Back and Home keys, or Car Home's buttons. Swipe from the edge to see the bar for a moment	ඔබේ වාහනයේ ආපසු සහ මුල් යතුරු, නැත්නම් Car Home බොත්තම් භාවිතා කරන්න. තීරුව මොහොතකට බැලීමට කෙළවරෙන් ස්වයිප් කරන්න
+Back and Home buttons over apps	යෙදුම් මත ආපසු සහ මුල් බොත්තම්
+On · hold a button and drag to move it up or down	සක්‍රියයි · ඉහළට හෝ පහළට ගෙන යාමට බොත්තමක් අල්ලා ඇදගෙන යන්න
+Big buttons on the driver side of every app. Turned on in Android's Accessibility settings	සෑම යෙදුමකම රියදුරු පැත්තේ විශාල බොත්තම්. Android ප්‍රවේශ්‍යතා සැකසුම්වල සක්‍රිය කරයි
+Turn on	සක්‍රිය කරන්න
+Not needed: storage, phone, contacts, camera. Internet is used only for the weather.	අවශ්‍ය නැත: ගබඩාව, දුරකථනය, සම්බන්ධතා, කැමරාව. අන්තර්ජාලය කාලගුණය සඳහා පමණි.
 Welcome to Car Home	Car Home වෙත සාදරයෙන් පිළිගනිමු
 Allow these so every feature works. You can change them later in Settings.	සියලු විශේෂාංග ක්‍රියා කිරීමට මේවාට ඉඩ දෙන්න. පසුව සැකසුම්වල වෙනස් කළ හැක.
 Not needed: storage, phone, contacts, camera	අවශ්‍ය නැත: ගබඩාව, දුරකථනය, සම්බන්ධතා, කැමරාව

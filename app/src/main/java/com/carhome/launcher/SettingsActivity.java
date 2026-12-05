@@ -778,6 +778,25 @@ public class SettingsActivity extends Activity {
                 build();
             }
         });
+        final boolean hideNav = Prefs.on(this, Prefs.HIDE_NAV);
+        toggle("Hide the Android navigation bar", "Use your car's Back and Home keys, or Car Home's buttons. "
+                + "Swipe from the edge to see the bar for a moment", hideNav, new Runnable() {
+            @Override
+            public void run() {
+                Prefs.set(SettingsActivity.this, Prefs.HIDE_NAV, !hideNav);
+                build();
+            }
+        });
+        boolean buttons = NavButtons.enabled(this);
+        action("Back and Home buttons over apps",
+                buttons ? "On · hold a button and drag to move it up or down"
+                        : "Big buttons on the driver side of every app. Turned on in Android's Accessibility settings",
+                buttons ? "Settings" : "Turn on", new Runnable() {
+                    @Override
+                    public void run() {
+                        Perms.ask(SettingsActivity.this, Perms.BUTTONS);
+                    }
+                });
         boolean isHome = Perms.granted(this, Perms.HOME);
         action("Make Car Home your home screen",
                 "Then it opens by itself every time the car starts, and the Home button comes here",

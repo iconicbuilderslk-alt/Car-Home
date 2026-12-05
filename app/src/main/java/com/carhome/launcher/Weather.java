@@ -123,6 +123,6 @@ public final class Weather {
     public static String text() {
         if (!ready()) return "";
         String t = Math.round(temp) + "°";
-        return rain >= 0 ? t + "  ·  " + rain + "%" : t;
+        return rain >= 0 ? t + "   ☂ " + rain + "%" : t; // umbrella: today's chance of rain
     }
 }

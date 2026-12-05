@@ -1,4 +1,4 @@
-# Car Home 2.6 – home screen for Android car head units
+# Car Home 2.7 – home screen for Android car head units
 
 - Installs on **Android 11 (API 30)** head units and newer
 - Targets **Android 16 (API 36)**, as Google Play requires for new apps and updates
@@ -24,6 +24,7 @@
 | **Quick controls** | Swipe down from the top, or the ⚡ button: brightness and volume sliders; Wi-Fi, Bluetooth, Hotspot, Standby clock, Night dim, Video lock, Speed alert, All settings |
 | **Video lock** | Optional: covers YouTube and other video apps while the car moves (sound keeps playing). "I'm a passenger" lifts it for 30 minutes |
 | **Languages** | English, Sinhala, Hindi, Malay, Indonesian (Settings → Language; Automatic follows the phone) |
+| **Back & Home buttons** | Android's small navigation bar is hidden on Car Home (head units have their own keys). Optional big floating Back and Home buttons on the driver side of every app, drag to move (an accessibility service: it only notices which app is open) |
 | **First start** | One screen listing every permission, why it's needed, and an Allow button for each |
 | **Settings** | Main theme, Layout & media, Wallpaper & colours, Home shortcuts, Clock & standby, Speed & weather, Home & Work, Reminders, Permissions, Language, Start-up, About |
 | **All apps** | Every installed app, with search. Hold an app for *Add to home screen*, *App info* or *Uninstall* |
@@ -39,6 +40,7 @@
 | Notification access | Song and controls from every music app; noticing map navigation |
 | Display over other apps | Driving mode and video lock |
 | Modify system settings | Brightness slider |
+| Accessibility: Car Home Back and Home buttons (optional) | Floating Back / Home over other apps. On Android 13+ a side-loaded APK may first need App info → ⋮ → "Allow restricted settings". On Play, an accessibility service that is not an accessibility tool needs a declaration and may be refused |
 
 Not needed: storage, phone, contacts, camera. Internet is granted automatically and is used only for the weather.
 

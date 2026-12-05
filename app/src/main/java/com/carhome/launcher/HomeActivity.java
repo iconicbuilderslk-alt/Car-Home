@@ -278,10 +278,10 @@ public class HomeActivity extends Activity implements Speed.Listener, Weather.Li
 
     private void addChips(LinearLayout h) {
         weatherIcon = new ImageView(this);
-        weatherText = Ui.oneLine(Ui.text(this, "", 16, p.text, true));
+        weatherText = Ui.oneLine(Ui.text(this, "", 18, p.text, true));
         weatherChip = chip(R.drawable.ic_cloud, weatherText, weatherIcon);
         h.addView(weatherChip, Ui.margins(Ui.lp(-2, Ui.dp(44)), 8, 0, 0, 0));
-        speedText = Ui.oneLine(Ui.text(this, "", 16, p.text, true));
+        speedText = Ui.oneLine(Ui.text(this, "", 18, p.text, true));
         speedChip = chip(R.drawable.ic_speed, speedText, null);
         Ui.clickable(speedChip, new View.OnClickListener() {
             @Override
@@ -367,7 +367,7 @@ public class HomeActivity extends Activity implements Speed.Listener, Weather.Li
     private View buildTiles() {
         LinearLayout root = Ui.col(this);
         root.setPadding(Ui.dp(16), Ui.dp(12), Ui.dp(16), Ui.dp(16));
-        root.addView(header(false), Ui.lp(-1, Ui.dp(52)));
+        root.addView(header(false), Ui.lp(-1, Ui.dp(64)));
 
         final boolean right = !"left".equals(Prefs.get(this, Prefs.SIDE));
         int n = Prefs.slotCount(this);
@@ -404,7 +404,7 @@ public class HomeActivity extends Activity implements Speed.Listener, Weather.Li
     private View buildCentre() {
         LinearLayout root = Ui.col(this);
         root.setPadding(Ui.dp(16), Ui.dp(10), Ui.dp(16), Ui.dp(14));
-        root.addView(header(true), Ui.lp(-1, Ui.dp(52)));
+        root.addView(header(true), Ui.lp(-1, Ui.dp(64)));
 
         int n = Prefs.slotCount(this);
         int per = n / 2;
@@ -463,10 +463,12 @@ public class HomeActivity extends Activity implements Speed.Listener, Weather.Li
     private View header(boolean centred) {
         LinearLayout h = Ui.row(this);
         String style = Prefs.get(this, Prefs.CLOCK);
-        time = Ui.text(this, "", 32, p.text, true);
+        // Big enough to read at a glance from the driver's seat, all on one line
+        time = Ui.text(this, "", 46, p.text, true);
         time.setTypeface(Ui.clockFace(style));
-        ampm = Ui.text(this, "", 15, p.accent, true);
-        date = Ui.oneLine(Ui.text(this, "", 16, p.sub, false));
+        time.setIncludeFontPadding(false);
+        ampm = Ui.text(this, "", 20, p.accent, true);
+        date = Ui.oneLine(Ui.text(this, "", 24, p.text, false));
         ImageView settings = Ui.iconButton(this, p, R.drawable.ic_settings, p.panel, p.text, 48, centred, "Settings",
                 new View.OnClickListener() {
                     @Override
@@ -496,7 +498,6 @@ public class HomeActivity extends Activity implements Speed.Listener, Weather.Li
             right.addView(settings, Ui.margins(Ui.lpDp(48, 48), 10, 0, 0, 0));
             h.addView(right, new LinearLayout.LayoutParams(0, -2, 1f));
         } else {
-            time.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 34 * Prefs.textScale(this));
             h.addView(time);
             h.addView(ampm, Ui.margins(Ui.lp(-2, -2), 6, 0, 0, 0));
             h.addView(date, Ui.margins(new LinearLayout.LayoutParams(0, -2, 1f), 16, 0, 4, 0));
@@ -529,7 +530,9 @@ public class HomeActivity extends Activity implements Speed.Listener, Weather.Li
         boolean h24 = android.text.format.DateFormat.is24HourFormat(this);
         time.setText(new SimpleDateFormat(h24 ? "HH:mm" : "h:mm", loc).format(now));
         ampm.setText(h24 ? "" : new SimpleDateFormat("a", loc).format(now));
-        date.setText(new SimpleDateFormat("EEEE, d MMMM", loc).format(now));
+        // Full day and month on wide screens; short form on 1024-wide head units so nothing is cut
+        boolean wide = getResources().getConfiguration().screenWidthDp >= 1150;
+        date.setText(new SimpleDateFormat(wide ? "EEEE, d MMMM" : "EEE, d MMM", loc).format(now));
     }
 
     // ------------------------------------------------------------------ shortcut slots

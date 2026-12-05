@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Floating Back / Home buttons. Only window changes are watched (to hide the buttons on Car Home);
+     no screen content is read. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/nav_buttons_about"
+    android:notificationTimeout="100"
+    android:summary="@string/nav_buttons_summary" />
