@@ -31,7 +31,7 @@ Car Home shows the song name on screen only. Nothing is stored or sent anywhere.
 ### Option A – GitHub (no software needed)
 1. Create a GitHub repository and upload everything in this folder, including the hidden `.github` folder.
 2. Open the **Actions** tab. **Build APK** runs by itself; you can also press *Run workflow*.
-3. When it finishes (about 3–5 minutes), download **CarHome-apk** from the run page and unzip it to get `CarHome-2.3.apk`.
+3. When it finishes (about 3–5 minutes), download **CarHome-apk** from the run page and unzip it to get `CarHome.apk`. Or download it straight from the **Releases** page: `releases/latest/download/CarHome.apk`.
 
 ### Option B – Android Studio
 *File → Open* this folder → wait for Gradle sync → *Build → Build APK(s)*.
