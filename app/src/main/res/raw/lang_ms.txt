@@ -186,6 +186,27 @@ today	hari ini
 in	dalam
 day	hari
 days	hari
+OIL CHANGE BY KILOMETRES	TUKAR MINYAK MENGIKUT KILOMETER
+Change oil every	Tukar minyak setiap
+Your car's odometer can't be read by apps, so Car Home counts the kilometres with GPS while it runs. Choose how often your oil is changed to start.	Apl tidak dapat membaca odometer kereta, jadi Car Home mengira kilometer dengan GPS semasa ia berjalan. Pilih kekerapan tukar minyak untuk bermula.
+Needed to count the kilometres you drive	Diperlukan untuk mengira kilometer yang dipandu
+left	lagi
+next at	seterusnya pada
+on the odometer	pada odometer
+Driven since the last oil change	Dipandu sejak tukar minyak terakhir
+Oil changed today	Minyak ditukar hari ini
+Correct from the odometer	Betulkan daripada odometer
+Type the odometer reading now to fix the count	Taip bacaan odometer sekarang untuk membetulkan kiraan
+Correct	Betulkan
+Your car's odometer can't be read by apps, so Car Home counts the kilometres with GPS while it runs. You are reminded 300 km before. Correct it from the odometer now and then.	Apl tidak dapat membaca odometer kereta, jadi Car Home mengira kilometer dengan GPS semasa ia berjalan. Anda diingatkan 300 km lebih awal. Betulkan daripada odometer sekali-sekala.
+Odometer, km	Odometer, km
+Type the odometer reading if you can see it (optional). It lets you correct the count later.	Taip bacaan odometer jika boleh (pilihan). Ia membolehkan anda membetulkan kiraan kemudian.
+Type the odometer reading now.	Taip bacaan odometer sekarang.
+Start counting	Mula mengira
+That is less than the reading at the last oil change	Itu kurang daripada bacaan semasa tukar minyak terakhir
+Cancel	Batal
+Counting km for the oil change	Mengira km untuk tukar minyak
+Car Home adds up the distance while you drive	Car Home menjumlahkan jarak semasa anda memandu
 Welcome to Car Home	Selamat datang ke Car Home
 Allow these so every feature works. You can change them later in Settings.	Benarkan ini supaya setiap ciri berfungsi. Anda boleh menukarnya kemudian dalam Tetapan.
 Not needed: storage, phone, contacts, camera	Tidak diperlukan: storan, telefon, kenalan, kamera

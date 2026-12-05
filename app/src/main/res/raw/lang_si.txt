@@ -186,6 +186,27 @@ today	අද
 in	තවත්
 day	දිනයි
 days	දින
+OIL CHANGE BY KILOMETRES	කිලෝමීටර් අනුව තෙල් මාරුව
+Change oil every	තෙල් මාරු කරන්නේ
+Your car's odometer can't be read by apps, so Car Home counts the kilometres with GPS while it runs. Choose how often your oil is changed to start.	යෙදුම්වලට වාහනයේ ඕඩෝමීටරය කියවිය නොහැකි නිසා, Car Home ක්‍රියාත්මක වන විට GPS මඟින් කිලෝමීටර ගණන් කරයි. ආරම්භ කිරීමට තෙල් මාරු කරන වාර ගණන තෝරන්න.
+Needed to count the kilometres you drive	ඔබ ධාවනය කරන කිලෝමීටර ගණන් කිරීමට අවශ්‍යයි
+left	ඉතිරියි
+next at	ඊළඟ මාරුව
+on the odometer	ඕඩෝමීටරයේ
+Driven since the last oil change	අවසන් තෙල් මාරුවෙන් පසු ධාවනය කළ දුර
+Oil changed today	අද තෙල් මාරු කළා
+Correct from the odometer	ඕඩෝමීටරයෙන් නිවැරදි කරන්න
+Type the odometer reading now to fix the count	ගණන නිවැරදි කිරීමට දැන් ඕඩෝමීටර කියවීම ටයිප් කරන්න
+Correct	නිවැරදි කරන්න
+Your car's odometer can't be read by apps, so Car Home counts the kilometres with GPS while it runs. You are reminded 300 km before. Correct it from the odometer now and then.	යෙදුම්වලට වාහනයේ ඕඩෝමීටරය කියවිය නොහැකි නිසා, Car Home ක්‍රියාත්මක වන විට GPS මඟින් කිලෝමීටර ගණන් කරයි. කි.මී. 300කට පෙර සිහිකැඳවයි. වරින් වර ඕඩෝමීටරයෙන් නිවැරදි කරන්න.
+Odometer, km	ඕඩෝමීටරය, කි.මී.
+Type the odometer reading if you can see it (optional). It lets you correct the count later.	හැකි නම් ඕඩෝමීටර කියවීම ටයිප් කරන්න (අනිවාර්ය නැත). පසුව ගණන නිවැරදි කිරීමට එය උපකාරී වේ.
+Type the odometer reading now.	දැන් ඕඩෝමීටර කියවීම ටයිප් කරන්න.
+Start counting	ගණන් කිරීම අරඹන්න
+That is less than the reading at the last oil change	එය අවසන් තෙල් මාරුවේ කියවීමට වඩා අඩුයි
+Cancel	අවලංගු කරන්න
+Counting km for the oil change	තෙල් මාරුව සඳහා කි.මී. ගණන් කරයි
+Car Home adds up the distance while you drive	ඔබ ධාවනය කරන විට Car Home දුර එකතු කරයි
 Welcome to Car Home	Car Home වෙත සාදරයෙන් පිළිගනිමු
 Allow these so every feature works. You can change them later in Settings.	සියලු විශේෂාංග ක්‍රියා කිරීමට මේවාට ඉඩ දෙන්න. පසුව සැකසුම්වල වෙනස් කළ හැක.
 Not needed: storage, phone, contacts, camera	අවශ්‍ය නැත: ගබඩාව, දුරකථනය, සම්බන්ධතා, කැමරාව

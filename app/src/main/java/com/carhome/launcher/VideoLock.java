@@ -41,7 +41,8 @@ public final class VideoLock {
     /** Starts or stops the background speed watch, as the setting and permissions allow. */
     public static void sync(Context c) {
         Intent i = new Intent(c, DriveService.class);
-        if (Prefs.on(c, Prefs.VLOCK) && Speed.allowed(c) && DrivingOverlay.canShow(c)) {
+        boolean lock = Prefs.on(c, Prefs.VLOCK) && DrivingOverlay.canShow(c);
+        if (Speed.allowed(c) && (lock || Odo.active(c))) {
             try {
                 c.startForegroundService(i);
             } catch (Exception ignored) {
@@ -49,8 +50,8 @@ public final class VideoLock {
             }
         } else {
             c.stopService(i);
-            hide(c);
         }
+        if (!lock) hide(c);
     }
 
     /** Called on every speed reading and media change. */

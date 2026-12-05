@@ -1,4 +1,4 @@
-# Car Home 2.5 – home screen for Android car head units
+# Car Home 2.6 – home screen for Android car head units
 
 - Installs on **Android 11 (API 30)** head units and newer
 - Targets **Android 16 (API 36)**, as Google Play requires for new apps and updates
@@ -19,7 +19,7 @@
 | **Speedometer & speed alert** | GPS speed in the top bar; a short beep above your limit (50–120 km/h) |
 | **Weather** | Temperature and today's chance of rain in the top bar, from Open-Meteo (refreshed every 30 minutes) |
 | **Home & Work** | Optional buttons that start Google Maps navigation to saved addresses |
-| **Reminders** | Optional: revenue licence, insurance and oil change; shown on the home screen a week before, with a notification |
+| **Reminders** | Optional: revenue licence, insurance and oil change by date (a week before), plus oil change by kilometres: choose 3,000–10,000 km, Car Home counts the distance with GPS (apps cannot read the car odometer), warns 300 km before, and can be corrected from the odometer |
 | **Standby clock** | Big clock (Bold, Thin, Digital or Analog) with weather and the song playing, after 1–10 minutes without a touch |
 | **Quick controls** | Swipe down from the top, or the ⚡ button: brightness and volume sliders; Wi-Fi, Bluetooth, Hotspot, Standby clock, Night dim, Video lock, Speed alert, All settings |
 | **Video lock** | Optional: covers YouTube and other video apps while the car moves (sound keeps playing). "I'm a passenger" lifts it for 30 minutes |

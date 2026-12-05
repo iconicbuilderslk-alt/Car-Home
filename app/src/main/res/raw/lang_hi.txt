@@ -186,6 +186,27 @@ today	आज
 in	में
 day	दिन
 days	दिन
+OIL CHANGE BY KILOMETRES	किलोमीटर के हिसाब से तेल बदलना
+Change oil every	तेल हर बार बदलें
+Your car's odometer can't be read by apps, so Car Home counts the kilometres with GPS while it runs. Choose how often your oil is changed to start.	ऐप्स कार का ओडोमीटर नहीं पढ़ सकते, इसलिए Car Home चलते समय GPS से किलोमीटर गिनता है। शुरू करने के लिए चुनें कि तेल कितने किलोमीटर पर बदलता है।
+Needed to count the kilometres you drive	आपके चलाए किलोमीटर गिनने के लिए ज़रूरी
+left	बाकी
+next at	अगला
+on the odometer	ओडोमीटर पर
+Driven since the last oil change	पिछली बार तेल बदलने के बाद चली दूरी
+Oil changed today	आज तेल बदला
+Correct from the odometer	ओडोमीटर से ठीक करें
+Type the odometer reading now to fix the count	गिनती ठीक करने के लिए अभी की ओडोमीटर रीडिंग लिखें
+Correct	ठीक करें
+Your car's odometer can't be read by apps, so Car Home counts the kilometres with GPS while it runs. You are reminded 300 km before. Correct it from the odometer now and then.	ऐप्स कार का ओडोमीटर नहीं पढ़ सकते, इसलिए Car Home चलते समय GPS से किलोमीटर गिनता है। 300 km पहले याद दिलाया जाता है। समय-समय पर ओडोमीटर से ठीक करें।
+Odometer, km	ओडोमीटर, km
+Type the odometer reading if you can see it (optional). It lets you correct the count later.	अगर दिख रही हो तो ओडोमीटर रीडिंग लिखें (वैकल्पिक)। इससे बाद में गिनती ठीक कर सकते हैं।
+Type the odometer reading now.	अभी की ओडोमीटर रीडिंग लिखें।
+Start counting	गिनती शुरू करें
+That is less than the reading at the last oil change	यह पिछली बार तेल बदलते समय की रीडिंग से कम है
+Cancel	रद्द करें
+Counting km for the oil change	तेल बदलने के लिए km गिन रहा है
+Car Home adds up the distance while you drive	आपके चलाते समय Car Home दूरी जोड़ता है
 Welcome to Car Home	Car Home में आपका स्वागत है
 Allow these so every feature works. You can change them later in Settings.	हर सुविधा चले, इसके लिए इनकी अनुमति दें। बाद में सेटिंग्स में बदल सकते हैं।
 Not needed: storage, phone, contacts, camera	ज़रूरी नहीं: स्टोरेज, फ़ोन, संपर्क, कैमरा

@@ -586,6 +586,7 @@ public class SettingsActivity extends Activity {
             @Override
             public void run() {
                 Prefs.set(SettingsActivity.this, Prefs.REMIND, !on);
+                VideoLock.sync(SettingsActivity.this);
                 if (!on && !Perms.granted(SettingsActivity.this, Perms.NOTIFY)) {
                     Perms.ask(SettingsActivity.this, Perms.NOTIFY);
                 }
@@ -611,7 +612,87 @@ public class SettingsActivity extends Activity {
                 }
             });
         }
-        note("Tip: after an oil change, set the next one about 5,000 km or 3 months ahead.");
+        oilByKm();
+    }
+
+    private void oilByKm() {
+        label("OIL CHANGE BY KILOMETRES");
+        content.addView(seg("Change oil every", Odo.EVERY, new String[][]{{"", "Off"}, {"3000", "3,000 km"},
+                {"5000", "5,000 km"}, {"7500", "7,500 km"}, {"10000", "10,000 km"}}), Ui.margins(Ui.lp(-1, -2), 0, 0, 0, 12));
+        if (Odo.every(this) <= 0) {
+            note("Your car's odometer can't be read by apps, so Car Home counts the kilometres with GPS "
+                    + "while it runs. Choose how often your oil is changed to start.");
+            return;
+        }
+        if (!Speed.allowed(this)) {
+            action("Location is not allowed", "Needed to count the kilometres you drive", "Allow", new Runnable() {
+                @Override
+                public void run() {
+                    Perms.ask(SettingsActivity.this, Perms.LOCATION);
+                }
+            });
+        }
+        int driven = Odo.kmDriven(this);
+        int left = Odo.kmLeft(this);
+        String sub = Odo.km(driven) + "  ·  " + (left >= 0 ? Odo.km(left) + " " + L.t("left")
+                : L.t("overdue by") + " " + Odo.km(-left));
+        int at = Odo.odoAtChange(this);
+        if (at > 0) sub += "  ·  " + L.t("next at") + " " + Odo.km(at + Odo.every(this)) + " " + L.t("on the odometer");
+        action("Driven since the last oil change", sub, "Oil changed today", new Runnable() {
+            @Override
+            public void run() {
+                askOdometer(true);
+            }
+        });
+        if (at > 0) {
+            action("Correct from the odometer", "Type the odometer reading now to fix the count", "Correct",
+                    new Runnable() {
+                        @Override
+                        public void run() {
+                            askOdometer(false);
+                        }
+                    });
+        }
+        note("Your car's odometer can't be read by apps, so Car Home counts the kilometres with GPS while it runs. "
+                + "You are reminded " + Odo.SOON_KM + " km before. Correct it from the odometer now and then.");
+    }
+
+    /** Asks for the odometer reading: after an oil change (optional) or to correct the count. */
+    private void askOdometer(final boolean changed) {
+        final EditText e = new EditText(this);
+        e.setInputType(InputType.TYPE_CLASS_NUMBER);
+        e.setHint(L.t("Odometer, km"));
+        e.setTextSize(20);
+        android.widget.FrameLayout box = new android.widget.FrameLayout(this);
+        box.setPadding(Ui.dp(24), Ui.dp(8), Ui.dp(24), 0);
+        box.addView(e);
+        android.app.AlertDialog.Builder b = new android.app.AlertDialog.Builder(this)
+                .setTitle(L.t(changed ? "Oil changed today" : "Correct from the odometer"))
+                .setMessage(L.t(changed ? "Type the odometer reading if you can see it (optional). It lets you correct the count later."
+                        : "Type the odometer reading now."))
+                .setView(box)
+                .setPositiveButton(L.t(changed ? "Start counting" : "Correct"),
+                        new android.content.DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(android.content.DialogInterface d, int which) {
+                                int km = 0;
+                                try {
+                                    km = Integer.parseInt(e.getText().toString().trim());
+                                } catch (NumberFormatException ignored) {
+                                }
+                                if (changed) {
+                                    Odo.changed(SettingsActivity.this, km);
+                                } else if (!Odo.correct(SettingsActivity.this, km)) {
+                                    android.widget.Toast.makeText(SettingsActivity.this,
+                                            L.t("That is less than the reading at the last oil change"),
+                                            android.widget.Toast.LENGTH_LONG).show();
+                                }
+                                VideoLock.sync(SettingsActivity.this);
+                                build();
+                            }
+                        })
+                .setNegativeButton(L.t("Cancel"), null);
+        b.show();
     }
 
     private void pickDate(final String key, long current) {
@@ -751,6 +832,7 @@ public class SettingsActivity extends Activity {
                 @Override
                 public void onClick(View v) {
                     Prefs.set(SettingsActivity.this, key, id);
+                    VideoLock.sync(SettingsActivity.this); // oil km counting may start or stop
                     build();
                 }
             });

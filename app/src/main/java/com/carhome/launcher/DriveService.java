@@ -35,10 +35,12 @@ public class DriveService extends Service {
         PendingIntent pi = PendingIntent.getActivity(this, 3,
                 new Intent(this, SettingsActivity.class).putExtra(SettingsActivity.EXTRA_SECTION, "speed"),
                 PendingIntent.FLAG_IMMUTABLE);
+        boolean lock = Prefs.on(this, Prefs.VLOCK);
         Notification n = new Notification.Builder(this, CHANNEL)
-                .setSmallIcon(R.drawable.ic_lock)
-                .setContentTitle(L.t("Video lock is on"))
-                .setContentText(L.t("Videos are hidden while the car is moving"))
+                .setSmallIcon(lock ? R.drawable.ic_lock : R.drawable.ic_speed)
+                .setContentTitle(L.t(lock ? "Video lock is on" : "Counting km for the oil change"))
+                .setContentText(L.t(lock ? "Videos are hidden while the car is moving"
+                        : "Car Home adds up the distance while you drive"))
                 .setContentIntent(pi)
                 .setOngoing(true)
                 .build();
@@ -59,6 +61,7 @@ public class DriveService extends Service {
 
     @Override
     public void onDestroy() {
+        Odo.flush(this);
         MediaState.remove(media);
         Speed.stop();
         VideoLock.hide(this);

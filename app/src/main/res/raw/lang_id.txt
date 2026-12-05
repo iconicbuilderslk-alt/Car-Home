@@ -186,6 +186,27 @@ today	hari ini
 in	dalam
 day	hari
 days	hari
+OIL CHANGE BY KILOMETRES	GANTI OLI BERDASARKAN KILOMETER
+Change oil every	Ganti oli setiap
+Your car's odometer can't be read by apps, so Car Home counts the kilometres with GPS while it runs. Choose how often your oil is changed to start.	Aplikasi tidak bisa membaca odometer mobil, jadi Car Home menghitung kilometer dengan GPS selama berjalan. Pilih seberapa sering oli diganti untuk memulai.
+Needed to count the kilometres you drive	Diperlukan untuk menghitung kilometer yang ditempuh
+left	lagi
+next at	berikutnya di
+on the odometer	di odometer
+Driven since the last oil change	Ditempuh sejak ganti oli terakhir
+Oil changed today	Oli diganti hari ini
+Correct from the odometer	Koreksi dari odometer
+Type the odometer reading now to fix the count	Ketik angka odometer sekarang untuk memperbaiki hitungan
+Correct	Koreksi
+Your car's odometer can't be read by apps, so Car Home counts the kilometres with GPS while it runs. You are reminded 300 km before. Correct it from the odometer now and then.	Aplikasi tidak bisa membaca odometer mobil, jadi Car Home menghitung kilometer dengan GPS selama berjalan. Anda diingatkan 300 km sebelumnya. Sesekali koreksi dari odometer.
+Odometer, km	Odometer, km
+Type the odometer reading if you can see it (optional). It lets you correct the count later.	Ketik angka odometer jika terlihat (opsional). Ini memungkinkan Anda mengoreksi hitungan nanti.
+Type the odometer reading now.	Ketik angka odometer sekarang.
+Start counting	Mulai menghitung
+That is less than the reading at the last oil change	Itu lebih kecil dari angka saat ganti oli terakhir
+Cancel	Batal
+Counting km for the oil change	Menghitung km untuk ganti oli
+Car Home adds up the distance while you drive	Car Home menjumlahkan jarak selama Anda mengemudi
 Welcome to Car Home	Selamat datang di Car Home
 Allow these so every feature works. You can change them later in Settings.	Izinkan ini agar semua fitur berfungsi. Anda bisa mengubahnya nanti di Setelan.
 Not needed: storage, phone, contacts, camera	Tidak diperlukan: penyimpanan, telepon, kontak, kamera

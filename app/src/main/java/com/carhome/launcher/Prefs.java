@@ -98,6 +98,11 @@ public final class Prefs {
         sp(c).edit().putLong(key, value).putInt(STAMP, stamp(c) + 1).apply();
     }
 
+    /** Saves a number without making screens redraw (the oil-change distance, saved often). */
+    public static void setLongQuiet(Context c, String key, long value) {
+        sp(c).edit().putLong(key, value).apply();
+    }
+
     /** Saves text without making screens redraw (used while typing an address). */
     public static void setQuiet(Context c, String key, String value) {
         sp(c).edit().putString(key, value).apply();

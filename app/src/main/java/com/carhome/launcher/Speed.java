@@ -80,6 +80,7 @@ public final class Speed {
             @Override
             public void onProviderDisabled(String provider) {
                 kmh = -1f;
+                Odo.lostSignal();
                 tell();
             }
         };
@@ -96,6 +97,8 @@ public final class Speed {
     public static void stop() {
         if (users > 0) users--;
         if (users == 0 && listener != null && manager != null) {
+            if (app != null) Odo.flush(app);
+            Odo.lostSignal();
             manager.removeUpdates(listener);
             listener = null;
             kmh = -1f;
@@ -106,6 +109,7 @@ public final class Speed {
         kmh = l.hasSpeed() ? l.getSpeed() * 3.6f : 0f;
         at = SystemClock.elapsedRealtime();
         Weather.location(l);
+        if (app != null) Odo.track(app, l);
         if (app != null && Prefs.on(app, Prefs.ALERT) && overLimit(app)
                 && SystemClock.elapsedRealtime() - lastBeep > 15000) {
             lastBeep = SystemClock.elapsedRealtime();

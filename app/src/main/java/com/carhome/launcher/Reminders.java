@@ -40,6 +40,8 @@ public final class Reminders {
     /** The most urgent reminder due within 7 days, or null. */
     public static String dueText(Context c) {
         if (!Prefs.on(c, Prefs.REMIND)) return null;
+        String km = Odo.dueText(c);
+        if (km != null) return km;
         String best = null;
         int bestDays = Integer.MAX_VALUE;
         for (int i = 0; i < KEYS.length; i++) {
