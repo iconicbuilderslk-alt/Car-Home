@@ -217,6 +217,25 @@ On · hold a button and drag to move it up or down	Aktif · tahan tombol lalu se
 Big buttons on the driver side of every app. Turned on in Android's Accessibility settings	Tombol besar di sisi pengemudi pada setiap aplikasi. Diaktifkan di setelan Aksesibilitas Android
 Turn on	Aktifkan
 Not needed: storage, phone, contacts, camera. Internet is used only for the weather.	Tidak diperlukan: penyimpanan, telepon, kontak, kamera. Internet hanya untuk cuaca.
+Show song names	Tampilkan nama lagu
+Choose music player	Pilih pemutar musik
+Play music with	Putar musik dengan
+Play on the home screen starts this app. You can change it here any time.	Tombol Putar di layar utama memulai aplikasi ini. Anda bisa menggantinya di sini kapan saja.
+Looking for music apps…	Mencari aplikasi musik…
+No music app found. Install one from the Play Store.	Tidak ada aplikasi musik. Pasang satu dari Play Store.
+Show the song name and pause from Car Home: allow media access	Tampilkan nama lagu dan jeda dari Car Home: izinkan akses media
+Show song names from every app	Tampilkan nama lagu dari setiap aplikasi
+Android will ask you to allow “Notification access” for Car Home. It is the only way Android lets a home screen see the song name and use play, pause and skip for apps like VLC or Spotify.	Android akan meminta Anda mengizinkan “Akses notifikasi” untuk Car Home. Hanya dengan cara ini layar utama bisa melihat nama lagu serta memakai putar, jeda, dan lewati untuk aplikasi seperti VLC atau Spotify.
+Car Home does not read, keep or send your messages.	Car Home tidak membaca, menyimpan, atau mengirim pesan Anda.
+On the next screen, turn on Car Home and come back.	Di layar berikutnya, aktifkan Car Home lalu kembali.
+Not now	Nanti saja
+Continue	Lanjutkan
+Choose a song to play	Pilih lagu untuk diputar
+Music player	Pemutar musik
+Play starts	Putar memulai
+Not chosen yet: Car Home asks the first time you press Play	Belum dipilih: Car Home akan bertanya saat pertama kali Anda menekan Putar
+Choose	Pilih
+Set as home	Jadikan layar utama
 Welcome to Car Home	Selamat datang di Car Home
 Allow these so every feature works. You can change them later in Settings.	Izinkan ini agar semua fitur berfungsi. Anda bisa mengubahnya nanti di Setelan.
 Not needed: storage, phone, contacts, camera	Tidak diperlukan: penyimpanan, telepon, kontak, kamera
@@ -261,7 +280,6 @@ Always landscape	Selalu lanskap
 Never turns the screen sideways	Layar tidak pernah berputar
 Make Car Home your home screen	Jadikan Car Home layar utama Anda
 Then it opens by itself every time the car starts, and the Home button comes here	Lalu aplikasi ini terbuka sendiri setiap kali mobil menyala, dan tombol Home membawa ke sini
-Set as home	Jadikan layar utama
 A home screen for Android car head units.	Layar utama untuk head unit mobil Android.
 Car Home reads the song name from the app that is playing, only to show it on screen. Nothing is stored or sent anywhere.	Car Home membaca nama lagu dari aplikasi yang diputar hanya untuk ditampilkan. Tidak ada yang disimpan atau dikirim.
 Showing the song from every app needs Android 5.0 or newer. The play, pause and skip buttons still work with your player.	Menampilkan lagu dari setiap aplikasi perlu Android 5.0 atau lebih baru. Tombol putar, jeda, dan lewati tetap berfungsi.

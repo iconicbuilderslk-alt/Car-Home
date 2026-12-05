@@ -143,6 +143,7 @@ public final class MediaPanel implements MediaState.Listener {
         LinearLayout labels = Ui.col(c);
         labels.addView(Ui.text(c, "NOW PLAYING", 11, p.accent, true));
         source = Ui.oneLine(Ui.text(c, "", 12, p.sub, false));
+        choosable(source);
         labels.addView(source, Ui.margins(Ui.lp(-2, -2), 0, 3, 0, 0));
         head.addView(labels, new LinearLayout.LayoutParams(0, -2, 1f));
         if (style == PANEL) {
@@ -208,6 +209,7 @@ public final class MediaPanel implements MediaState.Listener {
 
         LinearLayout head = Ui.row(c);
         source = Ui.oneLine(Ui.text(c, "", 13, p.sub, false));
+        choosable(source);
         source.setPadding(Ui.dp(12), 0, Ui.dp(12), 0);
         source.setGravity(Gravity.CENTER_VERTICAL);
         Ui.bg(source, Ui.round(p.panel2, 16));
@@ -262,6 +264,7 @@ public final class MediaPanel implements MediaState.Listener {
                 }));
         head.addView(Ui.space(c));
         source = Ui.oneLine(Ui.text(c, "", 14, p.sub, false));
+        choosable(source);
         source.setGravity(Gravity.CENTER_VERTICAL);
         source.setPadding(Ui.dp(14), 0, Ui.dp(14), 0);
         Ui.bg(source, Ui.round(p.panel, 18, p.line, 1));
@@ -351,15 +354,26 @@ public final class MediaPanel implements MediaState.Listener {
         return bar;
     }
 
+    /** The "from VLC" label opens the player chooser. */
+    private void choosable(TextView t) {
+        t.setContentDescription(L.t("Choose music player"));
+        Ui.clickable(t, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                PlayerActivity.open(c, PlayerActivity.MODE_PICK);
+            }
+        });
+    }
+
     private TextView accessChip() {
-        TextView t = Ui.text(c, "Tap to show music from all apps", 14, p.onAccent, true);
+        TextView t = Ui.text(c, "Show song names", 14, p.onAccent, true);
         t.setGravity(Gravity.CENTER);
         t.setPadding(Ui.dp(14), 0, Ui.dp(14), 0);
         Ui.bg(t, Ui.pressableRound(p, p.accent, 12));
         Ui.clickable(t, new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                MediaControl.askAccess(c);
+                MediaControl.explainAccess(c);
             }
         });
         return t;
@@ -415,10 +429,15 @@ public final class MediaPanel implements MediaState.Listener {
         artist.setText(has ? (MediaState.artist != null ? MediaState.artist : "")
                 : (canSee || Build.VERSION.SDK_INT < 21 ? "Start music or a video in any app" : "Media access is off"));
         String from = has && MediaState.source != null ? MediaState.source : null;
+        if (from == null) {
+            // Nothing seen playing: name the chosen player, so the user knows what Play will start
+            String chosen = Prefs.get(c, Prefs.PLAYER);
+            if (chosen.length() > 0) from = AppRepository.appName(c, chosen);
+        }
         if (style == CENTRE || style == FULL) {
-            source.setText(from != null ? L.t("Playing from") + " " + from : L.t("No app playing"));
+            source.setText((from != null ? L.t("Playing from") + " " + from : L.t("Choose music player")) + "  ▾");
         } else {
-            source.setText(from != null ? L.t("from") + " " + from : L.t("No app playing"));
+            source.setText((from != null ? L.t("from") + " " + from : L.t("Choose music player")) + "  ▾");
         }
         access.setVisibility(!canSee && Build.VERSION.SDK_INT >= 21 ? View.VISIBLE : View.GONE);
 

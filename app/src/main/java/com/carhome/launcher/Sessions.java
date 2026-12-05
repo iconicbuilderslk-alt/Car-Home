@@ -103,6 +103,16 @@ final class Sessions {
                     break;
                 }
             }
+            if (best == null && appContext != null) {
+                // Nothing playing: show the player the user chose, if it has a session
+                String chosen = Prefs.get(appContext, Prefs.PLAYER);
+                for (MediaController m : list) {
+                    if (m.getPackageName().equals(chosen)) {
+                        best = m;
+                        break;
+                    }
+                }
+            }
             if (best == null && !list.isEmpty()) {
                 best = list.get(0);
             }
@@ -180,6 +190,46 @@ final class Sessions {
             m.getTransportControls().play();
         }
         return true;
+    }
+
+    /** The package of the app shown in the panel, or null. */
+    static String currentPackage() {
+        return current == null ? null : current.getPackageName();
+    }
+
+    static boolean isPlaying() {
+        MediaController m = current;
+        PlaybackState s = m == null ? null : m.getPlaybackState();
+        return s != null && s.getState() == PlaybackState.STATE_PLAYING;
+    }
+
+    /** Plays the given app through its media session, if it has one. */
+    static boolean play(String pkg) {
+        if (manager == null || appContext == null || pkg == null) return false;
+        try {
+            for (MediaController m : manager.getActiveSessions(new ComponentName(appContext, MediaControl.LISTENER_CLASS))) {
+                if (pkg.equals(m.getPackageName())) {
+                    m.getTransportControls().play();
+                    return true;
+                }
+            }
+        } catch (SecurityException ignored) {
+        }
+        return false;
+    }
+
+    /** Pauses every app that is playing, except the given one. */
+    static void pauseOthers(String pkg) {
+        if (manager == null || appContext == null) return;
+        try {
+            for (MediaController m : manager.getActiveSessions(new ComponentName(appContext, MediaControl.LISTENER_CLASS))) {
+                PlaybackState s = m.getPlaybackState();
+                if (!m.getPackageName().equals(pkg) && s != null && s.getState() == PlaybackState.STATE_PLAYING) {
+                    m.getTransportControls().pause();
+                }
+            }
+        } catch (SecurityException ignored) {
+        }
     }
 
     static boolean next() {

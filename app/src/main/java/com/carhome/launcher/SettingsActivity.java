@@ -259,7 +259,17 @@ public class SettingsActivity extends Activity {
                     access, new Runnable() {
                         @Override
                         public void run() {
-                            MediaControl.askAccess(SettingsActivity.this);
+                            MediaControl.explainAccess(SettingsActivity.this);
+                        }
+                    });
+            String player = Prefs.get(this, Prefs.PLAYER);
+            String playerName = player.length() > 0 ? AppRepository.appName(this, player) : null;
+            action("Music player", playerName != null ? L.t("Play starts") + " " + playerName
+                            : "Not chosen yet: Car Home asks the first time you press Play",
+                    "Choose", new Runnable() {
+                        @Override
+                        public void run() {
+                            PlayerActivity.open(SettingsActivity.this, PlayerActivity.MODE_PICK);
                         }
                     });
         } else {

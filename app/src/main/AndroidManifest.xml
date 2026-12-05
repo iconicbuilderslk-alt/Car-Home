@@ -99,6 +99,14 @@
             android:exported="false" />
 
         <activity
+            android:name=".PlayerActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/CardOverTheme" />
+
+        <activity
             android:name=".StandbyActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation"
             android:excludeFromRecents="true"

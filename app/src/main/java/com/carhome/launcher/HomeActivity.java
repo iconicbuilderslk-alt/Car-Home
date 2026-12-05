@@ -180,6 +180,12 @@ public class HomeActivity extends Activity implements Speed.Listener, Weather.Li
         // Home screen: Back does nothing (older Android versions).
     }
 
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == Perms.REQUEST_HOME) build(); // the "Set as home" chip goes away
+    }
+
     // ------------------------------------------------------------------ standby, quick controls
 
     @Override
@@ -277,6 +283,30 @@ public class HomeActivity extends Activity implements Speed.Listener, Weather.Li
     }
 
     private void addChips(LinearLayout h) {
+        // Until Car Home is the default home app, Android asks "which home app?" on every Home press.
+        if (!Perms.granted(this, Perms.HOME) && !Prefs.on(this, "home_chip_off")) {
+            TextView t = Ui.oneLine(Ui.text(this, "Set as home", 16, p.onAccent, true));
+            LinearLayout set = Ui.row(this);
+            set.setPadding(Ui.dp(12), 0, Ui.dp(14), 0);
+            Ui.bg(set, Ui.pressableRound(p, p.accent, 22));
+            set.addView(Ui.icon(this, R.drawable.ic_home, p.onAccent), Ui.lpDp(22, 22));
+            set.addView(t, Ui.margins(Ui.lp(-2, -2), 8, 0, 0, 0));
+            set.setContentDescription(L.t("Make Car Home your home screen"));
+            Ui.clickable(set, new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Perms.ask(HomeActivity.this, Perms.HOME);
+                }
+            });
+            set.setOnLongClickListener(new View.OnLongClickListener() {
+                @Override
+                public boolean onLongClick(View v) {
+                    Prefs.set(HomeActivity.this, "home_chip_off", true); // testing on a phone: hide it
+                    return true;
+                }
+            });
+            h.addView(set, Ui.margins(Ui.lp(-2, Ui.dp(44)), 8, 0, 0, 0));
+        }
         weatherIcon = new ImageView(this);
         weatherText = Ui.oneLine(Ui.text(this, "", 18, p.text, true));
         weatherChip = chip(R.drawable.ic_cloud, weatherText, weatherIcon);

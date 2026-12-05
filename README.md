@@ -1,4 +1,4 @@
-# Car Home 2.7 – home screen for Android car head units
+# Car Home 2.8 – home screen for Android car head units
 
 - Installs on **Android 11 (API 30)** head units and newer
 - Targets **Android 16 (API 36)**, as Google Play requires for new apps and updates
@@ -25,6 +25,7 @@
 | **Video lock** | Optional: covers YouTube and other video apps while the car moves (sound keeps playing). "I'm a passenger" lifts it for 30 minutes |
 | **Languages** | English, Sinhala, Hindi, Malay, Indonesian (Settings → Language; Automatic follows the phone) |
 | **Back & Home buttons** | Android's small navigation bar is hidden on Car Home (head units have their own keys). Optional big floating Back and Home buttons on the driver side of every app, drag to move (an accessibility service: it only notices which app is open) |
+| **Music player choice** | Play starts the player you chose (asked the first time; change it by tapping "from …" on the media panel, or in Settings → Layout & media). Without this, Android sends Play to whichever app used it last |
 | **First start** | One screen listing every permission, why it's needed, and an Allow button for each |
 | **Settings** | Main theme, Layout & media, Wallpaper & colours, Home shortcuts, Clock & standby, Speed & weather, Home & Work, Reminders, Permissions, Language, Start-up, About |
 | **All apps** | Every installed app, with search. Hold an app for *Add to home screen*, *App info* or *Uninstall* |

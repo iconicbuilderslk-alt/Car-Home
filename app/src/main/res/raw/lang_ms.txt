@@ -217,6 +217,25 @@ On · hold a button and drag to move it up or down	Hidup · tekan lama dan seret
 Big buttons on the driver side of every app. Turned on in Android's Accessibility settings	Butang besar di sebelah pemandu dalam setiap apl. Dihidupkan dalam tetapan Kebolehcapaian Android
 Turn on	Hidupkan
 Not needed: storage, phone, contacts, camera. Internet is used only for the weather.	Tidak diperlukan: storan, telefon, kenalan, kamera. Internet hanya untuk cuaca.
+Show song names	Tunjuk nama lagu
+Choose music player	Pilih pemain muzik
+Play music with	Mainkan muzik dengan
+Play on the home screen starts this app. You can change it here any time.	Butang Main di skrin utama memulakan apl ini. Anda boleh menukarnya di sini bila-bila masa.
+Looking for music apps…	Mencari apl muzik…
+No music app found. Install one from the Play Store.	Tiada apl muzik ditemui. Pasang satu dari Play Store.
+Show the song name and pause from Car Home: allow media access	Tunjuk nama lagu dan jeda dari Car Home: benarkan akses media
+Show song names from every app	Tunjuk nama lagu dari setiap apl
+Android will ask you to allow “Notification access” for Car Home. It is the only way Android lets a home screen see the song name and use play, pause and skip for apps like VLC or Spotify.	Android akan meminta anda membenarkan “Akses pemberitahuan” untuk Car Home. Ini satu-satunya cara Android membenarkan skrin utama melihat nama lagu dan menggunakan main, jeda dan langkau untuk apl seperti VLC atau Spotify.
+Car Home does not read, keep or send your messages.	Car Home tidak membaca, menyimpan atau menghantar mesej anda.
+On the next screen, turn on Car Home and come back.	Pada skrin seterusnya, hidupkan Car Home dan kembali.
+Not now	Bukan sekarang
+Continue	Teruskan
+Choose a song to play	Pilih lagu untuk dimainkan
+Music player	Pemain muzik
+Play starts	Main memulakan
+Not chosen yet: Car Home asks the first time you press Play	Belum dipilih: Car Home akan bertanya kali pertama anda menekan Main
+Choose	Pilih
+Set as home	Tetapkan sebagai utama
 Welcome to Car Home	Selamat datang ke Car Home
 Allow these so every feature works. You can change them later in Settings.	Benarkan ini supaya setiap ciri berfungsi. Anda boleh menukarnya kemudian dalam Tetapan.
 Not needed: storage, phone, contacts, camera	Tidak diperlukan: storan, telefon, kenalan, kamera
@@ -261,7 +280,6 @@ Always landscape	Sentiasa landskap
 Never turns the screen sideways	Skrin tidak pernah berpusing
 Make Car Home your home screen	Jadikan Car Home skrin utama anda
 Then it opens by itself every time the car starts, and the Home button comes here	Kemudian ia dibuka sendiri setiap kali kereta dihidupkan, dan butang Home membawa ke sini
-Set as home	Tetapkan sebagai utama
 A home screen for Android car head units.	Skrin utama untuk unit kepala kereta Android.
 Car Home reads the song name from the app that is playing, only to show it on screen. Nothing is stored or sent anywhere.	Car Home membaca nama lagu daripada apl yang dimainkan hanya untuk dipaparkan. Tiada apa-apa disimpan atau dihantar.
 Showing the song from every app needs Android 5.0 or newer. The play, pause and skip buttons still work with your player.	Menunjukkan lagu dari setiap apl memerlukan Android 5.0 atau lebih baharu. Butang main, jeda dan langkau masih berfungsi.

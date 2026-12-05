@@ -217,6 +217,25 @@ On · hold a button and drag to move it up or down	සක්‍රියයි �
 Big buttons on the driver side of every app. Turned on in Android's Accessibility settings	සෑම යෙදුමකම රියදුරු පැත්තේ විශාල බොත්තම්. Android ප්‍රවේශ්‍යතා සැකසුම්වල සක්‍රිය කරයි
 Turn on	සක්‍රිය කරන්න
 Not needed: storage, phone, contacts, camera. Internet is used only for the weather.	අවශ්‍ය නැත: ගබඩාව, දුරකථනය, සම්බන්ධතා, කැමරාව. අන්තර්ජාලය කාලගුණය සඳහා පමණි.
+Show song names	ගීත නම් පෙන්වන්න
+Choose music player	සංගීත වාදකය තෝරන්න
+Play music with	සංගීතය වාදනය කරන්නේ
+Play on the home screen starts this app. You can change it here any time.	මුල් තිරයේ වාදන බොත්තම මෙම යෙදුම අරඹයි. ඕනෑම වේලාවක මෙතැනින් වෙනස් කළ හැක.
+Looking for music apps…	සංගීත යෙදුම් සොයමින්…
+No music app found. Install one from the Play Store.	සංගීත යෙදුමක් හමු නොවීය. Play Store වෙතින් එකක් ස්ථාපනය කරන්න.
+Show the song name and pause from Car Home: allow media access	Car Home හි ගීතයේ නම පෙන්වීමට සහ නැවැත්වීමට: මාධ්‍ය ප්‍රවේශයට ඉඩ දෙන්න
+Show song names from every app	සෑම යෙදුමකින්ම ගීත නම් පෙන්වන්න
+Android will ask you to allow “Notification access” for Car Home. It is the only way Android lets a home screen see the song name and use play, pause and skip for apps like VLC or Spotify.	Car Home සඳහා “දැනුම්දීම් ප්‍රවේශය” ඉඩ දෙන්නැයි Android ඔබෙන් අසනු ඇත. VLC හෝ Spotify වැනි යෙදුම්වල ගීතයේ නම බැලීමට සහ වාදනය, නැවැත්වීම, මඟහැරීම භාවිතා කිරීමට මුල් තිරයකට Android ඉඩ දෙන එකම ක්‍රමය එයයි.
+Car Home does not read, keep or send your messages.	Car Home ඔබේ පණිවිඩ කියවන්නේ, තබා ගන්නේ හෝ යවන්නේ නැත.
+On the next screen, turn on Car Home and come back.	ඊළඟ තිරයේ Car Home සක්‍රිය කර ආපසු එන්න.
+Not now	දැන් නොවේ
+Continue	ඉදිරියට
+Choose a song to play	වාදනය කිරීමට ගීතයක් තෝරන්න
+Music player	සංගීත වාදකය
+Play starts	වාදනය අරඹන්නේ
+Not chosen yet: Car Home asks the first time you press Play	තවම තෝරා නැත: ඔබ පළමු වරට වාදනය එබූ විට Car Home අසයි
+Choose	තෝරන්න
+Set as home	මුල් තිරය ලෙස සකසන්න
 Welcome to Car Home	Car Home වෙත සාදරයෙන් පිළිගනිමු
 Allow these so every feature works. You can change them later in Settings.	සියලු විශේෂාංග ක්‍රියා කිරීමට මේවාට ඉඩ දෙන්න. පසුව සැකසුම්වල වෙනස් කළ හැක.
 Not needed: storage, phone, contacts, camera	අවශ්‍ය නැත: ගබඩාව, දුරකථනය, සම්බන්ධතා, කැමරාව
@@ -261,7 +280,6 @@ Always landscape	සැමවිටම තිරස්
 Never turns the screen sideways	තිරය කිසිවිටෙක හරවන්නේ නැත
 Make Car Home your home screen	Car Home ඔබේ මුල් තිරය කරන්න
 Then it opens by itself every time the car starts, and the Home button comes here	එවිට වාහනය පණගන්වන සෑම විටම එය ඉබේම විවෘත වන අතර Home බොත්තම මෙහි පැමිණේ
-Set as home	මුල් තිරය ලෙස සකසන්න
 A home screen for Android car head units.	Android වාහන ප්‍රධාන ඒකක සඳහා මුල් තිරයක්.
 Car Home reads the song name from the app that is playing, only to show it on screen. Nothing is stored or sent anywhere.	Car Home වාදනය වන යෙදුමෙන් ගීතයේ නම කියවන්නේ තිරයේ පෙන්වීමට පමණි. කිසිවක් ගබඩා කිරීම හෝ යැවීම සිදු නොවේ.
 Showing the song from every app needs Android 5.0 or newer. The play, pause and skip buttons still work with your player.	සෑම යෙදුමකින්ම ගීතය පෙන්වීමට Android 5.0 හෝ නවතම අවශ්‍යයි. වාදන, නැවතුම් සහ මඟහැරීම් බොත්තම් තවමත් ක්‍රියා කරයි.

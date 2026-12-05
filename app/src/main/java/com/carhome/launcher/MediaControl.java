@@ -18,9 +18,28 @@ public final class MediaControl {
     private MediaControl() {
     }
 
+    /**
+     * Play / pause. Android on its own sends the Play button to whichever app used it last,
+     * which can be any player. So: pause what is playing; otherwise play the user's chosen
+     * player, and ask which one the first time.
+     */
     public static void playPause(Context c) {
-        if (Build.VERSION.SDK_INT >= 21 && Sessions.playPause()) return;
-        key(c, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE);
+        String chosen = Prefs.get(c, Prefs.PLAYER);
+        String shown = Sessions.currentPackage();
+        if (shown != null && (Sessions.isPlaying() || chosen.length() == 0 || shown.equals(chosen))) {
+            Sessions.playPause();
+            return;
+        }
+        AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
+        if (shown == null && am != null && am.isMusicActive()) {
+            key(c, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE); // something is playing: this pauses it
+            return;
+        }
+        if (chosen.length() == 0 || !Players.installed(c, chosen)) {
+            PlayerActivity.open(c, PlayerActivity.MODE_PICK);
+            return;
+        }
+        Players.start(c, chosen);
     }
 
     public static void next(Context c) {
@@ -34,7 +53,7 @@ public final class MediaControl {
     }
 
     /** Sends a media button press, the way a steering-wheel button would. */
-    private static void key(Context c, int code) {
+    static void key(Context c, int code) {
         long now = SystemClock.uptimeMillis();
         KeyEvent down = new KeyEvent(now, now, KeyEvent.ACTION_DOWN, code, 0);
         KeyEvent up = new KeyEvent(now, now, KeyEvent.ACTION_UP, code, 0);
@@ -72,6 +91,11 @@ public final class MediaControl {
             if (s.equals(me)) return true;
         }
         return false;
+    }
+
+    /** Explains "Notification access" in plain words first, then opens Android's screen. */
+    public static void explainAccess(Context c) {
+        PlayerActivity.open(c, PlayerActivity.MODE_ACCESS);
     }
 
     public static void askAccess(Context c) {

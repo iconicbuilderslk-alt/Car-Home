@@ -154,7 +154,7 @@ public final class Perms {
                     }
                     break;
                 case MEDIA:
-                    MediaControl.askAccess(a);
+                    MediaControl.explainAccess(a);
                     break;
                 case OVERLAY:
                     DrivingOverlay.askPermission(a);
