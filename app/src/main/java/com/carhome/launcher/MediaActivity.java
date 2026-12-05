@@ -18,7 +18,7 @@ public class MediaActivity extends Activity {
                 finish();
             }
         });
-        setContentView(Ui.frame(this, panel.view, p.bg));
+        setContentView(Ui.frame(this, panel.view, p));
     }
 
     @Override

@@ -80,7 +80,7 @@ public final class DrivingOverlay {
         final Context app = context.getApplicationContext();
         if (shown != null || ownScreens > 0 || !Prefs.on(app, Prefs.DRIVE) || !canShow(app)) return;
         Ui.init(app);
-        Palette p = Palette.get(app);
+        Palette p = Palette.get(app, true); // solid panel: readable over the map
         boolean right = !"left".equals(Prefs.get(app, Prefs.SIDE));
 
         MediaPanel panel = new MediaPanel(app, p, MediaPanel.OVERLAY, false, new MediaPanel.SimpleHost() {

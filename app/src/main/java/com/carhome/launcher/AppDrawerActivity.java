@@ -58,6 +58,11 @@ public class AppDrawerActivity extends Activity {
         grid.setVerticalSpacing(Ui.dp(10));
         grid.setHorizontalSpacing(Ui.dp(8));
         grid.setSelector(new android.graphics.drawable.ColorDrawable(0));
+        if (p.glass) {
+            Ui.bg(grid, Ui.round(p.panel, 22));
+            grid.setPadding(Ui.dp(10), Ui.dp(10), Ui.dp(10), Ui.dp(10));
+            grid.setClipToPadding(false);
+        }
         adapter = new AppListAdapter(this, p, AppListAdapter.TILES, false);
         grid.setAdapter(adapter);
         grid.setOnItemClickListener(new AdapterView.OnItemClickListener() {
@@ -93,7 +98,7 @@ public class AppDrawerActivity extends Activity {
             }
         });
         root.addView(grid, Ui.margins(new LinearLayout.LayoutParams(-1, 0, 1f), 0, 12, 0, 0));
-        setContentView(Ui.frame(this, root, p.bg));
+        setContentView(Ui.frame(this, root, p));
     }
 
     @Override

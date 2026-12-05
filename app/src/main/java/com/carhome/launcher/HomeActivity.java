@@ -138,7 +138,7 @@ public class HomeActivity extends Activity {
         builtApps = AppRepository.version;
         builtNight = Palette.isNight();
         View content = "centre".equals(Prefs.get(this, Prefs.THEME)) ? buildCentre() : buildTiles();
-        setContentView(Ui.frame(this, content, p.bg));
+        setContentView(Ui.frame(this, content, p));
         updateClock();
     }
 

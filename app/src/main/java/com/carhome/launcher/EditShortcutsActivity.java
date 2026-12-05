@@ -37,7 +37,7 @@ public class EditShortcutsActivity extends Activity {
         int count = Prefs.slotCount(this);
         sel = getIntent().getIntExtra(HomeActivity.EXTRA_SLOT, -1);
         if (sel < 0 || sel >= count) sel = firstEmpty(count);
-        setContentView(Ui.frame(this, build(), p.bg));
+        setContentView(Ui.frame(this, build(), p));
         fillSlots();
         List<AppInfo> cached = AppRepository.getCached();
         if (cached != null) {

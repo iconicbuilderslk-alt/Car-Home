@@ -209,6 +209,29 @@ public final class Ui {
         v.setOnClickListener(click);
     }
 
+    /**
+     * Puts a screen on its wallpaper. The picture (or colour) fills the whole display;
+     * the screen itself keeps clear of the status and navigation bars.
+     */
+    public static FrameLayout frame(Context c, View content, Palette p) {
+        FrameLayout f = new FrameLayout(c);
+        f.setBackgroundColor(p.bg);
+        ViewGroup.LayoutParams fill = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT);
+        if (p.wallpaperRes != 0) {
+            ImageView picture = new ImageView(c);
+            picture.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            picture.setImageBitmap(Wallpapers.full(c, p.wallpaperRes));
+            f.addView(picture, new FrameLayout.LayoutParams(fill));
+            View scrim = new View(c);
+            boolean dim = Palette.isNight() && Prefs.on(c, Prefs.DIM);
+            scrim.setBackgroundColor(alpha(0xFF000000, dim ? Math.max(p.scrim, 0x8C) : p.scrim)); // keeps text readable
+            f.addView(scrim, new FrameLayout.LayoutParams(fill));
+        }
+        f.addView(frame(c, content, Color.TRANSPARENT), new FrameLayout.LayoutParams(fill));
+        return f;
+    }
+
     /** Wraps a screen so it keeps clear of the status and navigation bars. */
     public static FrameLayout frame(Context c, View content, int bgColor) {
         FrameLayout f = new FrameLayout(c);

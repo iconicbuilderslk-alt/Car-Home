@@ -249,7 +249,7 @@ public final class MediaPanel implements MediaState.Listener {
 
     private View buildFull() {
         LinearLayout col = Ui.col(c);
-        Ui.bg(view, Ui.round(p.bg, 0));
+        if (!p.glass) Ui.bg(view, Ui.round(p.bg, 0));
         col.setPadding(Ui.dp(24), Ui.dp(18), Ui.dp(24), Ui.dp(14));
 
         LinearLayout head = Ui.row(c);

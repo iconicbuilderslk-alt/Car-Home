@@ -9,6 +9,7 @@ import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -115,7 +116,7 @@ public class SettingsActivity extends Activity {
         } else {
             themeSection();
         }
-        setContentView(Ui.frame(this, root, p.bg));
+        setContentView(Ui.frame(this, root, p));
     }
 
     // ------------------------------------------------------------------ sections
@@ -212,8 +213,47 @@ public class SettingsActivity extends Activity {
 
     private void wallSection() {
         h2("Wallpaper & colours");
-        note("Pick a wallpaper colour. Tiles, panels and text change to match it.");
+        note("Pick a wallpaper. Tiles, panels and text change colour to match it.");
         String wall = Prefs.get(this, Prefs.WALL);
+
+        label("PICTURES");
+        LinearLayout pictures = Ui.col(this);
+        LinearLayout picRow = null;
+        for (int i = 0; i < Palette.IMAGE_IDS.length; i++) {
+            if (i % 4 == 0) {
+                picRow = Ui.row(this);
+                pictures.addView(picRow, Ui.margins(Ui.lp(-1, -2), 0, i == 0 ? 0 : 10, 0, 0));
+            }
+            final String id = Palette.IMAGE_PREFIX + Palette.IMAGE_IDS[i];
+            boolean on = id.equals(wall);
+            LinearLayout cell = Ui.col(this);
+            cell.setPadding(Ui.dp(5), Ui.dp(5), Ui.dp(5), Ui.dp(7));
+            Ui.bg(cell, Ui.pressable(Ui.round(p.bg, 14, on ? p.accent : p.line, on ? 3 : 1),
+                    Ui.round(p.pressed, 14), Ui.round(p.bg, 14, p.accent, 3)));
+            ImageView pic = new ImageView(this);
+            pic.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            pic.setImageBitmap(Wallpapers.thumb(this, Palette.IMAGE_RES[i]));
+            Ui.bg(pic, Ui.round(p.panel2, 9));
+            pic.setClipToOutline(true);
+            cell.addView(pic, Ui.lp(-1, Ui.dp(78)));
+            TextView name = Ui.oneLine(Ui.text(this, Palette.IMAGE_NAMES[i], 12, p.text, true));
+            name.setGravity(Gravity.CENTER);
+            cell.addView(name, Ui.margins(Ui.lp(-1, -2), 0, 7, 0, 0));
+            cell.setContentDescription(Palette.IMAGE_NAMES[i] + " wallpaper");
+            Ui.clickable(cell, new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Prefs.set(SettingsActivity.this, Prefs.WALL, id);
+                    build();
+                }
+            });
+            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(0, -2, 1f);
+            if (i % 4 != 0) plp.leftMargin = Ui.dp(10);
+            picRow.addView(cell, plp);
+        }
+        content.addView(pictures, Ui.lp(-1, -2));
+
+        label("PLAIN COLOURS");
         LinearLayout swatches = Ui.row(this);
         for (int i = 0; i < Palette.WALL_IDS.length; i++) {
             final String id = Palette.WALL_IDS[i];
@@ -249,7 +289,7 @@ public class SettingsActivity extends Activity {
             if (i > 0) lp.leftMargin = Ui.dp(8);
             swatches.addView(sw, lp);
         }
-        content.addView(swatches, Ui.margins(Ui.lp(-1, -2), 0, 14, 0, 18));
+        content.addView(swatches, Ui.margins(Ui.lp(-1, -2), 0, 0, 0, 20));
 
         LinearLayout row = Ui.row(this);
         row.setGravity(Gravity.TOP);
@@ -288,7 +328,7 @@ public class SettingsActivity extends Activity {
         content.addView(row, Ui.lp(-1, -2));
         row.addView(right, Ui.margins(new LinearLayout.LayoutParams(0, -2, 1f), 22, 0, 0, 0));
         final boolean dim = Prefs.on(this, Prefs.DIM);
-        LinearLayout dimRow = toggleRow("Dim at night", "Grey and White turn darker after sunset", dim, new Runnable() {
+        LinearLayout dimRow = toggleRow("Dim at night", "Pictures and light colours get darker after sunset", dim, new Runnable() {
             @Override
             public void run() {
                 Prefs.set(SettingsActivity.this, Prefs.DIM, !dim);
@@ -451,7 +491,7 @@ public class SettingsActivity extends Activity {
         LinearLayout box = Ui.row(this);
         box.setGravity(Gravity.FILL_VERTICAL);
         box.setPadding(Ui.dp(10), Ui.dp(10), Ui.dp(10), Ui.dp(10));
-        Ui.bg(box, Ui.round(p.bg, 12, p.line, 1));
+        Ui.bg(box, Ui.round(p.glass ? 0x33000000 : p.bg, 12, p.line, 1));
         if ("centre".equals(theme)) {
             box.addView(miniGrid(2, 2), Ui.lpDp(60, -1));
             FrameLayout mid = new FrameLayout(this);
@@ -474,7 +514,20 @@ public class SettingsActivity extends Activity {
             side.addView(dot, Ui.lpDp(20, 20));
             box.addView(side, Ui.margins(Ui.lpDp(64, -1), 6, 0, 0, 0));
         }
-        return box;
+        if (!p.glass) return box;
+        FrameLayout withPicture = new FrameLayout(this);
+        ImageView pic = new ImageView(this);
+        pic.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        pic.setImageBitmap(Wallpapers.thumb(this, p.wallpaperRes));
+        Ui.bg(pic, Ui.round(p.bg, 12));
+        pic.setClipToOutline(true);
+        withPicture.addView(pic, new FrameLayout.LayoutParams(-1, -1));
+        withPicture.addView(box, new FrameLayout.LayoutParams(-1, -1));
+        return withPicture;
+    }
+
+    private void label(String s) {
+        content.addView(Ui.text(this, s, 12, p.accent, true), Ui.margins(Ui.lp(-2, -2), 0, 18, 0, 10));
     }
 
     private View miniGrid(int cols, int rows) {

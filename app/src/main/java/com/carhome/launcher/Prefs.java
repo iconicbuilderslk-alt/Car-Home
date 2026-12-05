@@ -61,7 +61,7 @@ public final class Prefs {
 
     private static String defaultOf(String key) {
         if (THEME.equals(key)) return "tiles";
-        if (WALL.equals(key)) return "navy";
+        if (WALL.equals(key)) return "img:aurora";
         if (ACCENT.equals(key)) return "blue";
         if (SIDE.equals(key)) return "right";   // right-hand-drive cars (Sri Lanka, UK, India, Japan...)
         if (MEDIA.equals(key)) return "panel";

@@ -1,4 +1,4 @@
-# Car Home 2.3 – home screen for Android car head units
+# Car Home 2.4 – home screen for Android car head units
 
 - Installs on **Android 11 (API 30)** head units and newer
 - Targets **Android 16 (API 36)**, as Google Play requires for new apps and updates
@@ -15,7 +15,7 @@
 | **Media panel** | Shows what any app is playing (ZLink, G Connect, local players), with play/pause/next/previous |
 | **Full screen** | ⤢ button, pinch out, or drag the corner. Pinch in, drag the corner, or press Back to return |
 | **Driving mode** | When a map starts navigating, a media panel floats on the driver side over the map |
-| **Wallpaper & colours** | 7 plain wallpapers (black to white). Tiles, panels and text re-colour to match. 6 highlight colours. Light wallpapers turn darker at night (optional) |
+| **Wallpaper & colours** | 12 full-HD picture wallpapers (Aurora, Sunset, Neon, City lights, Galaxy, Light trails, Ocean, Glacier, Misty hills, Dunes, Graphite, Carbon) with see-through glass panels tinted to match each one, plus 7 plain colours (black to white). 6 highlight colours. Darker at night (optional) |
 | **Settings** | Main theme, Layout & media, Wallpaper & colours, Home shortcuts, Start-up, About |
 | **All apps** | Every installed app, with search. Hold an app for *Add to home screen*, *App info* or *Uninstall* |
 
@@ -78,4 +78,7 @@ app/src/main/java/com/carhome/launcher/
   AppRepository.java         installed apps list
   AppListAdapter.java        app grid / list with search
   CarHomeApp.java            refreshes the app list when apps are installed or removed
+  Wallpapers.java            loads picture wallpapers at the right size for the screen
+app/src/main/res/drawable-nodpi/wall_*.jpg   the 12 wallpapers (1920x1080, original artwork)
+tools/make_wallpapers.py   the script that paints them (python3 tools/make_wallpapers.py OUTDIR)
 ```
