@@ -1,7 +1,15 @@
 package com.carhome.launcher;
 
 import android.app.Activity;
+import android.app.DatePickerDialog;
 import android.content.Intent;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.widget.DatePicker;
+import android.widget.EditText;
+import java.text.DateFormat;
+import java.util.Calendar;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
@@ -18,10 +26,17 @@ import android.widget.Toast;
 /** All settings: main theme, layout & media, wallpaper & colours, shortcuts, start-up, about. */
 public class SettingsActivity extends Activity {
 
+    public static final String EXTRA_SECTION = "section";
+
     private static final String[][] SECTIONS = {
             {"theme", "Main theme"}, {"layout", "Layout & media"}, {"wall", "Wallpaper & colours"},
-            {"shortcuts", "Home shortcuts"}, {"startup", "Start-up"}, {"about", "About"}
+            {"shortcuts", "Home shortcuts"}, {"clock", "Clock & standby"}, {"speed", "Speed & weather"},
+            {"places", "Home & Work"}, {"remind", "Reminders"}, {"perms", "Permissions"}, {"lang", "Language"},
+            {"startup", "Start-up"}, {"about", "About"}
     };
+
+    private String homeAddr;
+    private String workAddr;
 
     private String section = "theme";
     private Palette p;
@@ -30,7 +45,29 @@ public class SettingsActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (savedInstanceState != null) section = savedInstanceState.getString("section", "theme");
+        if (savedInstanceState != null) {
+            section = savedInstanceState.getString("section", "theme");
+        } else if (getIntent().getStringExtra(EXTRA_SECTION) != null) {
+            section = getIntent().getStringExtra(EXTRA_SECTION);
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (intent.getStringExtra(EXTRA_SECTION) != null) section = intent.getStringExtra(EXTRA_SECTION);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(requestCode, permissions, results);
+        build();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        build();
     }
 
     @Override
@@ -42,6 +79,7 @@ public class SettingsActivity extends Activity {
 
     @Override
     protected void onPause() {
+        saveAddresses();
         DrivingOverlay.leaveApp(this);
         super.onPause();
     }
@@ -53,7 +91,9 @@ public class SettingsActivity extends Activity {
     }
 
     private void build() {
+        saveAddresses();
         Ui.init(this);
+        L.init(this);
         p = Palette.get(this);
         Ui.applyWindow(this, p);
 
@@ -91,9 +131,14 @@ public class SettingsActivity extends Activity {
                     build();
                 }
             });
-            nav.addView(item, Ui.margins(Ui.lp(-1, Ui.dp(50)), 0, 0, 0, 4));
+            nav.addView(item, Ui.margins(Ui.lp(-1, Ui.dp(48)), 0, 0, 0, 4));
         }
-        body.addView(nav, Ui.lpDp(236, -1));
+        ScrollView navScroll = new ScrollView(this);
+        navScroll.setVerticalScrollBarEnabled(false);
+        Ui.bg(navScroll, Ui.round(p.panel, 22, p.line, 1));
+        nav.setBackground(null);
+        navScroll.addView(nav, new FrameLayout.LayoutParams(-1, -2));
+        body.addView(navScroll, Ui.lpDp(236, -1));
 
         ScrollView scroll = new ScrollView(this);
         Ui.bg(scroll, Ui.round(p.panel, 22, p.line, 1));
@@ -109,6 +154,18 @@ public class SettingsActivity extends Activity {
             wallSection();
         } else if ("shortcuts".equals(section)) {
             shortcutsSection();
+        } else if ("clock".equals(section)) {
+            clockSection();
+        } else if ("speed".equals(section)) {
+            speedSection();
+        } else if ("places".equals(section)) {
+            placesSection();
+        } else if ("remind".equals(section)) {
+            remindSection();
+        } else if ("perms".equals(section)) {
+            permsSection();
+        } else if ("lang".equals(section)) {
+            langSection();
         } else if ("startup".equals(section)) {
             startupSection();
         } else if ("about".equals(section)) {
@@ -354,6 +411,282 @@ public class SettingsActivity extends Activity {
                 + "G Connect opens Android Auto. You can also hold a shortcut on the home screen to change it.");
     }
 
+    private void clockSection() {
+        h2("Clock & standby");
+        content.addView(seg("Clock style", Prefs.CLOCK, new String[][]{{"bold", "Bold"}, {"thin", "Thin"},
+                {"digital", "Digital"}, {"analog", "Analog"}}), Ui.margins(Ui.lp(-1, -2), 0, 14, 0, 12));
+        String style = Prefs.get(this, Prefs.CLOCK);
+        LinearLayout sample = Ui.row(this);
+        sample.setGravity(Gravity.CENTER);
+        Ui.bg(sample, Ui.round(p.glass ? 0x40000000 : p.bg, 16, p.line, 1));
+        if ("analog".equals(style)) {
+            sample.addView(new AnalogClockView(this, p), Ui.lpDp(110, 110));
+        } else {
+            boolean h24 = android.text.format.DateFormat.is24HourFormat(this);
+            TextView t = Ui.text(this, new java.text.SimpleDateFormat(h24 ? "HH:mm" : "h:mm",
+                    java.util.Locale.getDefault()).format(new java.util.Date()), 64, p.text, false);
+            t.setTypeface(Ui.clockFace(style));
+            sample.addView(t);
+        }
+        content.addView(sample, Ui.lp(-1, Ui.dp(130)));
+        note("Analog shows on the standby clock. The top bar keeps a digital clock in the same weight.");
+        final boolean on = Prefs.on(this, Prefs.STANDBY);
+        toggle("Standby clock", "A big, calm clock when nobody touches the screen", on, new Runnable() {
+            @Override
+            public void run() {
+                Prefs.set(SettingsActivity.this, Prefs.STANDBY, !on);
+                build();
+            }
+        });
+        if (on) {
+            content.addView(seg("Start after", Prefs.IDLE, new String[][]{{"1", "1 min"}, {"3", "3 min"},
+                    {"5", "5 min"}, {"10", "10 min"}}), Ui.margins(Ui.lpDp(420, -2), 0, 8, 0, 12));
+        }
+        action("Try it now", "Tap anywhere on the standby clock to come back", "Show clock", new Runnable() {
+            @Override
+            public void run() {
+                startActivity(new Intent(SettingsActivity.this, StandbyActivity.class));
+            }
+        });
+    }
+
+    private void speedSection() {
+        h2("Speed & weather");
+        boolean loc = Speed.allowed(this);
+        if (!loc) {
+            action("Location is not allowed", "Needed for speed, the speed alert, video lock and local weather",
+                    "Allow", new Runnable() {
+                        @Override
+                        public void run() {
+                            Perms.ask(SettingsActivity.this, Perms.LOCATION);
+                        }
+                    });
+        }
+        final boolean speedo = Prefs.on(this, Prefs.SPEEDO);
+        toggle("Speedometer", "Your GPS speed in the top bar", speedo, new Runnable() {
+            @Override
+            public void run() {
+                Prefs.set(SettingsActivity.this, Prefs.SPEEDO, !speedo);
+                build();
+            }
+        });
+        final boolean alert = Prefs.on(this, Prefs.ALERT);
+        toggle("Speed alert", "A short beep when you go over the limit", alert, new Runnable() {
+            @Override
+            public void run() {
+                Prefs.set(SettingsActivity.this, Prefs.ALERT, !alert);
+                build();
+            }
+        });
+        if (alert) {
+            content.addView(seg("Limit (km/h)", Prefs.LIMIT, new String[][]{{"50", "50"}, {"70", "70"}, {"80", "80"},
+                    {"100", "100"}, {"120", "120"}}), Ui.margins(Ui.lpDp(460, -2), 0, 8, 0, 12));
+        }
+        final boolean weather = Prefs.on(this, Prefs.WEATHER);
+        toggle("Weather", "Temperature and chance of rain in the top bar (uses the internet)", weather, new Runnable() {
+            @Override
+            public void run() {
+                Prefs.set(SettingsActivity.this, Prefs.WEATHER, !weather);
+                build();
+            }
+        });
+        final boolean lock = Prefs.on(this, Prefs.VLOCK);
+        boolean ready = loc && DrivingOverlay.canShow(this);
+        toggle("Video lock while driving",
+                lock && !ready ? "Needs Location and “Display over other apps”: tap to allow"
+                        : "YouTube and other video apps show only sound while the car moves",
+                lock && ready, new Runnable() {
+                    @Override
+                    public void run() {
+                        if (!Speed.allowed(SettingsActivity.this)) {
+                            Prefs.set(SettingsActivity.this, Prefs.VLOCK, true);
+                            Perms.ask(SettingsActivity.this, Perms.LOCATION);
+                        } else if (!DrivingOverlay.canShow(SettingsActivity.this)) {
+                            Prefs.set(SettingsActivity.this, Prefs.VLOCK, true);
+                            DrivingOverlay.askPermission(SettingsActivity.this);
+                        } else {
+                            Prefs.set(SettingsActivity.this, Prefs.VLOCK, !lock);
+                            VideoLock.sync(SettingsActivity.this);
+                            build();
+                        }
+                    }
+                });
+        note("Weather comes from Open-Meteo. Speed comes from GPS and is a guide only: always follow your "
+                + "car's speedometer and the road signs.");
+    }
+
+    private void placesSection() {
+        h2("Home & Work");
+        final boolean on = Prefs.on(this, Prefs.NAV);
+        toggle("Home & Work buttons", "One tap starts Google Maps navigation", on, new Runnable() {
+            @Override
+            public void run() {
+                Prefs.set(SettingsActivity.this, Prefs.NAV, !on);
+                build();
+            }
+        });
+        homeAddr = Prefs.get(this, Prefs.HOME_ADDR);
+        workAddr = Prefs.get(this, Prefs.WORK_ADDR);
+        label("HOME ADDRESS");
+        content.addView(addressBox(homeAddr, true), Ui.lp(-1, Ui.dp(54)));
+        label("WORK ADDRESS");
+        content.addView(addressBox(workAddr, false), Ui.lp(-1, Ui.dp(54)));
+        note("Type a street address or a place name, for example “Galle Face, Colombo”. "
+                + "A button only shows when its address is filled in.");
+    }
+
+    private View addressBox(String value, final boolean home) {
+        EditText e = new EditText(this);
+        e.setSingleLine(true);
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_POSTAL_ADDRESS);
+        e.setText(value);
+        e.setHint(L.t(home ? "Home address" : "Work address"));
+        e.setTextColor(p.text);
+        e.setHintTextColor(p.sub);
+        e.setTextSize(17);
+        e.setPadding(Ui.dp(16), 0, Ui.dp(16), 0);
+        Ui.bg(e, Ui.round(p.panel2, 14, p.line, 1));
+        e.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                if (home) {
+                    homeAddr = s.toString();
+                } else {
+                    workAddr = s.toString();
+                }
+            }
+        });
+        return e;
+    }
+
+    /** Saves typed addresses when leaving the section, so the home screen redraws once. */
+    private void saveAddresses() {
+        if (homeAddr != null && !homeAddr.equals(Prefs.get(this, Prefs.HOME_ADDR))) {
+            Prefs.set(this, Prefs.HOME_ADDR, homeAddr.trim());
+        }
+        if (workAddr != null && !workAddr.equals(Prefs.get(this, Prefs.WORK_ADDR))) {
+            Prefs.set(this, Prefs.WORK_ADDR, workAddr.trim());
+        }
+        homeAddr = null;
+        workAddr = null;
+    }
+
+    private void remindSection() {
+        h2("Reminders");
+        final boolean on = Prefs.on(this, Prefs.REMIND);
+        toggle("Car reminders", "Shown on the home screen a week before, with a notification", on, new Runnable() {
+            @Override
+            public void run() {
+                Prefs.set(SettingsActivity.this, Prefs.REMIND, !on);
+                if (!on && !Perms.granted(SettingsActivity.this, Perms.NOTIFY)) {
+                    Perms.ask(SettingsActivity.this, Perms.NOTIFY);
+                }
+                build();
+            }
+        });
+        DateFormat df = DateFormat.getDateInstance(DateFormat.MEDIUM);
+        for (int i = 0; i < Reminders.KEYS.length; i++) {
+            final String key = Reminders.KEYS[i];
+            final long when = Prefs.getLong(this, key);
+            String sub;
+            if (when == 0) {
+                sub = L.t("Not set");
+            } else {
+                int d = Reminders.daysUntil(when);
+                sub = df.format(new java.util.Date(when)) + "  ·  "
+                        + (d < 0 ? L.t("overdue") : d == 0 ? L.t("today") : L.t("in") + " " + d + " " + L.t(d == 1 ? "day" : "days"));
+            }
+            action(Reminders.NAMES[i], sub, when == 0 ? "Set date" : "Change", new Runnable() {
+                @Override
+                public void run() {
+                    pickDate(key, when);
+                }
+            });
+        }
+        note("Tip: after an oil change, set the next one about 5,000 km or 3 months ahead.");
+    }
+
+    private void pickDate(final String key, long current) {
+        Calendar c = Calendar.getInstance();
+        if (current != 0) c.setTimeInMillis(current);
+        DatePickerDialog d = new DatePickerDialog(this, new DatePickerDialog.OnDateSetListener() {
+            @Override
+            public void onDateSet(DatePicker view, int y, int m, int day) {
+                Calendar picked = Calendar.getInstance();
+                picked.set(y, m, day, 12, 0, 0);
+                Prefs.setLong(SettingsActivity.this, key, picked.getTimeInMillis());
+                Prefs.setQuiet(SettingsActivity.this, "rem_notified_day", "");
+                build();
+            }
+        }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH));
+        if (current != 0) {
+            d.setButton(DatePickerDialog.BUTTON_NEUTRAL, L.t("Clear"), new android.content.DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(android.content.DialogInterface dialog, int which) {
+                    Prefs.setLong(SettingsActivity.this, key, 0);
+                    build();
+                }
+            });
+        }
+        d.show();
+    }
+
+    private void permsSection() {
+        h2("Permissions");
+        note("What Car Home may use, and why. Storage, phone, contacts and camera are not needed.");
+        for (final String id : Perms.ALL) {
+            boolean ok = Perms.granted(this, id);
+            action(Perms.title(id), Perms.reason(id), ok ? "Allowed" : "Allow", new Runnable() {
+                @Override
+                public void run() {
+                    Perms.ask(SettingsActivity.this, id);
+                }
+            });
+        }
+    }
+
+    private void langSection() {
+        h2("Language");
+        note("Car Home's own words. App names and song titles stay as they are.");
+        String current = Prefs.get(this, Prefs.LANG);
+        for (int i = 0; i < L.IDS.length; i++) {
+            final String id = L.IDS[i];
+            boolean on = id.equals(current);
+            LinearLayout row = Ui.row(this);
+            row.setPadding(Ui.dp(14), 0, Ui.dp(14), 0);
+            Ui.bg(row, Ui.pressable(Ui.round(on ? Ui.alpha(p.accent, 0x40) : 0, 14, on ? p.accent : p.line, on ? 2 : 1),
+                    Ui.round(p.pressed, 14), Ui.round(p.panel, 14, p.accent, 3)));
+            TextView name = new TextView(this); // not translated: each language in its own words
+            name.setText(L.NAMES[i]);
+            name.setTextSize(17 * Prefs.textScale(this));
+            name.setTextColor(p.text);
+            name.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            row.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
+            if (on) {
+                View check = Ui.iconButton(this, p, R.drawable.ic_check, p.accent, p.onAccent, 28, true, "Selected", null);
+                check.setClickable(false);
+                row.addView(check);
+            }
+            Ui.clickable(row, new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Prefs.set(SettingsActivity.this, Prefs.LANG, id);
+                    L.init(SettingsActivity.this);
+                    build();
+                }
+            });
+            content.addView(row, Ui.margins(Ui.lp(-1, Ui.dp(56)), 0, i == 0 ? 14 : 8, 0, 0));
+        }
+    }
+
     private void startupSection() {
         h2("Start-up");
         final boolean land = Prefs.on(this, Prefs.LAND);
@@ -364,12 +697,13 @@ public class SettingsActivity extends Activity {
                 build();
             }
         });
+        boolean isHome = Perms.granted(this, Perms.HOME);
         action("Make Car Home your home screen",
                 "Then it opens by itself every time the car starts, and the Home button comes here",
-                "Set as home", new Runnable() {
+                isHome ? "Allowed" : "Set as home", new Runnable() {
                     @Override
                     public void run() {
-                        openSystem(Build.VERSION.SDK_INT >= 21 ? Settings.ACTION_HOME_SETTINGS : Settings.ACTION_SETTINGS);
+                        Perms.ask(SettingsActivity.this, Perms.HOME);
                     }
                 });
     }

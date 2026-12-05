@@ -1,0 +1,236 @@
+All apps	Semua aplikasi
+All Apps	Semua Aplikasi
+Edit apps	Ubah aplikasi
+Edit shortcuts	Ubah pintasan
+Settings	Setelan
+Quick controls	Kontrol cepat
+Add your app	Tambahkan aplikasi Anda
+Tap to choose	Ketuk untuk memilih
+Every app	Setiap aplikasi
+Navigation	Navigasi
+Videos & songs	Video & lagu
+Live radio	Radio langsung
+Music	Musik
+Videos	Video
+Every corner app is yours to choose · hold one to change it	Setiap aplikasi di sudut bisa Anda pilih · tahan untuk mengganti
+Volume down	Kecilkan volume
+Volume up	Besarkan volume
+Home	Rumah
+Work	Kantor
+Allow location	Izinkan lokasi
+Now playing	Sedang diputar
+NOW PLAYING	SEDANG DIPUTAR
+Playing	Diputar
+Nothing playing	Tidak ada yang diputar
+No app playing	Tidak ada aplikasi yang memutar
+Start music or a video in any app	Putar musik atau video di aplikasi mana pun
+Play or pause	Putar atau jeda
+Next	Berikutnya
+Previous	Sebelumnya
+Full screen	Layar penuh
+Back to panel	Kembali ke panel
+Drag to make full screen	Seret untuk layar penuh
+Drag to shrink	Seret untuk mengecilkan
+Move to the other side	Pindah ke sisi lain
+Pinch, or drag the corner, to go back to the panel	Cubit, atau seret sudutnya, untuk kembali ke panel
+Media access is off	Akses media nonaktif
+Tap to show music from all apps	Ketuk untuk menampilkan musik dari semua aplikasi
+Hide	Sembunyikan
+Home screen	Layar utama
+Playing from	Diputar dari
+from	dari
+apps	aplikasi
+Choose an app for slot	Pilih aplikasi untuk slot
+Search apps	Cari aplikasi
+ALL INSTALLED APPS	SEMUA APLIKASI TERPASANG
+Add to home screen	Tambahkan ke layar utama
+App info	Info aplikasi
+Uninstall	Copot
+Remove	Hapus
+Empty	Kosong
+Reset all	Atur ulang semua
+Tap to add	Ketuk untuk menambah
+Tap a slot, then pick an app on the right	Ketuk slot, lalu pilih aplikasi di kanan
+All shortcuts are full. Use Edit shortcuts to replace one.	Semua pintasan penuh. Gunakan Ubah pintasan untuk mengganti salah satunya.
+Each shortcut opens its app directly. Holding a shortcut on the home screen also brings you here.	Setiap pintasan langsung membuka aplikasinya. Menahan pintasan di layar utama juga membawa Anda ke sini.
+Popular car apps you install will show here.	Aplikasi mobil populer yang Anda pasang akan muncul di sini.
+All Apps (app list)	Semua Aplikasi (daftar)
+Changes apply instantly	Perubahan langsung diterapkan
+Back	Kembali
+Main theme	Tema utama
+Layout & media	Tata letak & media
+Wallpaper & colours	Wallpaper & warna
+Home shortcuts	Pintasan utama
+Clock & standby	Jam & siaga
+Speed & weather	Kecepatan & cuaca
+Home & Work	Rumah & Kantor
+Reminders	Pengingat
+Permissions	Izin
+Language	Bahasa
+Start-up	Saat mulai
+About	Tentang
+The layout of your home screen. Colours come from your wallpaper. Driving mode opens by itself when a map starts.	Tata letak layar utama Anda. Warna diambil dari wallpaper. Mode mengemudi terbuka sendiri saat peta dimulai.
+Theme 1 · Tiles	Tema 1 · Ubin
+Theme 2 · Centre	Tema 2 · Tengah
+Big tiles, media panel on the driver side	Ubin besar, panel media di sisi pengemudi
+Music in the middle, your apps in the corners	Musik di tengah, aplikasi di sudut
+Selected	Dipilih
+Driver side	Sisi pengemudi
+Left	Kiri
+Right	Kanan
+When music starts	Saat musik mulai
+Panel	Panel
+Text size	Ukuran teks
+Normal	Normal
+Large	Besar
+Extra	Ekstra
+Driving mode when a map opens	Mode mengemudi saat peta dibuka
+Map on the passenger side, media panel floats on the driver side	Peta di sisi penumpang, panel media melayang di sisi pengemudi
+Tap to allow “Display over other apps”, needed for driving mode	Ketuk untuk mengizinkan “Tampilkan di atas aplikasi lain”, diperlukan untuk mode mengemudi
+Show music from every app	Tampilkan musik dari setiap aplikasi
+ZLink, G Connect and local players appear in the media panel	ZLink, G Connect, dan pemutar lokal muncul di panel media
+Tap to allow “Notification access” so the panel can see every player	Ketuk untuk mengizinkan “Akses notifikasi” agar panel bisa melihat setiap pemutar
+Pick a wallpaper. Tiles, panels and text change colour to match it.	Pilih wallpaper. Ubin, panel, dan teks berganti warna menyesuaikannya.
+PLAIN COLOURS	WARNA POLOS
+Highlight colour	Warna sorotan
+Dim at night	Redupkan saat malam
+Pictures and light colours get darker after sunset	Gambar dan warna terang menjadi lebih gelap setelah matahari terbenam
+Black	Hitam
+Charcoal	Arang
+Navy	Biru dongker
+Grey	Abu-abu
+White	Putih
+Maroon	Merah marun
+Blue	Biru
+Green	Hijau
+Orange	Oranye
+Red	Merah
+Purple	Ungu
+Yellow	Kuning
+Tea hills	Bukit teh
+Coastline	Pesisir
+Sigiriya dawn	Fajar Sigiriya
+Monsoon rain	Hujan monsun
+Paddy fields	Sawah
+Lagoon dusk	Senja laguna
+Misty hills	Bukit berkabut
+Sunset	Matahari terbenam
+Ocean	Samudra
+Dunes	Bukit pasir
+City lights	Lampu kota
+Light trails	Jejak cahaya
+Number of shortcut slots	Jumlah slot pintasan
+Choose apps for each shortcut	Pilih aplikasi untuk setiap pintasan
+Each shortcut opens its own app directly: Radio opens the radio, Music opens your music app, G Connect opens Android Auto. You can also hold a shortcut on the home screen to change it.	Setiap pintasan langsung membuka aplikasinya: Radio membuka radio, Musik membuka aplikasi musik Anda, G Connect membuka Android Auto. Anda juga bisa menahan pintasan di layar utama untuk menggantinya.
+Clock style	Gaya jam
+Bold	Tebal
+Thin	Tipis
+Digital	Digital
+Analog	Analog
+Clock	Jam
+Analog shows on the standby clock. The top bar keeps a digital clock in the same weight.	Analog tampil di jam siaga. Bilah atas tetap memakai jam digital dengan ketebalan yang sama.
+Standby clock	Jam siaga
+A big, calm clock when nobody touches the screen	Jam besar yang tenang saat layar tidak disentuh
+Start after	Mulai setelah
+1 min	1 mnt
+3 min	3 mnt
+5 min	5 mnt
+10 min	10 mnt
+Try it now	Coba sekarang
+Tap anywhere on the standby clock to come back	Ketuk di mana saja pada jam siaga untuk kembali
+Show clock	Tampilkan jam
+Tap anywhere to go back	Ketuk di mana saja untuk kembali
+Location is not allowed	Lokasi tidak diizinkan
+Needed for speed, the speed alert, video lock and local weather	Diperlukan untuk kecepatan, peringatan kecepatan, kunci video, dan cuaca setempat
+Speedometer	Spidometer
+Your GPS speed in the top bar	Kecepatan GPS Anda di bilah atas
+Speed alert	Peringatan kecepatan
+A short beep when you go over the limit	Bunyi bip singkat saat melewati batas
+Limit (km/h)	Batas (km/j)
+Weather	Cuaca
+Temperature and chance of rain in the top bar (uses the internet)	Suhu dan peluang hujan di bilah atas (memakai internet)
+Video lock while driving	Kunci video saat mengemudi
+Needs Location and “Display over other apps”: tap to allow	Perlu Lokasi dan “Tampilkan di atas aplikasi lain”: ketuk untuk mengizinkan
+YouTube and other video apps show only sound while the car moves	YouTube dan aplikasi video lain hanya memutar suara saat mobil bergerak
+Weather comes from Open-Meteo. Speed comes from GPS and is a guide only: always follow your car's speedometer and the road signs.	Cuaca dari Open-Meteo. Kecepatan dari GPS dan hanya perkiraan: selalu ikuti spidometer mobil dan rambu jalan.
+Video hidden while driving	Video disembunyikan saat mengemudi
+The sound keeps playing. The picture comes back when the car stops.	Suara tetap diputar. Gambar kembali saat mobil berhenti.
+I'm a passenger	Saya penumpang
+Video lock	Kunci video
+Video lock is on	Kunci video aktif
+Videos are hidden while the car is moving	Video disembunyikan saat mobil bergerak
+Video lock needs Location and “Display over other apps”	Kunci video perlu Lokasi dan “Tampilkan di atas aplikasi lain”
+Home & Work buttons	Tombol Rumah & Kantor
+One tap starts Google Maps navigation	Satu ketukan memulai navigasi Google Maps
+HOME ADDRESS	ALAMAT RUMAH
+WORK ADDRESS	ALAMAT KANTOR
+Home address	Alamat rumah
+Work address	Alamat kantor
+Type a street address or a place name, for example “Galle Face, Colombo”. A button only shows when its address is filled in.	Ketik alamat jalan atau nama tempat, misalnya “Galle Face, Colombo”. Tombol hanya muncul jika alamatnya diisi.
+Car reminders	Pengingat mobil
+Car reminder	Pengingat mobil
+Shown on the home screen a week before, with a notification	Ditampilkan di layar utama seminggu sebelumnya, dengan notifikasi
+Revenue licence	Pajak kendaraan
+Insurance	Asuransi
+Oil change	Ganti oli
+Not set	Belum diatur
+Set date	Atur tanggal
+Change	Ubah
+Clear	Hapus
+Tip: after an oil change, set the next one about 5,000 km or 3 months ahead.	Tips: setelah ganti oli, atur berikutnya sekitar 5.000 km atau 3 bulan lagi.
+due today	jatuh tempo hari ini
+due in	jatuh tempo dalam
+overdue by	terlambat
+overdue	terlambat
+today	hari ini
+in	dalam
+day	hari
+days	hari
+Welcome to Car Home	Selamat datang di Car Home
+Allow these so every feature works. You can change them later in Settings.	Izinkan ini agar semua fitur berfungsi. Anda bisa mengubahnya nanti di Setelan.
+Not needed: storage, phone, contacts, camera	Tidak diperlukan: penyimpanan, telepon, kontak, kamera
+Internet is used only for the weather	Internet hanya dipakai untuk cuaca
+Skip for now	Lewati dulu
+Start Car Home	Mulai Car Home
+Done	Selesai
+Allow	Izinkan
+Allowed	Diizinkan
+Default home app	Aplikasi layar utama default
+Location	Lokasi
+Nearby devices (Bluetooth)	Perangkat sekitar (Bluetooth)
+Notifications	Notifikasi
+Notification access	Akses notifikasi
+Display over other apps	Tampilkan di atas aplikasi lain
+Modify system settings	Ubah setelan sistem
+Opens Car Home when the car starts and when you press Home	Membuka Car Home saat mobil menyala dan saat Anda menekan Home
+Speedometer, speed alert, video lock and local weather	Spidometer, peringatan kecepatan, kunci video, dan cuaca setempat
+Shows your phone's Bluetooth connection in Quick controls	Menampilkan koneksi Bluetooth ponsel Anda di Kontrol cepat
+Licence, insurance and oil-change reminders	Pengingat pajak, asuransi, dan ganti oli
+Shows the song and controls from every music app	Menampilkan lagu dan kontrol dari setiap aplikasi musik
+Driving mode: media panel floating over the map	Mode mengemudi: panel media melayang di atas peta
+Brightness slider in Quick controls	Penggeser kecerahan di Kontrol cepat
+What Car Home may use, and why. Storage, phone, contacts and camera are not needed.	Apa yang boleh dipakai Car Home, dan alasannya. Penyimpanan, telepon, kontak, dan kamera tidak diperlukan.
+Car Home's own words. App names and song titles stay as they are.	Hanya kata-kata Car Home. Nama aplikasi dan judul lagu tetap seperti aslinya.
+Close	Tutup
+Brightness	Kecerahan
+Volume	Volume
+Wi-Fi	Wi-Fi
+Bluetooth	Bluetooth
+Hotspot	Hotspot
+Night dim	Redup malam
+All settings	Semua setelan
+Android settings	Setelan Android
+Open settings	Buka setelan
+Show now	Tampilkan sekarang
+On	Aktif
+Off	Nonaktif
+Over	Di atas
+Allow “Modify system settings” so brightness stays for every app	Izinkan “Ubah setelan sistem” agar kecerahan berlaku untuk semua aplikasi
+Always landscape	Selalu lanskap
+Never turns the screen sideways	Layar tidak pernah berputar
+Make Car Home your home screen	Jadikan Car Home layar utama Anda
+Then it opens by itself every time the car starts, and the Home button comes here	Lalu aplikasi ini terbuka sendiri setiap kali mobil menyala, dan tombol Home membawa ke sini
+Set as home	Jadikan layar utama
+A home screen for Android car head units.	Layar utama untuk head unit mobil Android.
+Car Home reads the song name from the app that is playing, only to show it on screen. Nothing is stored or sent anywhere.	Car Home membaca nama lagu dari aplikasi yang diputar hanya untuk ditampilkan. Tidak ada yang disimpan atau dikirim.
+Showing the song from every app needs Android 5.0 or newer. The play, pause and skip buttons still work with your player.	Menampilkan lagu dari setiap aplikasi perlu Android 5.0 atau lebih baru. Tombol putar, jeda, dan lewati tetap berfungsi.

@@ -12,6 +12,7 @@ public class CarHomeApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        L.init(this);
         IntentFilter f = new IntentFilter();
         f.addAction(Intent.ACTION_PACKAGE_ADDED);
         f.addAction(Intent.ACTION_PACKAGE_REMOVED);

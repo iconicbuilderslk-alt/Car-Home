@@ -8,9 +8,14 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -23,7 +28,7 @@ import java.util.List;
 import java.util.Locale;
 
 /** The car home screen. Draws Theme 1 (Tiles) or Theme 2 (Centre), coloured from the wallpaper. */
-public class HomeActivity extends Activity {
+public class HomeActivity extends Activity implements Speed.Listener, Weather.Listener, QuickPanel.Host {
 
     public static final String EXTRA_SLOT = "slot";
 
@@ -36,6 +41,27 @@ public class HomeActivity extends Activity {
     private TextView time;
     private TextView ampm;
     private TextView date;
+    private FrameLayout screen;
+    private QuickPanel quick;
+    private LinearLayout weatherChip;
+    private TextView weatherText;
+    private ImageView weatherIcon;
+    private LinearLayout speedChip;
+    private TextView speedText;
+    private LinearLayout remindChip;
+    private TextView remindText;
+    private boolean speedOn;
+    private float swipeY = -1;
+    private static boolean setupShown;
+    private final Handler idle = new Handler(Looper.getMainLooper());
+    private final Runnable standby = new Runnable() {
+        @Override
+        public void run() {
+            if (resumed && quick == null && Prefs.on(HomeActivity.this, Prefs.STANDBY)) {
+                startActivity(new Intent(HomeActivity.this, StandbyActivity.class));
+            }
+        }
+    };
 
     private final BroadcastReceiver clock = new BroadcastReceiver() {
         @Override
@@ -44,6 +70,8 @@ public class HomeActivity extends Activity {
                 build();
             } else {
                 updateClock();
+                updateRemind();
+                Weather.refresh(HomeActivity.this);
             }
         }
     };
@@ -97,6 +125,10 @@ public class HomeActivity extends Activity {
         super.onResume();
         resumed = true;
         DrivingOverlay.enterApp(this);
+        if (!Prefs.on(this, Prefs.SETUP_DONE) && !setupShown) {
+            setupShown = true;
+            startActivity(new Intent(this, SetupActivity.class));
+        }
         if (Prefs.stamp(this) != builtStamp || AppRepository.version != builtApps || Palette.isNight() != builtNight) {
             build();
         }
@@ -108,6 +140,19 @@ public class HomeActivity extends Activity {
         updateClock();
         lastPlaying = MediaState.playing;
         MediaState.add(autoFull);
+        speedOn = Prefs.on(this, Prefs.SPEEDO) || Prefs.on(this, Prefs.ALERT);
+        if (speedOn) {
+            Speed.add(this);
+            Speed.start(this);
+        }
+        Weather.add(this);
+        Weather.refresh(this);
+        onSpeed();
+        onWeather();
+        updateRemind();
+        Reminders.notifyIfDue(this);
+        VideoLock.sync(this);
+        resetIdle();
     }
 
     @Override
@@ -118,6 +163,13 @@ public class HomeActivity extends Activity {
         } catch (Exception ignored) {
         }
         MediaState.remove(autoFull);
+        if (speedOn) {
+            Speed.remove(this);
+            Speed.stop();
+            speedOn = false;
+        }
+        Weather.remove(this);
+        idle.removeCallbacks(standby);
         DrivingOverlay.leaveApp(this);
         super.onPause();
     }
@@ -128,18 +180,187 @@ public class HomeActivity extends Activity {
         // Home screen: Back does nothing (older Android versions).
     }
 
+    // ------------------------------------------------------------------ standby, quick controls
+
+    @Override
+    public void onUserInteraction() {
+        super.onUserInteraction();
+        resetIdle();
+    }
+
+    private void resetIdle() {
+        idle.removeCallbacks(standby);
+        if (resumed && Prefs.on(this, Prefs.STANDBY)) {
+            idle.postDelayed(standby, Math.max(1, Prefs.number(this, Prefs.IDLE, 3)) * 60000L);
+        }
+    }
+
+    /** Swipe down from the top edge opens Quick controls. */
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent e) {
+        if (quick == null) {
+            int action = e.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN) {
+                swipeY = e.getY() < Ui.dp(44) ? e.getY() : -1;
+            } else if (action == MotionEvent.ACTION_MOVE && swipeY >= 0 && e.getY() - swipeY > Ui.dp(70)) {
+                swipeY = -1;
+                MotionEvent cancel = MotionEvent.obtain(e);
+                cancel.setAction(MotionEvent.ACTION_CANCEL);
+                super.dispatchTouchEvent(cancel);
+                cancel.recycle();
+                openQuick();
+                return true;
+            }
+        }
+        return super.dispatchTouchEvent(e);
+    }
+
+    private void openQuick() {
+        if (quick != null || screen == null) return;
+        quick = new QuickPanel(this, p, this);
+        screen.addView(quick.view, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    @Override
+    public void onQuickClosed(boolean changed) {
+        quick = null;
+        resetIdle();
+        if (changed) build();
+    }
+
+    // ------------------------------------------------------------------ speed, weather, reminders
+
+    @Override
+    public void onSpeed() {
+        if (speedChip == null) return;
+        boolean show = Prefs.on(this, Prefs.SPEEDO);
+        speedChip.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (!show) return;
+        if (!Speed.allowed(this)) {
+            speedText.setText(L.t("Allow location"));
+            speedText.setTextColor(p.sub);
+            return;
+        }
+        boolean over = Speed.kmh >= 0 && Prefs.on(this, Prefs.ALERT) && Speed.overLimit(this);
+        speedText.setText(Speed.kmh < 0 ? "-- km/h" : Math.round(Speed.kmh) + " km/h");
+        speedText.setTextColor(over ? 0xFFFF6B6B : p.text);
+    }
+
+    @Override
+    public void onWeather() {
+        if (weatherChip == null) return;
+        boolean show = Prefs.on(this, Prefs.WEATHER) && Weather.ready();
+        weatherChip.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (!show) return;
+        weatherIcon.setImageResource(Weather.icon());
+        weatherIcon.setColorFilter(p.accent);
+        weatherText.setText(Weather.text());
+    }
+
+    private void updateRemind() {
+        if (remindChip == null) return;
+        String due = Reminders.dueText(this);
+        remindChip.setVisibility(due == null ? View.GONE : View.VISIBLE);
+        if (due != null) remindText.setText(due);
+    }
+
+    /** A small rounded label in the top bar (weather, speed, reminder). */
+    private LinearLayout chip(int icon, TextView text, ImageView iconView) {
+        LinearLayout c = Ui.row(this);
+        c.setPadding(Ui.dp(12), 0, Ui.dp(14), 0);
+        Ui.bg(c, Ui.round(p.panel, 22, p.line, 1));
+        ImageView ic = iconView != null ? iconView : Ui.icon(this, icon, p.accent);
+        if (iconView != null && icon != 0) ic.setImageResource(icon);
+        c.addView(ic, Ui.lpDp(22, 22));
+        c.addView(text, Ui.margins(Ui.lp(-2, -2), 8, 0, 0, 0));
+        return c;
+    }
+
+    private void addChips(LinearLayout h) {
+        weatherIcon = new ImageView(this);
+        weatherText = Ui.oneLine(Ui.text(this, "", 16, p.text, true));
+        weatherChip = chip(R.drawable.ic_cloud, weatherText, weatherIcon);
+        h.addView(weatherChip, Ui.margins(Ui.lp(-2, Ui.dp(44)), 8, 0, 0, 0));
+        speedText = Ui.oneLine(Ui.text(this, "", 16, p.text, true));
+        speedChip = chip(R.drawable.ic_speed, speedText, null);
+        Ui.clickable(speedChip, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (!Speed.allowed(HomeActivity.this)) {
+                    startActivity(new Intent(HomeActivity.this, SetupActivity.class)
+                            .putExtra(SetupActivity.EXTRA_FROM_SETTINGS, true));
+                }
+            }
+        });
+        h.addView(speedChip, Ui.margins(Ui.lp(-2, Ui.dp(44)), 8, 0, 0, 0));
+        remindText = Ui.oneLine(Ui.text(this, "", 14, p.text, true));
+        remindChip = chip(R.drawable.ic_bell, remindText, null);
+        remindText.setMaxWidth(Ui.dp(230));
+        Ui.clickable(remindChip, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(HomeActivity.this, SettingsActivity.class)
+                        .putExtra(SettingsActivity.EXTRA_SECTION, "remind"));
+            }
+        });
+        h.addView(remindChip, Ui.margins(Ui.lp(-2, Ui.dp(44)), 8, 0, 0, 0));
+    }
+
+    /** Home and Work buttons, only when turned on and an address is saved. */
+    private void addPlaces(LinearLayout h, float height) {
+        if (!Prefs.on(this, Prefs.NAV)) return;
+        String[][] places = {{Prefs.HOME_ADDR, "Home"}, {Prefs.WORK_ADDR, "Work"}};
+        for (String[] pl : places) {
+            final String addr = Prefs.get(this, pl[0]).trim();
+            if (addr.length() == 0) continue;
+            h.addView(Ui.pill(this, p, "Home".equals(pl[1]) ? R.drawable.ic_home : R.drawable.ic_work, pl[1],
+                    p.panel, p.text, height, new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            navigateTo(addr);
+                        }
+                    }), Ui.margins(Ui.lpDp(-2, height), 8, 0, 0, 0));
+        }
+    }
+
+    private void navigateTo(String addr) {
+        Intent nav = new Intent(Intent.ACTION_VIEW, Uri.parse("google.navigation:q=" + Uri.encode(addr)));
+        nav.setPackage("com.google.android.apps.maps");
+        nav.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            startActivity(nav);
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(addr)))
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            } catch (Exception e2) {
+                android.widget.Toast.makeText(this, R.string.cannot_open, android.widget.Toast.LENGTH_SHORT).show();
+                return;
+            }
+        }
+        DrivingOverlay.afterMapLaunch();
+    }
+
     // ------------------------------------------------------------------ building the screen
 
     private void build() {
         Ui.init(this);
+        L.init(this);
+        if (quick != null) {
+            quick = null; // the old sheet goes with the old screen
+        }
         p = Palette.get(this);
         Ui.applyWindow(this, p);
         builtStamp = Prefs.stamp(this);
         builtApps = AppRepository.version;
         builtNight = Palette.isNight();
         View content = "centre".equals(Prefs.get(this, Prefs.THEME)) ? buildCentre() : buildTiles();
-        setContentView(Ui.frame(this, content, p));
+        screen = Ui.frame(this, content, p);
+        setContentView(screen);
         updateClock();
+        onSpeed();
+        onWeather();
+        updateRemind();
     }
 
     /** Theme 1: big tiles, media panel on the driver side. */
@@ -217,6 +438,7 @@ public class HomeActivity extends Activity {
                 editSlot(-1);
             }
         }), Ui.margins(Ui.lpDp(-2, 44), 8, 0, 0, 0));
+        addPlaces(bar, 44);
         TextView hint = Ui.oneLine(Ui.text(this, "Every corner app is yours to choose · hold one to change it", 14, p.sub, false));
         hint.setGravity(Gravity.CENTER);
         bar.addView(hint, new LinearLayout.LayoutParams(0, -2, 1f));
@@ -240,7 +462,9 @@ public class HomeActivity extends Activity {
 
     private View header(boolean centred) {
         LinearLayout h = Ui.row(this);
+        String style = Prefs.get(this, Prefs.CLOCK);
         time = Ui.text(this, "", 32, p.text, true);
+        time.setTypeface(Ui.clockFace(style));
         ampm = Ui.text(this, "", 15, p.accent, true);
         date = Ui.oneLine(Ui.text(this, "", 16, p.sub, false));
         ImageView settings = Ui.iconButton(this, p, R.drawable.ic_settings, p.panel, p.text, 48, centred, "Settings",
@@ -250,27 +474,41 @@ public class HomeActivity extends Activity {
                         startActivity(new Intent(HomeActivity.this, SettingsActivity.class));
                     }
                 });
+        ImageView quickButton = Ui.iconButton(this, p, R.drawable.ic_quick, p.panel, p.text, 48, centred, "Quick controls",
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        openQuick();
+                    }
+                });
         if (centred) {
-            h.addView(date, new LinearLayout.LayoutParams(0, -2, 1f));
+            LinearLayout left = Ui.row(this);
+            left.addView(date, new LinearLayout.LayoutParams(0, -2, 1f));
+            addChips(left);
+            h.addView(left, new LinearLayout.LayoutParams(0, -2, 1f));
             LinearLayout mid = Ui.row(this);
             mid.addView(time);
             mid.addView(ampm, Ui.margins(Ui.lp(-2, -2), 6, 0, 0, 0));
-            h.addView(mid);
+            h.addView(mid, Ui.margins(Ui.lp(-2, -2), 16, 0, 16, 0));
             LinearLayout right = Ui.row(this);
             right.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
-            right.addView(settings);
+            right.addView(quickButton);
+            right.addView(settings, Ui.margins(Ui.lpDp(48, 48), 10, 0, 0, 0));
             h.addView(right, new LinearLayout.LayoutParams(0, -2, 1f));
         } else {
             time.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 34 * Prefs.textScale(this));
             h.addView(time);
             h.addView(ampm, Ui.margins(Ui.lp(-2, -2), 6, 0, 0, 0));
-            h.addView(date, Ui.margins(new LinearLayout.LayoutParams(0, -2, 1f), 16, 0, 12, 0));
-            h.addView(Ui.pill(this, p, R.drawable.ic_apps, "All apps", p.panel, p.text, 48, new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    openDrawer();
-                }
-            }));
+            h.addView(date, Ui.margins(new LinearLayout.LayoutParams(0, -2, 1f), 16, 0, 4, 0));
+            addChips(h);
+            addPlaces(h, 44);
+            h.addView(Ui.iconButton(this, p, R.drawable.ic_apps, p.panel, p.text, 48, false, "All apps",
+                    new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            openDrawer();
+                        }
+                    }), Ui.margins(Ui.lpDp(48, 48), 10, 0, 0, 0));
             h.addView(Ui.iconButton(this, p, R.drawable.ic_edit, p.panel, p.text, 48, false, "Edit shortcuts",
                     new View.OnClickListener() {
                         @Override
@@ -278,6 +516,7 @@ public class HomeActivity extends Activity {
                             editSlot(-1);
                         }
                     }), Ui.margins(Ui.lpDp(48, 48), 10, 0, 0, 0));
+            h.addView(quickButton, Ui.margins(Ui.lpDp(48, 48), 10, 0, 0, 0));
             h.addView(settings, Ui.margins(Ui.lpDp(48, 48), 10, 0, 0, 0));
         }
         return h;
@@ -365,7 +604,7 @@ public class HomeActivity extends Activity {
         }
         Ui.bg(t, Ui.pressable(Ui.round(p.panel, radius, p.line, 1), Ui.round(p.pressed, radius),
                 Ui.round(p.panel, radius, p.accent, 3)));
-        TextView name = Ui.text(this, label, round ? 16 : 22, p.text, true);
+        TextView name = Ui.text(this, all ? label : Ui.keep(label), round ? 16 : 22, p.text, true);
         name.setMaxLines(2);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         if (round) {

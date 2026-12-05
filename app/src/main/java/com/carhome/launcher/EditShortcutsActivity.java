@@ -278,7 +278,7 @@ public class EditShortcutsActivity extends Activity {
                 row.addView(new View(this), lp);
             }
         }
-        chooseTitle.setText("Choose an app for slot " + (sel + 1));
+        chooseTitle.setText(L.t("Choose an app for slot") + " " + (sel + 1));
     }
 
     private void fillSuggestions() {
@@ -295,7 +295,7 @@ public class EditShortcutsActivity extends Activity {
             icon.setImageDrawable(a.icon);
             b.addView(icon, Ui.lpDp(36, 36));
             LinearLayout words = Ui.col(this);
-            words.addView(Ui.oneLine(Ui.text(this, a.label, 14, p.text, true)));
+            words.addView(Ui.oneLine(Ui.text(this, Ui.keep(a.label), 14, p.text, true)));
             int s = slotOf(a.key());
             words.addView(Ui.oneLine(Ui.text(this, s >= 0 ? "On slot " + (s + 1) : "Tap to add", 12, p.sub, false)),
                     Ui.margins(Ui.lp(-2, -2), 0, 3, 0, 0));

@@ -25,6 +25,20 @@ public final class Prefs {
     public static final String DRIVE = "drive";       // driving mode overlay on maps
     public static final String DIM = "dim";           // darker colours at night
     public static final String LAND = "land";         // always landscape
+    public static final String SPEEDO = "speedo";     // speedometer on the home screen
+    public static final String ALERT = "alert";       // beep above the speed limit
+    public static final String LIMIT = "limit";       // speed limit in km/h
+    public static final String WEATHER = "weather";   // weather in the top bar
+    public static final String NAV = "nav";           // Home / Work buttons (off until set up)
+    public static final String HOME_ADDR = "home_addr";
+    public static final String WORK_ADDR = "work_addr";
+    public static final String REMIND = "remind";     // licence / insurance / oil reminders (off until set up)
+    public static final String STANDBY = "standby";   // standby clock when idle
+    public static final String IDLE = "idle";         // minutes before standby
+    public static final String CLOCK = "clock";       // bold | thin | digital | analog
+    public static final String VLOCK = "vlock";       // video lock while driving (off until turned on)
+    public static final String LANG = "lang";         // auto | en | si | hi | ms | id
+    public static final String SETUP_DONE = "setup_done";
 
     private static final String FILE = "carhome";
     private static final String STAMP = "stamp";
@@ -42,8 +56,10 @@ public final class Prefs {
     }
 
     public static boolean on(Context c, String key) {
-        // Every switch starts on, except "Always landscape" (off so the app can be tried on a phone)
-        return sp(c).getBoolean(key, !LAND.equals(key));
+        // Every switch starts on, except the ones the user sets up first
+        boolean off = LAND.equals(key) || NAV.equals(key) || REMIND.equals(key) || VLOCK.equals(key)
+                || SETUP_DONE.equals(key);
+        return sp(c).getBoolean(key, !off);
     }
 
     public static void set(Context c, String key, String value) {
@@ -67,7 +83,32 @@ public final class Prefs {
         if (MEDIA.equals(key)) return "panel";
         if (SIZE.equals(key)) return "large";
         if (SLOTS.equals(key)) return "8";
+        if (LIMIT.equals(key)) return "100";
+        if (IDLE.equals(key)) return "3";
+        if (CLOCK.equals(key)) return "bold";
+        if (LANG.equals(key)) return "auto";
         return "";
+    }
+
+    public static long getLong(Context c, String key) {
+        return sp(c).getLong(key, 0L);
+    }
+
+    public static void setLong(Context c, String key, long value) {
+        sp(c).edit().putLong(key, value).putInt(STAMP, stamp(c) + 1).apply();
+    }
+
+    /** Saves text without making screens redraw (used while typing an address). */
+    public static void setQuiet(Context c, String key, String value) {
+        sp(c).edit().putString(key, value).apply();
+    }
+
+    public static int number(Context c, String key, int fallback) {
+        try {
+            return Integer.parseInt(get(c, key));
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
     }
 
     public static int slotCount(Context c) {

@@ -1,0 +1,236 @@
+All apps	සියලු යෙදුම්
+All Apps	සියලු යෙදුම්
+Edit apps	යෙදුම් වෙනස් කරන්න
+Edit shortcuts	කෙටිමං වෙනස් කරන්න
+Settings	සැකසුම්
+Quick controls	ඉක්මන් පාලන
+Add your app	ඔබේ යෙදුම එක් කරන්න
+Tap to choose	තෝරන්න තට්ටු කරන්න
+Every app	සියලු යෙදුම්
+Navigation	මාර්ගෝපදේශනය
+Videos & songs	වීඩියෝ සහ ගීත
+Live radio	සජීවී රේඩියෝ
+Music	සංගීතය
+Videos	වීඩියෝ
+Every corner app is yours to choose · hold one to change it	සෑම කොනේම යෙදුම ඔබට තෝරාගත හැක · වෙනස් කිරීමට අල්ලාගෙන සිටින්න
+Volume down	ශබ්දය අඩු කරන්න
+Volume up	ශබ්දය වැඩි කරන්න
+Home	නිවස
+Work	රැකියාව
+Allow location	ස්ථානයට ඉඩ දෙන්න
+Now playing	දැන් වාදනය වේ
+NOW PLAYING	දැන් වාදනය වේ
+Playing	වාදනය වේ
+Nothing playing	කිසිවක් වාදනය නොවේ
+No app playing	කිසිදු යෙදුමක් වාදනය නොවේ
+Start music or a video in any app	ඕනෑම යෙදුමක සංගීතය හෝ වීඩියෝවක් අරඹන්න
+Play or pause	වාදනය හෝ නවත්වන්න
+Next	ඊළඟ
+Previous	පෙර
+Full screen	සම්පූර්ණ තිරය
+Back to panel	පැනලයට ආපසු
+Drag to make full screen	සම්පූර්ණ තිරයට ඇදගෙන යන්න
+Drag to shrink	කුඩා කිරීමට ඇදගෙන යන්න
+Move to the other side	අනෙක් පැත්තට ගෙන යන්න
+Pinch, or drag the corner, to go back to the panel	පැනලයට ආපසු යාමට ඇඟිලි දෙකෙන් හකුළන්න, නැත්නම් කොන ඇදගෙන යන්න
+Media access is off	මාධ්‍ය ප්‍රවේශය අක්‍රියයි
+Tap to show music from all apps	සියලු යෙදුම්වල සංගීතය පෙන්වීමට තට්ටු කරන්න
+Hide	සඟවන්න
+Home screen	මුල් තිරය
+Playing from	වාදනය වන්නේ
+from	වෙතින්
+apps	යෙදුම්
+Choose an app for slot	කොටුව සඳහා යෙදුමක් තෝරන්න
+Search apps	යෙදුම් සොයන්න
+ALL INSTALLED APPS	ස්ථාපිත සියලු යෙදුම්
+Add to home screen	මුල් තිරයට එක් කරන්න
+App info	යෙදුම් තොරතුරු
+Uninstall	ඉවත් කරන්න
+Remove	ඉවත් කරන්න
+Empty	හිස්
+Reset all	සියල්ල යළි සකසන්න
+Tap to add	එක් කිරීමට තට්ටු කරන්න
+Tap a slot, then pick an app on the right	කොටුවක් තට්ටු කර, දකුණු පසින් යෙදුමක් තෝරන්න
+All shortcuts are full. Use Edit shortcuts to replace one.	සියලු කෙටිමං පිරී ඇත. එකක් වෙනස් කිරීමට කෙටිමං වෙනස් කරන්න භාවිතා කරන්න.
+Each shortcut opens its app directly. Holding a shortcut on the home screen also brings you here.	සෑම කෙටිමඟක්ම එහි යෙදුම කෙලින්ම විවෘත කරයි. මුල් තිරයේ කෙටිමඟක් අල්ලාගෙන සිටීමෙන්ද මෙහි පැමිණිය හැක.
+Popular car apps you install will show here.	ඔබ ස්ථාපනය කරන ජනප්‍රිය වාහන යෙදුම් මෙහි පෙන්වයි.
+All Apps (app list)	සියලු යෙදුම් (ලැයිස්තුව)
+Changes apply instantly	වෙනස්කම් වහාම ක්‍රියාත්මක වේ
+Back	ආපසු
+Main theme	ප්‍රධාන තේමාව
+Layout & media	පිරිසැලසුම සහ මාධ්‍ය
+Wallpaper & colours	බිතුපත සහ වර්ණ
+Home shortcuts	මුල් තිර කෙටිමං
+Clock & standby	ඔරලෝසුව සහ විවේක තිරය
+Speed & weather	වේගය සහ කාලගුණය
+Home & Work	නිවස සහ රැකියාව
+Reminders	සිහිකැඳවීම්
+Permissions	අවසර
+Language	භාෂාව
+Start-up	ආරම්භය
+About	පිළිබඳව
+The layout of your home screen. Colours come from your wallpaper. Driving mode opens by itself when a map starts.	ඔබේ මුල් තිරයේ පිරිසැලසුම. වර්ණ ඔබේ බිතුපතෙන් ලැබේ. සිතියමක් ආරම්භ වූ විට රිය පැදවීමේ ප්‍රකාරය ඉබේම විවෘත වේ.
+Theme 1 · Tiles	තේමාව 1 · ටයිල්
+Theme 2 · Centre	තේමාව 2 · මැද
+Big tiles, media panel on the driver side	විශාල ටයිල්, රියදුරු පැත්තේ මාධ්‍ය පැනලය
+Music in the middle, your apps in the corners	මැද සංගීතය, කොන්වල ඔබේ යෙදුම්
+Selected	තෝරා ඇත
+Driver side	රියදුරු පැත්ත
+Left	වම
+Right	දකුණ
+When music starts	සංගීතය ආරම්භ වූ විට
+Panel	පැනලය
+Text size	අකුරු ප්‍රමාණය
+Normal	සාමාන්‍ය
+Large	විශාල
+Extra	අමතර
+Driving mode when a map opens	සිතියමක් විවෘත වූ විට රිය පැදවීමේ ප්‍රකාරය
+Map on the passenger side, media panel floats on the driver side	මගී පැත්තේ සිතියම, රියදුරු පැත්තේ මාධ්‍ය පැනලය
+Tap to allow “Display over other apps”, needed for driving mode	රිය පැදවීමේ ප්‍රකාරයට අවශ්‍ය “අනෙක් යෙදුම් මත පෙන්වීම” සඳහා ඉඩ දීමට තට්ටු කරන්න
+Show music from every app	සෑම යෙදුමකම සංගීතය පෙන්වන්න
+ZLink, G Connect and local players appear in the media panel	ZLink, G Connect සහ දේශීය වාදක මාධ්‍ය පැනලයේ පෙන්වයි
+Tap to allow “Notification access” so the panel can see every player	පැනලයට සෑම වාදකයක්ම පෙනීමට “දැනුම්දීම් ප්‍රවේශය” සඳහා ඉඩ දීමට තට්ටු කරන්න
+Pick a wallpaper. Tiles, panels and text change colour to match it.	බිතුපතක් තෝරන්න. ටයිල්, පැනල සහ අකුරු එයට ගැළපෙන ලෙස වර්ණය වෙනස් වේ.
+PLAIN COLOURS	සරල වර්ණ
+Highlight colour	උද්දීපන වර්ණය
+Dim at night	රාත්‍රියේ අඳුරු කරන්න
+Pictures and light colours get darker after sunset	හිරු බැස ගිය පසු පින්තූර සහ ලා වර්ණ අඳුරු වේ
+Black	කළු
+Charcoal	අඟුරු
+Navy	නාවික නිල්
+Grey	අළු
+White	සුදු
+Maroon	තද රතු
+Blue	නිල්
+Green	කොළ
+Orange	තැඹිලි
+Red	රතු
+Purple	දම්
+Yellow	කහ
+Tea hills	තේ කඳු
+Coastline	වෙරළ තීරය
+Sigiriya dawn	සීගිරි අරුණෝදය
+Monsoon rain	මෝසම් වැසි
+Paddy fields	කුඹුරු
+Lagoon dusk	කලපු සැන්දෑව
+Misty hills	මීදුම් කඳු
+Sunset	හිරු බැසීම
+Ocean	සාගරය
+Dunes	වැලි කඳු
+City lights	නගර විදුලි එළි
+Light trails	ආලෝක රේඛා
+Number of shortcut slots	කෙටිමං කොටු ගණන
+Choose apps for each shortcut	සෑම කෙටිමඟකටම යෙදුම් තෝරන්න
+Each shortcut opens its own app directly: Radio opens the radio, Music opens your music app, G Connect opens Android Auto. You can also hold a shortcut on the home screen to change it.	සෑම කෙටිමඟක්ම තමන්ගේ යෙදුම කෙලින්ම විවෘත කරයි: රේඩියෝ රේඩියෝව, සංගීතය ඔබේ සංගීත යෙදුම, G Connect Android Auto විවෘත කරයි. මුල් තිරයේ කෙටිමඟක් අල්ලාගෙන සිට එය වෙනස් කළ හැක.
+Clock style	ඔරලෝසු විලාසය
+Bold	තද
+Thin	සිහින්
+Digital	ඩිජිටල්
+Analog	ඇනලොග්
+Clock	ඔරලෝසුව
+Analog shows on the standby clock. The top bar keeps a digital clock in the same weight.	ඇනලොග් ඔරලෝසුව විවේක තිරයේ පෙන්වයි. ඉහළ තීරුවේ එම බරින්ම ඩිජිටල් ඔරලෝසුවක් පවතී.
+Standby clock	විවේක ඔරලෝසුව
+A big, calm clock when nobody touches the screen	කිසිවෙකු තිරය ස්පර්ශ නොකරන විට විශාල, සන්සුන් ඔරලෝසුවක්
+Start after	පසු ආරම්භ කරන්න
+1 min	මි. 1
+3 min	මි. 3
+5 min	මි. 5
+10 min	මි. 10
+Try it now	දැන් උත්සාහ කරන්න
+Tap anywhere on the standby clock to come back	ආපසු පැමිණීමට විවේක ඔරලෝසුවේ ඕනෑම තැනක තට්ටු කරන්න
+Show clock	ඔරලෝසුව පෙන්වන්න
+Tap anywhere to go back	ආපසු යාමට ඕනෑම තැනක තට්ටු කරන්න
+Location is not allowed	ස්ථානයට ඉඩ දී නැත
+Needed for speed, the speed alert, video lock and local weather	වේගය, වේග අනතුරු ඇඟවීම, වීඩියෝ අගුල සහ ප්‍රදේශීය කාලගුණය සඳහා අවශ්‍යයි
+Speedometer	වේගමානය
+Your GPS speed in the top bar	ඉහළ තීරුවේ ඔබේ GPS වේගය
+Speed alert	වේග අනතුරු ඇඟවීම
+A short beep when you go over the limit	සීමාව ඉක්මවූ විට කෙටි හඬක්
+Limit (km/h)	සීමාව (km/h)
+Weather	කාලගුණය
+Temperature and chance of rain in the top bar (uses the internet)	ඉහළ තීරුවේ උෂ්ණත්වය සහ වැසි සම්භාවිතාව (අන්තර්ජාලය භාවිතා කරයි)
+Video lock while driving	රිය පදවන විට වීඩියෝ අගුල
+Needs Location and “Display over other apps”: tap to allow	ස්ථානය සහ “අනෙක් යෙදුම් මත පෙන්වීම” අවශ්‍යයි: ඉඩ දීමට තට්ටු කරන්න
+YouTube and other video apps show only sound while the car moves	වාහනය ගමන් කරන විට YouTube සහ අනෙකුත් වීඩියෝ යෙදුම්වල ශබ්දය පමණක් ලැබේ
+Weather comes from Open-Meteo. Speed comes from GPS and is a guide only: always follow your car's speedometer and the road signs.	කාලගුණය Open-Meteo වෙතින්. වේගය GPS වෙතින් වන අතර එය මඟපෙන්වීමක් පමණි: සැමවිටම ඔබේ වාහනයේ වේගමානය සහ මාර්ග සලකුණු අනුගමනය කරන්න.
+Video hidden while driving	රිය පදවන විට වීඩියෝව සඟවා ඇත
+The sound keeps playing. The picture comes back when the car stops.	ශබ්දය දිගටම වාදනය වේ. වාහනය නැවැත්වූ විට පින්තූරය නැවත පෙන්වයි.
+I'm a passenger	මම මගියෙක්
+Video lock	වීඩියෝ අගුල
+Video lock is on	වීඩියෝ අගුල සක්‍රියයි
+Videos are hidden while the car is moving	වාහනය ගමන් කරන විට වීඩියෝ සඟවා ඇත
+Video lock needs Location and “Display over other apps”	වීඩියෝ අගුලට ස්ථානය සහ “අනෙක් යෙදුම් මත පෙන්වීම” අවශ්‍යයි
+Home & Work buttons	නිවස සහ රැකියා බොත්තම්
+One tap starts Google Maps navigation	එක් තට්ටුවකින් Google Maps මාර්ගෝපදේශනය අරඹයි
+HOME ADDRESS	නිවසේ ලිපිනය
+WORK ADDRESS	රැකියා ස්ථානයේ ලිපිනය
+Home address	නිවසේ ලිපිනය
+Work address	රැකියා ස්ථානයේ ලිපිනය
+Type a street address or a place name, for example “Galle Face, Colombo”. A button only shows when its address is filled in.	වීදි ලිපිනයක් හෝ ස්ථාන නාමයක් ටයිප් කරන්න, උදා: “Galle Face, Colombo”. ලිපිනය පුරවා ඇති විට පමණක් බොත්තම පෙන්වයි.
+Car reminders	වාහන සිහිකැඳවීම්
+Car reminder	වාහන සිහිකැඳවීම
+Shown on the home screen a week before, with a notification	සතියකට පෙර මුල් තිරයේ, දැනුම්දීමක් සමඟ පෙන්වයි
+Revenue licence	ආදායම් බලපත්‍රය
+Insurance	රක්ෂණය
+Oil change	තෙල් මාරුව
+Not set	සකසා නැත
+Set date	දිනය සකසන්න
+Change	වෙනස් කරන්න
+Clear	මකන්න
+Tip: after an oil change, set the next one about 5,000 km or 3 months ahead.	ඉඟිය: තෙල් මාරු කළ පසු, ඊළඟ එක කි.මී. 5,000ක් හෝ මාස 3කට පසු සකසන්න.
+due today	අද නියමිතයි
+due in	නියමිත කාලය
+overdue by	ප්‍රමාද වී ඇත
+overdue	ප්‍රමාදයි
+today	අද
+in	තවත්
+day	දිනයි
+days	දින
+Welcome to Car Home	Car Home වෙත සාදරයෙන් පිළිගනිමු
+Allow these so every feature works. You can change them later in Settings.	සියලු විශේෂාංග ක්‍රියා කිරීමට මේවාට ඉඩ දෙන්න. පසුව සැකසුම්වල වෙනස් කළ හැක.
+Not needed: storage, phone, contacts, camera	අවශ්‍ය නැත: ගබඩාව, දුරකථනය, සම්බන්ධතා, කැමරාව
+Internet is used only for the weather	අන්තර්ජාලය භාවිතා කරන්නේ කාලගුණය සඳහා පමණි
+Skip for now	දැනට මඟ හරින්න
+Start Car Home	Car Home අරඹන්න
+Done	අවසන්
+Allow	ඉඩ දෙන්න
+Allowed	ඉඩ දී ඇත
+Default home app	පෙරනිමි මුල් යෙදුම
+Location	ස්ථානය
+Nearby devices (Bluetooth)	අසල උපාංග (බ්ලූටූත්)
+Notifications	දැනුම්දීම්
+Notification access	දැනුම්දීම් ප්‍රවේශය
+Display over other apps	අනෙක් යෙදුම් මත පෙන්වීම
+Modify system settings	පද්ධති සැකසුම් වෙනස් කිරීම
+Opens Car Home when the car starts and when you press Home	වාහනය පණගන්වන විට සහ Home එබූ විට Car Home විවෘත කරයි
+Speedometer, speed alert, video lock and local weather	වේගමානය, වේග අනතුරු ඇඟවීම, වීඩියෝ අගුල සහ ප්‍රදේශීය කාලගුණය
+Shows your phone's Bluetooth connection in Quick controls	ඉක්මන් පාලනයේ ඔබේ දුරකථනයේ බ්ලූටූත් සම්බන්ධතාවය පෙන්වයි
+Licence, insurance and oil-change reminders	බලපත්‍ර, රක්ෂණ සහ තෙල් මාරු සිහිකැඳවීම්
+Shows the song and controls from every music app	සෑම සංගීත යෙදුමකින්ම ගීතය සහ පාලන පෙන්වයි
+Driving mode: media panel floating over the map	රිය පැදවීමේ ප්‍රකාරය: සිතියම මත පාවෙන මාධ්‍ය පැනලය
+Brightness slider in Quick controls	ඉක්මන් පාලනයේ දීප්තිය ස්ලයිඩරය
+What Car Home may use, and why. Storage, phone, contacts and camera are not needed.	Car Home භාවිතා කළ හැකි දේ සහ ඒ ඇයි. ගබඩාව, දුරකථනය, සම්බන්ධතා සහ කැමරාව අවශ්‍ය නැත.
+Car Home's own words. App names and song titles stay as they are.	Car Home හි වචන පමණි. යෙදුම් නම් සහ ගීත නම් එලෙසම පවතී.
+Close	වසන්න
+Brightness	දීප්තිය
+Volume	ශබ්දය
+Wi-Fi	Wi-Fi
+Bluetooth	බ්ලූටූත්
+Hotspot	හොට්ස්පොට්
+Night dim	රාත්‍රී අඳුර
+All settings	සියලු සැකසුම්
+Android settings	Android සැකසුම්
+Open settings	සැකසුම් විවෘත කරන්න
+Show now	දැන් පෙන්වන්න
+On	සක්‍රියයි
+Off	අක්‍රියයි
+Over	ඉක්මවූ විට
+Allow “Modify system settings” so brightness stays for every app	සෑම යෙදුමකටම දීප්තිය රැඳී සිටීමට “පද්ධති සැකසුම් වෙනස් කිරීම” සඳහා ඉඩ දෙන්න
+Always landscape	සැමවිටම තිරස්
+Never turns the screen sideways	තිරය කිසිවිටෙක හරවන්නේ නැත
+Make Car Home your home screen	Car Home ඔබේ මුල් තිරය කරන්න
+Then it opens by itself every time the car starts, and the Home button comes here	එවිට වාහනය පණගන්වන සෑම විටම එය ඉබේම විවෘත වන අතර Home බොත්තම මෙහි පැමිණේ
+Set as home	මුල් තිරය ලෙස සකසන්න
+A home screen for Android car head units.	Android වාහන ප්‍රධාන ඒකක සඳහා මුල් තිරයක්.
+Car Home reads the song name from the app that is playing, only to show it on screen. Nothing is stored or sent anywhere.	Car Home වාදනය වන යෙදුමෙන් ගීතයේ නම කියවන්නේ තිරයේ පෙන්වීමට පමණි. කිසිවක් ගබඩා කිරීම හෝ යැවීම සිදු නොවේ.
+Showing the song from every app needs Android 5.0 or newer. The play, pause and skip buttons still work with your player.	සෑම යෙදුමකින්ම ගීතය පෙන්වීමට Android 5.0 හෝ නවතම අවශ්‍යයි. වාදන, නැවතුම් සහ මඟහැරීම් බොත්තම් තවමත් ක්‍රියා කරයි.

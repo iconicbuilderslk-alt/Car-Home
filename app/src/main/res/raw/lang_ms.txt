@@ -1,0 +1,236 @@
+All apps	Semua apl
+All Apps	Semua Apl
+Edit apps	Edit apl
+Edit shortcuts	Edit pintasan
+Settings	Tetapan
+Quick controls	Kawalan pantas
+Add your app	Tambah apl anda
+Tap to choose	Ketik untuk memilih
+Every app	Setiap apl
+Navigation	Navigasi
+Videos & songs	Video & lagu
+Live radio	Radio langsung
+Music	Muzik
+Videos	Video
+Every corner app is yours to choose · hold one to change it	Setiap apl di penjuru boleh anda pilih · tekan lama untuk menukar
+Volume down	Kurangkan kelantangan
+Volume up	Kuatkan kelantangan
+Home	Rumah
+Work	Kerja
+Allow location	Benarkan lokasi
+Now playing	Sedang dimainkan
+NOW PLAYING	SEDANG DIMAINKAN
+Playing	Dimainkan
+Nothing playing	Tiada yang dimainkan
+No app playing	Tiada apl dimainkan
+Start music or a video in any app	Mulakan muzik atau video dalam mana-mana apl
+Play or pause	Main atau jeda
+Next	Seterusnya
+Previous	Sebelumnya
+Full screen	Skrin penuh
+Back to panel	Kembali ke panel
+Drag to make full screen	Seret untuk skrin penuh
+Drag to shrink	Seret untuk mengecilkan
+Move to the other side	Alih ke sebelah lain
+Pinch, or drag the corner, to go back to the panel	Cubit, atau seret penjuru, untuk kembali ke panel
+Media access is off	Akses media dimatikan
+Tap to show music from all apps	Ketik untuk menunjukkan muzik dari semua apl
+Hide	Sembunyi
+Home screen	Skrin utama
+Playing from	Dimainkan dari
+from	dari
+apps	apl
+Choose an app for slot	Pilih apl untuk slot
+Search apps	Cari apl
+ALL INSTALLED APPS	SEMUA APL DIPASANG
+Add to home screen	Tambah ke skrin utama
+App info	Maklumat apl
+Uninstall	Nyahpasang
+Remove	Buang
+Empty	Kosong
+Reset all	Set semula semua
+Tap to add	Ketik untuk tambah
+Tap a slot, then pick an app on the right	Ketik slot, kemudian pilih apl di sebelah kanan
+All shortcuts are full. Use Edit shortcuts to replace one.	Semua pintasan penuh. Guna Edit pintasan untuk menggantikan satu.
+Each shortcut opens its app directly. Holding a shortcut on the home screen also brings you here.	Setiap pintasan membuka aplnya terus. Tekan lama pintasan di skrin utama juga membawa anda ke sini.
+Popular car apps you install will show here.	Apl kereta popular yang anda pasang akan ditunjukkan di sini.
+All Apps (app list)	Semua Apl (senarai)
+Changes apply instantly	Perubahan berkuat kuasa serta-merta
+Back	Kembali
+Main theme	Tema utama
+Layout & media	Susun atur & media
+Wallpaper & colours	Kertas dinding & warna
+Home shortcuts	Pintasan utama
+Clock & standby	Jam & sedia
+Speed & weather	Kelajuan & cuaca
+Home & Work	Rumah & Kerja
+Reminders	Peringatan
+Permissions	Kebenaran
+Language	Bahasa
+Start-up	Permulaan
+About	Perihal
+The layout of your home screen. Colours come from your wallpaper. Driving mode opens by itself when a map starts.	Susun atur skrin utama anda. Warna diambil daripada kertas dinding. Mod memandu dibuka sendiri apabila peta dimulakan.
+Theme 1 · Tiles	Tema 1 · Jubin
+Theme 2 · Centre	Tema 2 · Tengah
+Big tiles, media panel on the driver side	Jubin besar, panel media di sebelah pemandu
+Music in the middle, your apps in the corners	Muzik di tengah, apl anda di penjuru
+Selected	Dipilih
+Driver side	Sebelah pemandu
+Left	Kiri
+Right	Kanan
+When music starts	Apabila muzik bermula
+Panel	Panel
+Text size	Saiz teks
+Normal	Biasa
+Large	Besar
+Extra	Lebih besar
+Driving mode when a map opens	Mod memandu apabila peta dibuka
+Map on the passenger side, media panel floats on the driver side	Peta di sebelah penumpang, panel media terapung di sebelah pemandu
+Tap to allow “Display over other apps”, needed for driving mode	Ketik untuk membenarkan “Papar di atas apl lain”, diperlukan untuk mod memandu
+Show music from every app	Tunjuk muzik dari setiap apl
+ZLink, G Connect and local players appear in the media panel	ZLink, G Connect dan pemain tempatan muncul dalam panel media
+Tap to allow “Notification access” so the panel can see every player	Ketik untuk membenarkan “Akses pemberitahuan” supaya panel dapat melihat setiap pemain
+Pick a wallpaper. Tiles, panels and text change colour to match it.	Pilih kertas dinding. Jubin, panel dan teks bertukar warna mengikutnya.
+PLAIN COLOURS	WARNA KOSONG
+Highlight colour	Warna sorotan
+Dim at night	Malapkan pada waktu malam
+Pictures and light colours get darker after sunset	Gambar dan warna cerah menjadi gelap selepas matahari terbenam
+Black	Hitam
+Charcoal	Arang
+Navy	Biru tua
+Grey	Kelabu
+White	Putih
+Maroon	Merah tua
+Blue	Biru
+Green	Hijau
+Orange	Oren
+Red	Merah
+Purple	Ungu
+Yellow	Kuning
+Tea hills	Bukit teh
+Coastline	Pesisir
+Sigiriya dawn	Subuh Sigiriya
+Monsoon rain	Hujan monsun
+Paddy fields	Sawah padi
+Lagoon dusk	Senja lagun
+Misty hills	Bukit berkabus
+Sunset	Matahari terbenam
+Ocean	Lautan
+Dunes	Bukit pasir
+City lights	Lampu bandar
+Light trails	Jejak cahaya
+Number of shortcut slots	Bilangan slot pintasan
+Choose apps for each shortcut	Pilih apl untuk setiap pintasan
+Each shortcut opens its own app directly: Radio opens the radio, Music opens your music app, G Connect opens Android Auto. You can also hold a shortcut on the home screen to change it.	Setiap pintasan membuka aplnya terus: Radio membuka radio, Muzik membuka apl muzik anda, G Connect membuka Android Auto. Anda juga boleh tekan lama pintasan di skrin utama untuk menukarnya.
+Clock style	Gaya jam
+Bold	Tebal
+Thin	Nipis
+Digital	Digital
+Analog	Analog
+Clock	Jam
+Analog shows on the standby clock. The top bar keeps a digital clock in the same weight.	Analog dipaparkan pada jam sedia. Bar atas kekal dengan jam digital yang sama tebal.
+Standby clock	Jam sedia
+A big, calm clock when nobody touches the screen	Jam besar yang tenang apabila skrin tidak disentuh
+Start after	Mula selepas
+1 min	1 min
+3 min	3 min
+5 min	5 min
+10 min	10 min
+Try it now	Cuba sekarang
+Tap anywhere on the standby clock to come back	Ketik di mana-mana pada jam sedia untuk kembali
+Show clock	Tunjuk jam
+Tap anywhere to go back	Ketik di mana-mana untuk kembali
+Location is not allowed	Lokasi tidak dibenarkan
+Needed for speed, the speed alert, video lock and local weather	Diperlukan untuk kelajuan, amaran kelajuan, kunci video dan cuaca tempatan
+Speedometer	Meter laju
+Your GPS speed in the top bar	Kelajuan GPS anda di bar atas
+Speed alert	Amaran kelajuan
+A short beep when you go over the limit	Bunyi bip pendek apabila melebihi had
+Limit (km/h)	Had (km/j)
+Weather	Cuaca
+Temperature and chance of rain in the top bar (uses the internet)	Suhu dan peluang hujan di bar atas (menggunakan internet)
+Video lock while driving	Kunci video semasa memandu
+Needs Location and “Display over other apps”: tap to allow	Perlukan Lokasi dan “Papar di atas apl lain”: ketik untuk benarkan
+YouTube and other video apps show only sound while the car moves	YouTube dan apl video lain hanya mengeluarkan bunyi semasa kereta bergerak
+Weather comes from Open-Meteo. Speed comes from GPS and is a guide only: always follow your car's speedometer and the road signs.	Cuaca daripada Open-Meteo. Kelajuan daripada GPS dan hanya panduan: sentiasa ikut meter laju kereta dan papan tanda jalan.
+Video hidden while driving	Video disembunyikan semasa memandu
+The sound keeps playing. The picture comes back when the car stops.	Bunyi terus dimainkan. Gambar kembali apabila kereta berhenti.
+I'm a passenger	Saya penumpang
+Video lock	Kunci video
+Video lock is on	Kunci video dihidupkan
+Videos are hidden while the car is moving	Video disembunyikan semasa kereta bergerak
+Video lock needs Location and “Display over other apps”	Kunci video perlukan Lokasi dan “Papar di atas apl lain”
+Home & Work buttons	Butang Rumah & Kerja
+One tap starts Google Maps navigation	Satu ketikan memulakan navigasi Google Maps
+HOME ADDRESS	ALAMAT RUMAH
+WORK ADDRESS	ALAMAT KERJA
+Home address	Alamat rumah
+Work address	Alamat kerja
+Type a street address or a place name, for example “Galle Face, Colombo”. A button only shows when its address is filled in.	Taip alamat jalan atau nama tempat, contohnya “Galle Face, Colombo”. Butang hanya dipaparkan apabila alamatnya diisi.
+Car reminders	Peringatan kereta
+Car reminder	Peringatan kereta
+Shown on the home screen a week before, with a notification	Dipaparkan di skrin utama seminggu sebelumnya, dengan pemberitahuan
+Revenue licence	Cukai jalan
+Insurance	Insurans
+Oil change	Tukar minyak
+Not set	Belum ditetapkan
+Set date	Tetapkan tarikh
+Change	Tukar
+Clear	Kosongkan
+Tip: after an oil change, set the next one about 5,000 km or 3 months ahead.	Petua: selepas tukar minyak, tetapkan yang seterusnya kira-kira 5,000 km atau 3 bulan lagi.
+due today	perlu hari ini
+due in	perlu dalam
+overdue by	lewat
+overdue	lewat
+today	hari ini
+in	dalam
+day	hari
+days	hari
+Welcome to Car Home	Selamat datang ke Car Home
+Allow these so every feature works. You can change them later in Settings.	Benarkan ini supaya setiap ciri berfungsi. Anda boleh menukarnya kemudian dalam Tetapan.
+Not needed: storage, phone, contacts, camera	Tidak diperlukan: storan, telefon, kenalan, kamera
+Internet is used only for the weather	Internet hanya digunakan untuk cuaca
+Skip for now	Langkau dahulu
+Start Car Home	Mula Car Home
+Done	Selesai
+Allow	Benarkan
+Allowed	Dibenarkan
+Default home app	Apl utama lalai
+Location	Lokasi
+Nearby devices (Bluetooth)	Peranti berdekatan (Bluetooth)
+Notifications	Pemberitahuan
+Notification access	Akses pemberitahuan
+Display over other apps	Papar di atas apl lain
+Modify system settings	Ubah suai tetapan sistem
+Opens Car Home when the car starts and when you press Home	Membuka Car Home apabila kereta dihidupkan dan apabila anda menekan Home
+Speedometer, speed alert, video lock and local weather	Meter laju, amaran kelajuan, kunci video dan cuaca tempatan
+Shows your phone's Bluetooth connection in Quick controls	Menunjukkan sambungan Bluetooth telefon anda dalam Kawalan pantas
+Licence, insurance and oil-change reminders	Peringatan cukai jalan, insurans dan tukar minyak
+Shows the song and controls from every music app	Menunjukkan lagu dan kawalan dari setiap apl muzik
+Driving mode: media panel floating over the map	Mod memandu: panel media terapung di atas peta
+Brightness slider in Quick controls	Peluncur kecerahan dalam Kawalan pantas
+What Car Home may use, and why. Storage, phone, contacts and camera are not needed.	Apa yang boleh digunakan oleh Car Home, dan sebabnya. Storan, telefon, kenalan dan kamera tidak diperlukan.
+Car Home's own words. App names and song titles stay as they are.	Perkataan Car Home sahaja. Nama apl dan tajuk lagu kekal seperti asal.
+Close	Tutup
+Brightness	Kecerahan
+Volume	Kelantangan
+Wi-Fi	Wi-Fi
+Bluetooth	Bluetooth
+Hotspot	Tempat liputan
+Night dim	Malap malam
+All settings	Semua tetapan
+Android settings	Tetapan Android
+Open settings	Buka tetapan
+Show now	Tunjuk sekarang
+On	Hidup
+Off	Mati
+Over	Melebihi
+Allow “Modify system settings” so brightness stays for every app	Benarkan “Ubah suai tetapan sistem” supaya kecerahan kekal untuk setiap apl
+Always landscape	Sentiasa landskap
+Never turns the screen sideways	Skrin tidak pernah berpusing
+Make Car Home your home screen	Jadikan Car Home skrin utama anda
+Then it opens by itself every time the car starts, and the Home button comes here	Kemudian ia dibuka sendiri setiap kali kereta dihidupkan, dan butang Home membawa ke sini
+Set as home	Tetapkan sebagai utama
+A home screen for Android car head units.	Skrin utama untuk unit kepala kereta Android.
+Car Home reads the song name from the app that is playing, only to show it on screen. Nothing is stored or sent anywhere.	Car Home membaca nama lagu daripada apl yang dimainkan hanya untuk dipaparkan. Tiada apa-apa disimpan atau dihantar.
+Showing the song from every app needs Android 5.0 or newer. The play, pause and skip buttons still work with your player.	Menunjukkan lagu dari setiap apl memerlukan Android 5.0 atau lebih baharu. Butang main, jeda dan langkau masih berfungsi.

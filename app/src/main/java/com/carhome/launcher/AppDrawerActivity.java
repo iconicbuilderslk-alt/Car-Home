@@ -133,7 +133,7 @@ public class AppDrawerActivity extends Activity {
     }
 
     private void updateCount() {
-        count.setText(adapter.getCount() + " apps");
+        count.setText(adapter.getCount() + " " + L.t("apps"));
     }
 
     private void options(final AppInfo a) {

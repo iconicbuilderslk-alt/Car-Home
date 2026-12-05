@@ -38,6 +38,7 @@ public final class Wallpapers {
         return b;
     }
 
+    /** Decodes a 4K picture straight down to about the size needed, without holding the full 4K copy. */
     private static Bitmap decode(Context c, int res, int targetLongSide) {
         BitmapFactory.Options o = new BitmapFactory.Options();
         o.inJustDecodeBounds = true;
@@ -49,10 +50,18 @@ public final class Wallpapers {
         }
         BitmapFactory.Options d = new BitmapFactory.Options();
         d.inSampleSize = sample;
+        int sampled = longSide / sample;
+        if (sampled > targetLongSide * 1.15f) {
+            // scale the rest of the way while decoding
+            d.inScaled = true;
+            d.inDensity = sampled;
+            d.inTargetDensity = targetLongSide;
+        }
         try {
             return BitmapFactory.decodeResource(c.getResources(), res, d);
         } catch (OutOfMemoryError e) {
             d.inSampleSize = sample * 2;
+            d.inScaled = false;
             return BitmapFactory.decodeResource(c.getResources(), res, d);
         }
     }

@@ -1,4 +1,4 @@
-# Car Home 2.4 – home screen for Android car head units
+# Car Home 2.5 – home screen for Android car head units
 
 - Installs on **Android 11 (API 30)** head units and newer
 - Targets **Android 16 (API 36)**, as Google Play requires for new apps and updates
@@ -15,14 +15,32 @@
 | **Media panel** | Shows what any app is playing (ZLink, G Connect, local players), with play/pause/next/previous |
 | **Full screen** | ⤢ button, pinch out, or drag the corner. Pinch in, drag the corner, or press Back to return |
 | **Driving mode** | When a map starts navigating, a media panel floats on the driver side over the map |
-| **Wallpaper & colours** | 12 full-HD picture wallpapers (Aurora, Sunset, Neon, City lights, Galaxy, Light trails, Ocean, Glacier, Misty hills, Dunes, Graphite, Carbon) with see-through glass panels tinted to match each one, plus 7 plain colours (black to white). 6 highlight colours. Darker at night (optional) |
-| **Settings** | Main theme, Layout & media, Wallpaper & colours, Home shortcuts, Start-up, About |
+| **Wallpaper & colours** | 18 4K picture wallpapers (Aurora, Sunset, Neon, City lights, Galaxy, Light trails, Ocean, Glacier, Misty hills, Dunes, Graphite, Carbon, Tea hills, Coastline, Sigiriya dawn, Monsoon rain, Paddy fields, Lagoon dusk) with see-through glass panels tinted to match each one, plus 7 plain colours (black to white). 6 highlight colours. Darker at night (optional). Pictures are decoded at the screen's size, so 4K files don't use extra memory |
+| **Speedometer & speed alert** | GPS speed in the top bar; a short beep above your limit (50–120 km/h) |
+| **Weather** | Temperature and today's chance of rain in the top bar, from Open-Meteo (refreshed every 30 minutes) |
+| **Home & Work** | Optional buttons that start Google Maps navigation to saved addresses |
+| **Reminders** | Optional: revenue licence, insurance and oil change; shown on the home screen a week before, with a notification |
+| **Standby clock** | Big clock (Bold, Thin, Digital or Analog) with weather and the song playing, after 1–10 minutes without a touch |
+| **Quick controls** | Swipe down from the top, or the ⚡ button: brightness and volume sliders; Wi-Fi, Bluetooth, Hotspot, Standby clock, Night dim, Video lock, Speed alert, All settings |
+| **Video lock** | Optional: covers YouTube and other video apps while the car moves (sound keeps playing). "I'm a passenger" lifts it for 30 minutes |
+| **Languages** | English, Sinhala, Hindi, Malay, Indonesian (Settings → Language; Automatic follows the phone) |
+| **First start** | One screen listing every permission, why it's needed, and an Allow button for each |
+| **Settings** | Main theme, Layout & media, Wallpaper & colours, Home shortcuts, Clock & standby, Speed & weather, Home & Work, Reminders, Permissions, Language, Start-up, About |
 | **All apps** | Every installed app, with search. Hold an app for *Add to home screen*, *App info* or *Uninstall* |
 
-## Permissions the user is asked for (once)
+## Permissions (first-start screen, and Settings → Permissions)
 
-1. **Notification access**: lets the media panel see what every app is playing, and notice when a map starts navigating. Settings → Layout & media → "Show music from every app".
-2. **Display over other apps**: needed for driving mode. Settings → Layout & media → "Driving mode when a map opens".
+| Permission | Used for |
+|---|---|
+| Default home app | Opens Car Home when the car starts and when Home is pressed |
+| Location | Speedometer, speed alert, video lock, local weather |
+| Nearby devices (Bluetooth) | Bluetooth state in Quick controls |
+| Notifications | Car reminders (Android 13+) |
+| Notification access | Song and controls from every music app; noticing map navigation |
+| Display over other apps | Driving mode and video lock |
+| Modify system settings | Brightness slider |
+
+Not needed: storage, phone, contacts, camera. Internet is granted automatically and is used only for the weather.
 
 Car Home shows the song name on screen only. Nothing is stored or sent anywhere.
 
@@ -53,7 +71,9 @@ The release APK is signed with the debug key so it installs directly from a USB 
 3. Play Console forms to fill in:
    - **QUERY_ALL_PACKAGES**: choose "Launcher" as the reason.
    - **Privacy policy**: a link to a short page saying the app reads the playing song's name only to show it, and stores and shares nothing.
-   - **Data safety**: no data collected or shared.
+   - **Data safety**: location is used on the device for speed and sent (rounded to about 100 m) to Open-Meteo only to get the local weather; nothing is stored or shared.
+   - **Foreground service (location)**: needed only for the optional video lock. Play asks for a short video showing the feature.
+   - **Open-Meteo** is free for non-commercial use; Car Home is free, so this fits. Credit: "Weather data by Open-Meteo.com".
 
 ## Limits
 - Android does not let a home-screen app show Google Maps *inside* its own screen. Driving mode instead floats the media panel over the map app.
@@ -78,6 +98,14 @@ app/src/main/java/com/carhome/launcher/
   AppRepository.java         installed apps list
   AppListAdapter.java        app grid / list with search
   CarHomeApp.java            refreshes the app list when apps are installed or removed
+  Speed.java                 GPS speed and the speed alert
+  Weather.java               Open-Meteo weather
+  Reminders.java             licence / insurance / oil-change dates and notifications
+  StandbyActivity.java       standby clock;  AnalogClockView.java  the analog face
+  QuickPanel.java            Quick controls sheet
+  VideoLock.java, DriveService.java   video lock while driving
+  SetupActivity.java, Perms.java      first-start permissions screen
+  L.java                     languages (res/raw/lang_xx.txt, made by tools/translations.py)
   Wallpapers.java            loads picture wallpapers at the right size for the screen
 app/src/main/res/drawable-nodpi/wall_*.jpg   the 12 wallpapers (1920x1080, original artwork)
 tools/make_wallpapers.py   the script that paints them (python3 tools/make_wallpapers.py OUTDIR)

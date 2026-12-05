@@ -28,17 +28,22 @@ public final class Palette {
     // ---- picture wallpapers (res/drawable-nodpi/wall_*.jpg), each with the tint its panels take
     public static final String IMAGE_PREFIX = "img:";
     public static final String[] IMAGE_IDS = {"aurora", "sunset", "neon", "city", "galaxy", "trails",
-            "ocean", "glacier", "hills", "dunes", "graphite", "carbon"};
+            "ocean", "glacier", "hills", "dunes", "graphite", "carbon",
+            "teahills", "coast", "sigiriya", "monsoon", "paddy", "lagoon"};
     public static final String[] IMAGE_NAMES = {"Aurora", "Sunset", "Neon", "City lights", "Galaxy", "Light trails",
-            "Ocean", "Glacier", "Misty hills", "Dunes", "Graphite", "Carbon"};
+            "Ocean", "Glacier", "Misty hills", "Dunes", "Graphite", "Carbon",
+            "Tea hills", "Coastline", "Sigiriya dawn", "Monsoon rain", "Paddy fields", "Lagoon dusk"};
     public static final int[] IMAGE_RES = {R.drawable.wall_aurora, R.drawable.wall_sunset, R.drawable.wall_neon,
             R.drawable.wall_city, R.drawable.wall_galaxy, R.drawable.wall_trails, R.drawable.wall_ocean,
             R.drawable.wall_glacier, R.drawable.wall_hills, R.drawable.wall_dunes, R.drawable.wall_graphite,
-            R.drawable.wall_carbon};
+            R.drawable.wall_carbon, R.drawable.wall_teahills, R.drawable.wall_coast, R.drawable.wall_sigiriya,
+            R.drawable.wall_monsoon, R.drawable.wall_paddy, R.drawable.wall_lagoon};
     // how much each picture is darkened so white text stays readable (bright pictures need more)
-    private static final int[] IMAGE_SCRIM = {0x33, 0x40, 0x33, 0x33, 0x2A, 0x2A, 0x38, 0x40, 0x8C, 0x80, 0x26, 0x26};
+    private static final int[] IMAGE_SCRIM = {0x33, 0x40, 0x33, 0x33, 0x2A, 0x2A, 0x38, 0x40, 0x8C, 0x80, 0x26, 0x26,
+            0x80, 0x38, 0x40, 0x26, 0x80, 0x40};
     private static final int[] IMAGE_TINT = {0xFF06142A, 0xFF2A0F3D, 0xFF1A0630, 0xFF0A0F1E, 0xFF0D0B1E, 0xFF0B1530,
-            0xFF062A45, 0xFF0B2540, 0xFF1C3427, 0xFF4A260F, 0xFF101216, 0xFF121316};
+            0xFF062A45, 0xFF0B2540, 0xFF1C3427, 0xFF4A260F, 0xFF101216, 0xFF121316,
+            0xFF12301F, 0xFF1A1433, 0xFF2A1A10, 0xFF0D1621, 0xFF183A1C, 0xFF24142F};
 
     public static final String[] ACCENT_IDS = {"blue", "orange", "green", "yellow", "red", "purple"};
     public static final String[] ACCENT_NAMES = {"Blue", "Orange", "Green", "Yellow", "Red", "Purple"};

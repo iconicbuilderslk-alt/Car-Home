@@ -411,14 +411,14 @@ public final class MediaPanel implements MediaState.Listener {
     public void onMediaChanged() {
         boolean has = MediaState.active && (MediaState.title != null || MediaState.playing);
         boolean canSee = MediaControl.hasAccess(c);
-        title.setText(has ? (MediaState.title != null ? MediaState.title : "Playing") : "Nothing playing");
+        title.setText(has ? (MediaState.title != null ? MediaState.title : L.t("Playing")) : L.t("Nothing playing"));
         artist.setText(has ? (MediaState.artist != null ? MediaState.artist : "")
                 : (canSee || Build.VERSION.SDK_INT < 21 ? "Start music or a video in any app" : "Media access is off"));
         String from = has && MediaState.source != null ? MediaState.source : null;
         if (style == CENTRE || style == FULL) {
-            source.setText(from != null ? "Playing from " + from : "No app playing");
+            source.setText(from != null ? L.t("Playing from") + " " + from : L.t("No app playing"));
         } else {
-            source.setText(from != null ? "from " + from : "No app playing");
+            source.setText(from != null ? L.t("from") + " " + from : L.t("No app playing"));
         }
         access.setVisibility(!canSee && Build.VERSION.SDK_INT >= 21 ? View.VISIBLE : View.GONE);
 

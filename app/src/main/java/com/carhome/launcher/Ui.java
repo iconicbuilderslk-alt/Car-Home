@@ -111,12 +111,26 @@ public final class Ui {
 
     public static TextView text(Context c, CharSequence s, float sp, int color, boolean bold) {
         TextView t = new TextView(c);
-        t.setText(s);
+        // Fixed English wording is shown in the chosen language; names and song titles stay as they are
+        t.setText(s instanceof String ? L.t((String) s) : s);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp * textScale);
         t.setTextColor(color);
         t.setIncludeFontPadding(false);
         if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
         return t;
+    }
+
+    /** Marks a name (app, song, place) so it is never run through the translations. */
+    public static CharSequence keep(String s) {
+        return s == null ? "" : new android.text.SpannableString(s);
+    }
+
+    /** Typeface for the clock styles: bold, thin, digital (analog uses its own face on the standby clock). */
+    public static Typeface clockFace(String style) {
+        if ("thin".equals(style)) return Typeface.create("sans-serif-thin", Typeface.NORMAL);
+        if ("digital".equals(style)) return Typeface.create(Typeface.MONOSPACE, Typeface.BOLD);
+        if ("analog".equals(style)) return Typeface.create("sans-serif-light", Typeface.NORMAL);
+        return Typeface.create("sans-serif-black", Typeface.NORMAL);
     }
 
     public static TextView oneLine(TextView t) {

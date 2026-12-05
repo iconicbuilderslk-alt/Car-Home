@@ -1,0 +1,236 @@
+All apps	सभी ऐप्स
+All Apps	सभी ऐप्स
+Edit apps	ऐप्स बदलें
+Edit shortcuts	शॉर्टकट बदलें
+Settings	सेटिंग्स
+Quick controls	त्वरित नियंत्रण
+Add your app	अपना ऐप जोड़ें
+Tap to choose	चुनने के लिए टैप करें
+Every app	हर ऐप
+Navigation	नेविगेशन
+Videos & songs	वीडियो और गाने
+Live radio	लाइव रेडियो
+Music	संगीत
+Videos	वीडियो
+Every corner app is yours to choose · hold one to change it	हर कोने का ऐप आप चुनें · बदलने के लिए दबाकर रखें
+Volume down	आवाज़ कम
+Volume up	आवाज़ बढ़ाएँ
+Home	घर
+Work	दफ़्तर
+Allow location	लोकेशन की अनुमति दें
+Now playing	अभी चल रहा है
+NOW PLAYING	अभी चल रहा है
+Playing	चल रहा है
+Nothing playing	कुछ नहीं चल रहा
+No app playing	कोई ऐप नहीं चल रहा
+Start music or a video in any app	किसी भी ऐप में संगीत या वीडियो चलाएँ
+Play or pause	चलाएँ या रोकें
+Next	अगला
+Previous	पिछला
+Full screen	पूरी स्क्रीन
+Back to panel	पैनल पर वापस
+Drag to make full screen	पूरी स्क्रीन के लिए खींचें
+Drag to shrink	छोटा करने के लिए खींचें
+Move to the other side	दूसरी तरफ़ ले जाएँ
+Pinch, or drag the corner, to go back to the panel	पैनल पर लौटने के लिए पिंच करें या कोना खींचें
+Media access is off	मीडिया एक्सेस बंद है
+Tap to show music from all apps	सभी ऐप्स का संगीत दिखाने के लिए टैप करें
+Hide	छिपाएँ
+Home screen	होम स्क्रीन
+Playing from	चल रहा है:
+from	से
+apps	ऐप्स
+Choose an app for slot	स्लॉट के लिए ऐप चुनें
+Search apps	ऐप्स खोजें
+ALL INSTALLED APPS	सभी इंस्टॉल ऐप्स
+Add to home screen	होम स्क्रीन पर जोड़ें
+App info	ऐप की जानकारी
+Uninstall	अनइंस्टॉल करें
+Remove	हटाएँ
+Empty	खाली
+Reset all	सब रीसेट करें
+Tap to add	जोड़ने के लिए टैप करें
+Tap a slot, then pick an app on the right	एक स्लॉट टैप करें, फिर दाईं ओर से ऐप चुनें
+All shortcuts are full. Use Edit shortcuts to replace one.	सभी शॉर्टकट भरे हैं। किसी को बदलने के लिए शॉर्टकट बदलें का उपयोग करें।
+Each shortcut opens its app directly. Holding a shortcut on the home screen also brings you here.	हर शॉर्टकट अपना ऐप सीधे खोलता है। होम स्क्रीन पर शॉर्टकट दबाकर रखने से भी आप यहाँ आते हैं।
+Popular car apps you install will show here.	आपके इंस्टॉल किए लोकप्रिय कार ऐप्स यहाँ दिखेंगे।
+All Apps (app list)	सभी ऐप्स (सूची)
+Changes apply instantly	बदलाव तुरंत लागू होते हैं
+Back	वापस
+Main theme	मुख्य थीम
+Layout & media	लेआउट और मीडिया
+Wallpaper & colours	वॉलपेपर और रंग
+Home shortcuts	होम शॉर्टकट
+Clock & standby	घड़ी और स्टैंडबाय
+Speed & weather	गति और मौसम
+Home & Work	घर और दफ़्तर
+Reminders	रिमाइंडर
+Permissions	अनुमतियाँ
+Language	भाषा
+Start-up	स्टार्ट-अप
+About	जानकारी
+The layout of your home screen. Colours come from your wallpaper. Driving mode opens by itself when a map starts.	आपकी होम स्क्रीन का लेआउट। रंग आपके वॉलपेपर से आते हैं। मैप शुरू होते ही ड्राइविंग मोड अपने आप खुलता है।
+Theme 1 · Tiles	थीम 1 · टाइल्स
+Theme 2 · Centre	थीम 2 · केंद्र
+Big tiles, media panel on the driver side	बड़ी टाइल्स, ड्राइवर की तरफ़ मीडिया पैनल
+Music in the middle, your apps in the corners	बीच में संगीत, कोनों में आपके ऐप्स
+Selected	चुना गया
+Driver side	ड्राइवर की तरफ़
+Left	बायाँ
+Right	दायाँ
+When music starts	संगीत शुरू होने पर
+Panel	पैनल
+Text size	अक्षर का आकार
+Normal	सामान्य
+Large	बड़ा
+Extra	बहुत बड़ा
+Driving mode when a map opens	मैप खुलने पर ड्राइविंग मोड
+Map on the passenger side, media panel floats on the driver side	यात्री की तरफ़ मैप, ड्राइवर की तरफ़ मीडिया पैनल
+Tap to allow “Display over other apps”, needed for driving mode	ड्राइविंग मोड के लिए “दूसरे ऐप्स के ऊपर दिखाएँ” की अनुमति देने को टैप करें
+Show music from every app	हर ऐप का संगीत दिखाएँ
+ZLink, G Connect and local players appear in the media panel	ZLink, G Connect और लोकल प्लेयर मीडिया पैनल में दिखते हैं
+Tap to allow “Notification access” so the panel can see every player	पैनल हर प्लेयर देख सके, इसके लिए “सूचना एक्सेस” की अनुमति देने को टैप करें
+Pick a wallpaper. Tiles, panels and text change colour to match it.	एक वॉलपेपर चुनें। टाइल्स, पैनल और अक्षर उसी से मेल खाते रंग ले लेते हैं।
+PLAIN COLOURS	सादे रंग
+Highlight colour	हाइलाइट रंग
+Dim at night	रात में धीमा
+Pictures and light colours get darker after sunset	सूर्यास्त के बाद तस्वीरें और हल्के रंग गहरे हो जाते हैं
+Black	काला
+Charcoal	चारकोल
+Navy	गहरा नीला
+Grey	धूसर
+White	सफ़ेद
+Maroon	मैरून
+Blue	नीला
+Green	हरा
+Orange	नारंगी
+Red	लाल
+Purple	बैंगनी
+Yellow	पीला
+Tea hills	चाय की पहाड़ियाँ
+Coastline	समुद्र तट
+Sigiriya dawn	सिगिरिया की सुबह
+Monsoon rain	मानसून की बारिश
+Paddy fields	धान के खेत
+Lagoon dusk	लैगून की शाम
+Misty hills	धुंधली पहाड़ियाँ
+Sunset	सूर्यास्त
+Ocean	समुद्र
+Dunes	रेत के टीले
+City lights	शहर की रोशनी
+Light trails	रोशनी की लकीरें
+Number of shortcut slots	शॉर्टकट स्लॉट की संख्या
+Choose apps for each shortcut	हर शॉर्टकट के लिए ऐप चुनें
+Each shortcut opens its own app directly: Radio opens the radio, Music opens your music app, G Connect opens Android Auto. You can also hold a shortcut on the home screen to change it.	हर शॉर्टकट अपना ऐप सीधे खोलता है: रेडियो से रेडियो, संगीत से आपका संगीत ऐप, G Connect से Android Auto। होम स्क्रीन पर शॉर्टकट दबाकर रखकर भी उसे बदल सकते हैं।
+Clock style	घड़ी की शैली
+Bold	मोटा
+Thin	पतला
+Digital	डिजिटल
+Analog	एनालॉग
+Clock	घड़ी
+Analog shows on the standby clock. The top bar keeps a digital clock in the same weight.	एनालॉग घड़ी स्टैंडबाय पर दिखती है। ऊपर की पट्टी में उसी मोटाई की डिजिटल घड़ी रहती है।
+Standby clock	स्टैंडबाय घड़ी
+A big, calm clock when nobody touches the screen	जब कोई स्क्रीन न छुए तो एक बड़ी, शांत घड़ी
+Start after	इसके बाद शुरू
+1 min	1 मिनट
+3 min	3 मिनट
+5 min	5 मिनट
+10 min	10 मिनट
+Try it now	अभी आज़माएँ
+Tap anywhere on the standby clock to come back	वापस आने के लिए स्टैंडबाय घड़ी पर कहीं भी टैप करें
+Show clock	घड़ी दिखाएँ
+Tap anywhere to go back	वापस जाने के लिए कहीं भी टैप करें
+Location is not allowed	लोकेशन की अनुमति नहीं है
+Needed for speed, the speed alert, video lock and local weather	गति, गति चेतावनी, वीडियो लॉक और स्थानीय मौसम के लिए ज़रूरी
+Speedometer	स्पीडोमीटर
+Your GPS speed in the top bar	ऊपर की पट्टी में आपकी GPS गति
+Speed alert	गति चेतावनी
+A short beep when you go over the limit	सीमा पार करने पर छोटी बीप
+Limit (km/h)	सीमा (km/h)
+Weather	मौसम
+Temperature and chance of rain in the top bar (uses the internet)	ऊपर की पट्टी में तापमान और बारिश की संभावना (इंटरनेट का उपयोग करता है)
+Video lock while driving	ड्राइविंग के समय वीडियो लॉक
+Needs Location and “Display over other apps”: tap to allow	लोकेशन और “दूसरे ऐप्स के ऊपर दिखाएँ” ज़रूरी: अनुमति देने को टैप करें
+YouTube and other video apps show only sound while the car moves	कार चलते समय YouTube और दूसरे वीडियो ऐप्स में सिर्फ़ आवाज़ आती है
+Weather comes from Open-Meteo. Speed comes from GPS and is a guide only: always follow your car's speedometer and the road signs.	मौसम Open-Meteo से आता है। गति GPS से आती है और केवल अनुमान है: हमेशा अपनी कार के स्पीडोमीटर और सड़क संकेतों का पालन करें।
+Video hidden while driving	ड्राइविंग के समय वीडियो छिपा है
+The sound keeps playing. The picture comes back when the car stops.	आवाज़ चलती रहती है। कार रुकने पर तस्वीर वापस आ जाती है।
+I'm a passenger	मैं यात्री हूँ
+Video lock	वीडियो लॉक
+Video lock is on	वीडियो लॉक चालू है
+Videos are hidden while the car is moving	कार चलते समय वीडियो छिपे रहते हैं
+Video lock needs Location and “Display over other apps”	वीडियो लॉक को लोकेशन और “दूसरे ऐप्स के ऊपर दिखाएँ” चाहिए
+Home & Work buttons	घर और दफ़्तर बटन
+One tap starts Google Maps navigation	एक टैप से Google Maps नेविगेशन शुरू
+HOME ADDRESS	घर का पता
+WORK ADDRESS	दफ़्तर का पता
+Home address	घर का पता
+Work address	दफ़्तर का पता
+Type a street address or a place name, for example “Galle Face, Colombo”. A button only shows when its address is filled in.	सड़क का पता या जगह का नाम लिखें, जैसे “Galle Face, Colombo”। पता भरने पर ही बटन दिखता है।
+Car reminders	कार रिमाइंडर
+Car reminder	कार रिमाइंडर
+Shown on the home screen a week before, with a notification	एक हफ़्ता पहले होम स्क्रीन पर, सूचना के साथ दिखता है
+Revenue licence	रोड टैक्स लाइसेंस
+Insurance	बीमा
+Oil change	तेल बदलना
+Not set	सेट नहीं
+Set date	तारीख़ चुनें
+Change	बदलें
+Clear	हटाएँ
+Tip: after an oil change, set the next one about 5,000 km or 3 months ahead.	सुझाव: तेल बदलने के बाद अगला लगभग 5,000 km या 3 महीने बाद सेट करें।
+due today	आज देय
+due in	देय में
+overdue by	देरी
+overdue	देरी हो गई
+today	आज
+in	में
+day	दिन
+days	दिन
+Welcome to Car Home	Car Home में आपका स्वागत है
+Allow these so every feature works. You can change them later in Settings.	हर सुविधा चले, इसके लिए इनकी अनुमति दें। बाद में सेटिंग्स में बदल सकते हैं।
+Not needed: storage, phone, contacts, camera	ज़रूरी नहीं: स्टोरेज, फ़ोन, संपर्क, कैमरा
+Internet is used only for the weather	इंटरनेट सिर्फ़ मौसम के लिए उपयोग होता है
+Skip for now	अभी छोड़ें
+Start Car Home	Car Home शुरू करें
+Done	हो गया
+Allow	अनुमति दें
+Allowed	अनुमति है
+Default home app	डिफ़ॉल्ट होम ऐप
+Location	लोकेशन
+Nearby devices (Bluetooth)	आस-पास के डिवाइस (ब्लूटूथ)
+Notifications	सूचनाएँ
+Notification access	सूचना एक्सेस
+Display over other apps	दूसरे ऐप्स के ऊपर दिखाएँ
+Modify system settings	सिस्टम सेटिंग्स बदलें
+Opens Car Home when the car starts and when you press Home	कार शुरू होने पर और Home दबाने पर Car Home खोलता है
+Speedometer, speed alert, video lock and local weather	स्पीडोमीटर, गति चेतावनी, वीडियो लॉक और स्थानीय मौसम
+Shows your phone's Bluetooth connection in Quick controls	त्वरित नियंत्रण में आपके फ़ोन का ब्लूटूथ कनेक्शन दिखाता है
+Licence, insurance and oil-change reminders	लाइसेंस, बीमा और तेल बदलने के रिमाइंडर
+Shows the song and controls from every music app	हर संगीत ऐप का गाना और नियंत्रण दिखाता है
+Driving mode: media panel floating over the map	ड्राइविंग मोड: मैप के ऊपर तैरता मीडिया पैनल
+Brightness slider in Quick controls	त्वरित नियंत्रण में चमक स्लाइडर
+What Car Home may use, and why. Storage, phone, contacts and camera are not needed.	Car Home क्या उपयोग कर सकता है और क्यों। स्टोरेज, फ़ोन, संपर्क और कैमरा की ज़रूरत नहीं।
+Car Home's own words. App names and song titles stay as they are.	केवल Car Home के अपने शब्द। ऐप के नाम और गानों के नाम वैसे ही रहते हैं।
+Close	बंद करें
+Brightness	चमक
+Volume	आवाज़
+Wi-Fi	वाई-फ़ाई
+Bluetooth	ब्लूटूथ
+Hotspot	हॉटस्पॉट
+Night dim	रात में धीमा
+All settings	सभी सेटिंग्स
+Android settings	Android सेटिंग्स
+Open settings	सेटिंग्स खोलें
+Show now	अभी दिखाएँ
+On	चालू
+Off	बंद
+Over	ऊपर
+Allow “Modify system settings” so brightness stays for every app	हर ऐप में चमक बनी रहे, इसके लिए “सिस्टम सेटिंग्स बदलें” की अनुमति दें
+Always landscape	हमेशा लैंडस्केप
+Never turns the screen sideways	स्क्रीन कभी नहीं घूमती
+Make Car Home your home screen	Car Home को अपनी होम स्क्रीन बनाएँ
+Then it opens by itself every time the car starts, and the Home button comes here	फिर यह हर बार कार शुरू होने पर अपने आप खुलेगा, और Home बटन यहीं लाएगा
+Set as home	होम के रूप में सेट करें
+A home screen for Android car head units.	Android कार हेड यूनिट के लिए एक होम स्क्रीन।
+Car Home reads the song name from the app that is playing, only to show it on screen. Nothing is stored or sent anywhere.	Car Home गाने का नाम सिर्फ़ स्क्रीन पर दिखाने के लिए पढ़ता है। कुछ भी सहेजा या भेजा नहीं जाता।
+Showing the song from every app needs Android 5.0 or newer. The play, pause and skip buttons still work with your player.	हर ऐप का गाना दिखाने के लिए Android 5.0 या नया चाहिए। चलाएँ, रोकें और आगे बढ़ें बटन फिर भी काम करते हैं।
