@@ -56,7 +56,8 @@ public final class VideoLock {
     /** Called on every speed reading and media change. */
     public static void check(Context c) {
         boolean lock = Prefs.on(c, Prefs.VLOCK) && MediaState.playing && isVideo(MediaState.sourcePackage)
-                && SystemClock.elapsedRealtime() > passengerUntil;
+                && SystemClock.elapsedRealtime() > passengerUntil
+                && !DrivingOverlay.ownScreenShowing(); // only over the video app, never over Car Home
         if (lock && Speed.moving()) {
             stoppedSince = 0;
             show(c);

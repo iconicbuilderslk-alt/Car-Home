@@ -54,7 +54,7 @@ public class DriveService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        return START_STICKY;
+        return START_NOT_STICKY; // Car Home starts it again the next time it is on screen
     }
 
     @Override

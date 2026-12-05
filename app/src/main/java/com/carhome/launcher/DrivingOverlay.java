@@ -29,6 +29,12 @@ public final class DrivingOverlay {
     public static void enterApp(Context c) {
         ownScreens++;
         hide(c);
+        VideoLock.hide(c);
+    }
+
+    /** True while one of Car Home's own screens is on display. */
+    public static boolean ownScreenShowing() {
+        return ownScreens > 0;
     }
 
     /** Call from onPause of every Car Home screen. */
