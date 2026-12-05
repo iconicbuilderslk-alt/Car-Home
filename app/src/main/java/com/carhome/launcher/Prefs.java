@@ -42,7 +42,8 @@ public final class Prefs {
     }
 
     public static boolean on(Context c, String key) {
-        return sp(c).getBoolean(key, true); // every switch starts on
+        // Every switch starts on, except "Always landscape" (off so the app can be tried on a phone)
+        return sp(c).getBoolean(key, !LAND.equals(key));
     }
 
     public static void set(Context c, String key, String value) {
