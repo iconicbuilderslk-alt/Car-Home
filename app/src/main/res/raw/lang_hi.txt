@@ -236,6 +236,7 @@ Play starts	प्ले से शुरू होगा
 Not chosen yet: Car Home asks the first time you press Play	अभी चुना नहीं: पहली बार प्ले दबाने पर Car Home पूछेगा
 Choose	चुनें
 Set as home	होम के रूप में सेट करें
+Switch is grey? Open App info, tap ⋮ at the top right, choose “Allow restricted settings”, then try again.	स्विच धूसर है? ऐप की जानकारी खोलें, ऊपर दाईं ओर ⋮ टैप करें, “Allow restricted settings” चुनें, फिर दोबारा कोशिश करें।
 Welcome to Car Home	Car Home में आपका स्वागत है
 Allow these so every feature works. You can change them later in Settings.	हर सुविधा चले, इसके लिए इनकी अनुमति दें। बाद में सेटिंग्स में बदल सकते हैं।
 Not needed: storage, phone, contacts, camera	ज़रूरी नहीं: स्टोरेज, फ़ोन, संपर्क, कैमरा

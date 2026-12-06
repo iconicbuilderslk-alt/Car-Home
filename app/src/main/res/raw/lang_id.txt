@@ -236,6 +236,7 @@ Play starts	Putar memulai
 Not chosen yet: Car Home asks the first time you press Play	Belum dipilih: Car Home akan bertanya saat pertama kali Anda menekan Putar
 Choose	Pilih
 Set as home	Jadikan layar utama
+Switch is grey? Open App info, tap ⋮ at the top right, choose “Allow restricted settings”, then try again.	Tombol abu-abu? Buka Info aplikasi, ketuk ⋮ di kanan atas, pilih “Allow restricted settings”, lalu coba lagi.
 Welcome to Car Home	Selamat datang di Car Home
 Allow these so every feature works. You can change them later in Settings.	Izinkan ini agar semua fitur berfungsi. Anda bisa mengubahnya nanti di Setelan.
 Not needed: storage, phone, contacts, camera	Tidak diperlukan: penyimpanan, telepon, kontak, kamera

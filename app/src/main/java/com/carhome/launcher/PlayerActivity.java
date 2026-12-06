@@ -168,6 +168,29 @@ public class PlayerActivity extends Activity {
         return r;
     }
 
+    /**
+     * Android 13+ greys out Notification access and Accessibility for apps installed from an APK
+     * file (not from the Play Store) until "Allow restricted settings" is chosen in App info.
+     */
+    static View restrictedHelp(final Activity a, Palette p) {
+        LinearLayout box = Ui.row(a);
+        box.setPadding(Ui.dp(14), Ui.dp(10), Ui.dp(10), Ui.dp(10));
+        Ui.bg(box, Ui.round(p.panel, 16, p.line, 1));
+        box.addView(Ui.text(a, "Switch is grey? Open App info, tap ⋮ at the top right, choose “Allow restricted settings”, then try again.",
+                13, p.text, false), new LinearLayout.LayoutParams(0, -2, 1f));
+        box.addView(Ui.pill(a, p, 0, "App info", p.panel2, p.text, 44, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    a.startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            android.net.Uri.parse("package:" + a.getPackageName())));
+                } catch (Exception ignored) {
+                }
+            }
+        }), Ui.margins(Ui.lpDp(-2, 44), 10, 0, 0, 0));
+        return box;
+    }
+
     // ------------------------------------------------------------------ explain media access
 
     private void access() {
@@ -187,6 +210,7 @@ public class PlayerActivity extends Activity {
                 Ui.margins(Ui.lp(-1, -2), 0, 10, 0, 0));
         card.addView(Ui.text(this, "On the next screen, turn on Car Home and come back.", 14, p.sub, false),
                 Ui.margins(Ui.lp(-1, -2), 0, 10, 0, 0));
+        card.addView(restrictedHelp(this, p), Ui.margins(Ui.lp(-1, -2), 0, 12, 0, 0));
         LinearLayout bar = Ui.row(this);
         bar.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         bar.addView(Ui.pill(this, p, 0, "Not now", p.panel, p.text, 48, new View.OnClickListener() {

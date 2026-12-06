@@ -236,6 +236,7 @@ Play starts	වාදනය අරඹන්නේ
 Not chosen yet: Car Home asks the first time you press Play	තවම තෝරා නැත: ඔබ පළමු වරට වාදනය එබූ විට Car Home අසයි
 Choose	තෝරන්න
 Set as home	මුල් තිරය ලෙස සකසන්න
+Switch is grey? Open App info, tap ⋮ at the top right, choose “Allow restricted settings”, then try again.	ස්විචය අළු පාටද? යෙදුම් තොරතුරු විවෘත කර, ඉහළ දකුණේ ⋮ තට්ටු කර, “Allow restricted settings” තෝරා නැවත උත්සාහ කරන්න.
 Welcome to Car Home	Car Home වෙත සාදරයෙන් පිළිගනිමු
 Allow these so every feature works. You can change them later in Settings.	සියලු විශේෂාංග ක්‍රියා කිරීමට මේවාට ඉඩ දෙන්න. පසුව සැකසුම්වල වෙනස් කළ හැක.
 Not needed: storage, phone, contacts, camera	අවශ්‍ය නැත: ගබඩාව, දුරකථනය, සම්බන්ධතා, කැමරාව

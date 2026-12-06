@@ -807,6 +807,9 @@ public class SettingsActivity extends Activity {
                         Perms.ask(SettingsActivity.this, Perms.BUTTONS);
                     }
                 });
+        if (!buttons || !MediaControl.hasAccess(this)) {
+            content.addView(PlayerActivity.restrictedHelp(this, p), Ui.margins(Ui.lp(-1, -2), 0, 4, 0, 12));
+        }
         boolean isHome = Perms.granted(this, Perms.HOME);
         action("Make Car Home your home screen",
                 "Then it opens by itself every time the car starts, and the Home button comes here",

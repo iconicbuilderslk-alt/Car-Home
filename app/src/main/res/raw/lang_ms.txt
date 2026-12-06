@@ -236,6 +236,7 @@ Play starts	Main memulakan
 Not chosen yet: Car Home asks the first time you press Play	Belum dipilih: Car Home akan bertanya kali pertama anda menekan Main
 Choose	Pilih
 Set as home	Tetapkan sebagai utama
+Switch is grey? Open App info, tap ⋮ at the top right, choose “Allow restricted settings”, then try again.	Suis berwarna kelabu? Buka Maklumat apl, ketik ⋮ di atas kanan, pilih “Allow restricted settings”, kemudian cuba lagi.
 Welcome to Car Home	Selamat datang ke Car Home
 Allow these so every feature works. You can change them later in Settings.	Benarkan ini supaya setiap ciri berfungsi. Anda boleh menukarnya kemudian dalam Tetapan.
 Not needed: storage, phone, contacts, camera	Tidak diperlukan: storan, telefon, kenalan, kamera

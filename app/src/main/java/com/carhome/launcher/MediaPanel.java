@@ -366,7 +366,9 @@ public final class MediaPanel implements MediaState.Listener {
     }
 
     private TextView accessChip() {
-        TextView t = Ui.text(c, "Show song names", 14, p.onAccent, true);
+        // Readable on light and dark highlight colours alike
+        int ink = Ui.luminance(p.accent) > 0.45f ? 0xFF07131F : 0xFFFFFFFF;
+        TextView t = Ui.text(c, "Show song names", 16, ink, true);
         t.setGravity(Gravity.CENTER);
         t.setPadding(Ui.dp(14), 0, Ui.dp(14), 0);
         Ui.bg(t, Ui.pressableRound(p, p.accent, 12));

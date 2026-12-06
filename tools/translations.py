@@ -452,6 +452,11 @@ ROWS = [
      "Belum dipilih: Car Home akan bertanya saat pertama kali Anda menekan Putar"),
     ("Choose", "තෝරන්න", "चुनें", "Pilih", "Pilih"),
     ("Set as home", "මුල් තිරය ලෙස සකසන්න", "होम के रूप में सेट करें", "Tetapkan sebagai utama", "Jadikan layar utama"),
+    ("Switch is grey? Open App info, tap ⋮ at the top right, choose “Allow restricted settings”, then try again.",
+     "ස්විචය අළු පාටද? යෙදුම් තොරතුරු විවෘත කර, ඉහළ දකුණේ ⋮ තට්ටු කර, “Allow restricted settings” තෝරා නැවත උත්සාහ කරන්න.",
+     "स्विच धूसर है? ऐप की जानकारी खोलें, ऊपर दाईं ओर ⋮ टैप करें, “Allow restricted settings” चुनें, फिर दोबारा कोशिश करें।",
+     "Suis berwarna kelabu? Buka Maklumat apl, ketik ⋮ di atas kanan, pilih “Allow restricted settings”, kemudian cuba lagi.",
+     "Tombol abu-abu? Buka Info aplikasi, ketuk ⋮ di kanan atas, pilih “Allow restricted settings”, lalu coba lagi."),
     # ---- permissions / setup
     ("Welcome to Car Home", "Car Home වෙත සාදරයෙන් පිළිගනිමු", "Car Home में आपका स्वागत है",
      "Selamat datang ke Car Home", "Selamat datang di Car Home"),

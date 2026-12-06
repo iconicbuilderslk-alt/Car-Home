@@ -120,6 +120,11 @@ public final class Ui {
         return t;
     }
 
+    /** Brightness of a colour, 0 (black) to 1 (white). */
+    public static float luminance(int c) {
+        return (0.2126f * ((c >> 16) & 0xFF) + 0.7152f * ((c >> 8) & 0xFF) + 0.0722f * (c & 0xFF)) / 255f;
+    }
+
     /** Marks a name (app, song, place) so it is never run through the translations. */
     public static CharSequence keep(String s) {
         return s == null ? "" : new android.text.SpannableString(s);
