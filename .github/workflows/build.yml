@@ -31,6 +31,11 @@ jobs:
           mkdir -p out
           cp app/build/outputs/apk/release/*.apk out/CarHome.apk
 
+      - name: Check calls that need a newer Android
+        run: |
+          ./gradlew lintRelease --no-daemon || true
+          grep -E "Error|Warning" out/lint.txt | head -300 || true
+
       - uses: actions/upload-artifact@v4
         with:
           name: CarHome-apk

@@ -8,8 +8,8 @@ android {
 
     defaultConfig {
         applicationId "com.carhome.launcher"
-        // Installs on Android 11 (API 30) head units and newer
-        minSdk 30
+        // Installs on Android 7.0 (API 24) head units and newer; newer features are switched on by version
+        minSdk 24
         // Google Play requires new apps and updates to target Android 16 (API 36)
         targetSdk 36
         versionCode 11
@@ -33,6 +33,9 @@ android {
     lint {
         checkReleaseBuilds false
         abortOnError false
+        checkOnly 'NewApi', 'InlinedApi'
+        textReport true
+        textOutput file("$rootDir/out/lint.txt")
     }
 }
 
