@@ -206,7 +206,8 @@ public final class QuickPanel {
         add(row1, 0, R.drawable.ic_wifi, "Wi-Fi", wifi ? "On" : "Off", wifi, new Runnable() {
             @Override
             public void run() {
-                open(new Intent(Settings.Panel.ACTION_WIFI));
+                open(new Intent(android.os.Build.VERSION.SDK_INT >= 29 ? Settings.Panel.ACTION_WIFI
+                        : Settings.ACTION_WIFI_SETTINGS));
             }
         });
         add(row1, 1, R.drawable.ic_bt, "Bluetooth", bt ? "On" : "Off", bt, new Runnable() {

@@ -285,14 +285,35 @@ public final class Ui {
         }
         // Car head units have their own Back / Home keys, and Car Home has floating ones:
         // the small Android navigation bar is hidden (a swipe from the edge brings it back for a moment)
-        android.view.WindowInsetsController ic = w.getInsetsController();
-        if (ic != null) {
-            if (Prefs.on(a, Prefs.HIDE_NAV)) {
+        hideNav(w, Prefs.on(a, Prefs.HIDE_NAV), false);
+
+    }
+
+    /**
+     * Hides the navigation bar (and with all=true the status bar too). A swipe from the edge
+     * shows them for a moment. Android 11+ uses the new API; older Android the immersive flags.
+     */
+    @SuppressWarnings("deprecation")
+    public static void hideNav(Window w, boolean hide, boolean all) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            android.view.WindowInsetsController ic = w.getInsetsController();
+            if (ic == null) return;
+            int types = all ? android.view.WindowInsets.Type.systemBars() : android.view.WindowInsets.Type.navigationBars();
+            if (hide) {
                 ic.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-                ic.hide(android.view.WindowInsets.Type.navigationBars());
+                ic.hide(types);
             } else {
-                ic.show(android.view.WindowInsets.Type.navigationBars());
+                ic.show(types);
             }
+            return;
         }
+        View d = w.getDecorView();
+        int f = d.getSystemUiVisibility() & ~(View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+        if (hide) {
+            f |= View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+            if (all) f |= View.SYSTEM_UI_FLAG_FULLSCREEN;
+        }
+        d.setSystemUiVisibility(f);
     }
 }

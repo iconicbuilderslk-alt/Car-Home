@@ -99,8 +99,14 @@ public final class Perms {
     public static boolean granted(Context c, String id) {
         switch (id) {
             case HOME:
-                RoleManager rm = (RoleManager) c.getSystemService(Context.ROLE_SERVICE);
-                return rm != null && rm.isRoleHeld(RoleManager.ROLE_HOME);
+                if (Build.VERSION.SDK_INT >= 29) {
+                    RoleManager rm = (RoleManager) c.getSystemService(Context.ROLE_SERVICE);
+                    return rm != null && rm.isRoleHeld(RoleManager.ROLE_HOME);
+                }
+                // Older Android: is Car Home what the Home key opens?
+                android.content.pm.ResolveInfo r = c.getPackageManager().resolveActivity(
+                        new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.MATCH_DEFAULT_ONLY);
+                return r != null && r.activityInfo != null && c.getPackageName().equals(r.activityInfo.packageName);
             case LOCATION:
                 return Speed.allowed(c);
             case NEARBY:
@@ -132,8 +138,8 @@ public final class Perms {
         try {
             switch (id) {
                 case HOME:
-                    RoleManager rm = (RoleManager) a.getSystemService(Context.ROLE_SERVICE);
-                    if (rm != null && rm.isRoleAvailable(RoleManager.ROLE_HOME)) {
+                    RoleManager rm = Build.VERSION.SDK_INT >= 29 ? (RoleManager) a.getSystemService(Context.ROLE_SERVICE) : null;
+                    if (Build.VERSION.SDK_INT >= 29 && rm != null && rm.isRoleAvailable(RoleManager.ROLE_HOME)) {
                         a.startActivityForResult(rm.createRequestRoleIntent(RoleManager.ROLE_HOME), REQUEST_HOME);
                     } else {
                         a.startActivity(new Intent(Settings.ACTION_HOME_SETTINGS));

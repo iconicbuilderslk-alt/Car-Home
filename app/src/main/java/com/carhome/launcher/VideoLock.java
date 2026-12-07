@@ -44,7 +44,11 @@ public final class VideoLock {
         boolean lock = Prefs.on(c, Prefs.VLOCK) && DrivingOverlay.canShow(c);
         if (Speed.allowed(c) && (lock || Odo.active(c))) {
             try {
-                c.startForegroundService(i);
+                if (android.os.Build.VERSION.SDK_INT >= 26) {
+                    c.startForegroundService(i);
+                } else {
+                    c.startService(i);
+                }
             } catch (Exception ignored) {
                 // not allowed from the background; it starts next time Car Home is on screen
             }
@@ -97,7 +101,8 @@ public final class VideoLock {
         }), Ui.margins(Ui.lpDp(-2, 52), 0, 28, 0, 0));
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
-                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                android.os.Build.VERSION.SDK_INT >= 26 ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+                        : WindowManager.LayoutParams.TYPE_PHONE,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
                 PixelFormat.TRANSLUCENT);
         WindowManager wm = (WindowManager) app.getSystemService(Context.WINDOW_SERVICE);

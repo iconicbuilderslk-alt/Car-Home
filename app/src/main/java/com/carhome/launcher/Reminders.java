@@ -75,12 +75,10 @@ public final class Reminders {
         }
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
-        nm.createNotificationChannel(new NotificationChannel(CHANNEL, L.t("Car reminders"),
-                NotificationManager.IMPORTANCE_DEFAULT));
         Intent open = new Intent(c, SettingsActivity.class).putExtra(SettingsActivity.EXTRA_SECTION, "remind")
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent pi = PendingIntent.getActivity(c, 7, open, PendingIntent.FLAG_IMMUTABLE);
-        Notification n = new Notification.Builder(c, CHANNEL)
+        Notification n = Notify.builder(c, CHANNEL, L.t("Car reminders"), false)
                 .setSmallIcon(R.drawable.ic_bell)
                 .setContentTitle(L.t("Car reminder"))
                 .setContentText(text)

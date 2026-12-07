@@ -1,6 +1,6 @@
-# Car Home 2.9 – home screen for Android car head units
+# Car Home 2.10 – home screen for Android car head units
 
-- Installs on **Android 11 (API 30)** head units and newer
+- Installs on **Android 7.0 (API 24)** head units and newer; newer features (home role, Wi-Fi panel, edge-to-edge) switch on by Android version
 - Targets **Android 16 (API 36)**, as Google Play requires for new apps and updates
 - Plain Android code, with no extra libraries
 

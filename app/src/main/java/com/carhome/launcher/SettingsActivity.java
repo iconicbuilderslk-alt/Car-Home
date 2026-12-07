@@ -830,6 +830,8 @@ public class SettingsActivity extends Activity {
         }
         content.addView(Ui.text(this, "Car Home · version " + version, 16, p.text, true), Ui.margins(Ui.lp(-2, -2), 0, 14, 0, 4));
         note("A home screen for Android car head units.");
+        // Real Android version, since some head units hide it (e.g. "APN_OS")
+        note("Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ") · " + Build.MANUFACTURER + " " + Build.MODEL);
         note("Media access: " + (MediaControl.hasAccess(this) ? "allowed" : "not allowed")
                 + "   ·   Driving mode over maps: " + (DrivingOverlay.canShow(this) ? "allowed" : "not allowed"));
         note("Car Home reads the song name from the app that is playing, only to show it on screen. "

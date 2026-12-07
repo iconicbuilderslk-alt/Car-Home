@@ -7,6 +7,7 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
+import android.os.Build;
 import android.os.IBinder;
 
 /**
@@ -28,15 +29,11 @@ public class DriveService extends Service {
     public void onCreate() {
         super.onCreate();
         Ui.init(this);
-        NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        NotificationChannel ch = new NotificationChannel(CHANNEL, L.t("Video lock"), NotificationManager.IMPORTANCE_MIN);
-        ch.setShowBadge(false);
-        if (nm != null) nm.createNotificationChannel(ch);
         PendingIntent pi = PendingIntent.getActivity(this, 3,
                 new Intent(this, SettingsActivity.class).putExtra(SettingsActivity.EXTRA_SECTION, "speed"),
                 PendingIntent.FLAG_IMMUTABLE);
         boolean lock = Prefs.on(this, Prefs.VLOCK);
-        Notification n = new Notification.Builder(this, CHANNEL)
+        Notification n = Notify.builder(this, CHANNEL, L.t("Video lock"), true)
                 .setSmallIcon(lock ? R.drawable.ic_lock : R.drawable.ic_speed)
                 .setContentTitle(L.t(lock ? "Video lock is on" : "Counting km for the oil change"))
                 .setContentText(L.t(lock ? "Videos are hidden while the car is moving"
@@ -45,7 +42,11 @@ public class DriveService extends Service {
                 .setOngoing(true)
                 .build();
         try {
-            startForeground(5, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
+            if (Build.VERSION.SDK_INT >= 29) {
+                startForeground(5, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
+            } else {
+                startForeground(5, n);
+            }
         } catch (Exception e) {
             stopSelf();
             return;

@@ -8,8 +8,6 @@ import android.content.IntentFilter;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -43,11 +41,7 @@ public class StandbyActivity extends Activity implements MediaState.Listener, We
         Ui.init(this);
         p = Palette.get(this);
         Ui.applyWindow(this, p);
-        WindowInsetsController ic = getWindow().getInsetsController();
-        if (ic != null) {
-            ic.hide(WindowInsets.Type.systemBars());
-            ic.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-        }
+        Ui.hideNav(getWindow(), true, true);
 
         LinearLayout root = Ui.col(this);
         root.setGravity(Gravity.CENTER);

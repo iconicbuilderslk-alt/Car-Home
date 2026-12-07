@@ -52,5 +52,5 @@ jobs:
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest out/CarHome.apk \
             --title "Car Home $VERSION" \
-            --notes "Car Home $VERSION – install CarHome.apk on Android 11 or newer." \
+            --notes "Car Home $VERSION – install CarHome.apk on Android 7.0 or newer." \
             --latest
